@@ -16,7 +16,7 @@
                             ? asset('storage/' . $siteSettings['footer_logo'])
                             : asset('images/LOGO-SERA-DARK.png') }}">
 
-                    <span>Desa Sejahtera Astra Digital</span>
+                    <span>Desa Sejahtera Astra</span>
 
                 </div>
 
@@ -265,7 +265,7 @@
                     </span>
 
                     <span class="font-label-sm text-label-sm text-primary font-bold">
-                        Desa Sejahtera Astra Binaan Astra Cirebon
+                        Desa Sejahtera Astra Cirebon
                     </span>
 
                 </div>
@@ -283,7 +283,7 @@
 
             <!-- Copyright -->
             <p class="font-body-sm text-body-sm text-on-surface-variant">
-                © 2025 Astra Desa Sejahtera Astra Digital &amp; Pemerintah
+                © 2025 Astra Desa Sejahtera Astra  &amp; Pemerintah
                 Desa Kepongpongan. Didukung penuh oleh Semangat Astra Terpadu Untuk (SATU) Indonesia Awards.
             </p>
 
