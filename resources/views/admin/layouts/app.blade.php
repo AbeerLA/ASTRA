@@ -106,7 +106,7 @@
             <div class="p-5 border-b border-surface-border">
                 <div class="flex items-center gap-2.5">
 
-                    <img <img src="{{ !empty($siteSettings['admin_logo']) ? asset('storage/' . $siteSettings['admin_logo']) : asset('images/LOGO SERA DARK.png') }}"" alt="LOGO SERA"
+                    <img src="{{ !empty($siteSettings['admin_logo']) ? asset('storage/' . $siteSettings['admin_logo']) : asset('images/LOGO-SERA-DARK.png') }}" alt="LOGO SERA"
                         class="h-7 w-auto object-contain shrink-0">
 
                     <div class="flex flex-col justify-center gap-0.5">
@@ -158,6 +158,14 @@
                         <span>Hero &amp; Slider Beranda</span>
                     </div>
                     <span class="text-[11px] font-mono text-slate-400" id="badge-hero-count">3 Slide</span>
+                </button>
+                <button onclick="switchView('view-about')"
+                    class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-600 hover:bg-surface-hover hover:text-brand-navy font-medium text-sm transition-all"
+                    data-target="view-about">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-[20px]">info</span>
+                        <span>Tentang Desa</span>
+                    </div>
                 </button>
                 <button onclick="switchView('view-facilities')"
                     class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-slate-600 hover:bg-surface-hover hover:text-brand-navy font-medium text-sm transition-all"
@@ -293,6 +301,31 @@
 
         <!-- Main Workspace -->
         <main class="w-full pt-20 px-8 pb-16 flex-1 flex flex-col gap-6 max-w-7xl mx-auto">
+{{-- Success Message --}}
+@if(session('success'))
+    <div id="success-alert"
+         class="flex items-center gap-3 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 transition-all duration-500">
+        <span class="material-symbols-outlined">check_circle</span>
+        <p class="text-sm font-semibold">{{ session('success') }}</p>
+    </div>
+@endif
+
+{{-- Error Messages --}}
+@if($errors->any())
+    <div id="error-alert"
+         class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 transition-all duration-500">
+        <div class="flex items-center gap-2 mb-2">
+            <span class="material-symbols-outlined">error</span>
+            <p class="text-sm font-bold">Terjadi Kesalahan!</p>
+        </div>
+
+        <ul class="text-sm list-disc pl-6">
+            @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 
             <!-- ================= VIEW 1: DASHBOARD OVERVIEW ================= -->
             <div id="view-dashboard" class="module-view view-content flex flex-col gap-6">
@@ -395,7 +428,171 @@
                     </div>
                 </div>
             </div>
+                    <!-- ================= VIEW: ABOUT SECTION MANAGER ================= -->
+                    <div id="view-about" class="module-view view-content hidden flex-col gap-6">
 
+                        <div class="bg-white rounded-xl border border-surface-border p-6 shadow-sm">
+
+                            <!-- Header -->
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 pb-4 border-b border-surface-border">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h2 class="text-lg font-bold text-brand-navy">Tentang Desa Manager</h2>
+                                        <span class="text-[10px] font-mono font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded">
+                                            Endpoint: /admin/about-section
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1">
+                                        Kelola informasi utama, visi, dan misi Desa Kepongpongan.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- About Form -->
+                            <form action="{{ route('admin.about-section.update') }}"
+                                method="POST"
+                                enctype="multipart/form-data"
+                                class="space-y-6">
+
+                                @csrf
+
+                                <!-- Main Image -->
+                                <div>
+                                    <h3 class="text-sm font-bold text-brand-navy mb-3">Gambar Utama</h3>
+
+                                    @if($aboutSection && $aboutSection->image_path)
+                                        <div class="mb-3">
+                                            <img src="{{ asset('storage/' . $aboutSection->image_path) }}"
+                                                alt="About Section Image"
+                                                class="w-full max-w-md h-48 object-cover rounded-lg border border-slate-200">
+                                        </div>
+                                    @endif
+
+                                    <label class="block text-xs font-semibold text-slate-600 mb-2">
+                                        Upload Gambar
+                                    </label>
+
+                                    <input type="file"
+                                        name="about_image"
+                                        accept="image/jpeg,image/png,image/webp"
+                                        class="block w-full text-sm text-slate-500 border border-slate-200 rounded-lg p-2.5">
+                                    <p class="text-[11px] text-slate-400 mt-1">
+                                        Format: JPG, PNG, WEBP. Maksimal 5MB.
+                                    </p>
+                                </div>
+
+                                <hr class="border-slate-100">
+
+                                <!-- Badge -->
+                                <div>
+                                    <label class="block text-sm font-bold text-brand-navy mb-2">
+                                        Orange Badge Text
+                                    </label>
+
+                                    <input type="text"
+                                        name="badge_text"
+                                        value="{{ old('badge_text', $aboutSection->badge_text ?? '') }}"
+                                        placeholder="Kemitraan Strategis Astra"
+                                        class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy outline-none">
+                                </div>
+
+                                <!-- Main Title -->
+                                <div>
+                                    <label class="block text-sm font-bold text-brand-navy mb-2">
+                                        Main Headline
+                                    </label>
+
+                                    <input type="text"
+                                        name="title"
+                                        value="{{ old('title', $aboutSection->title ?? '') }}"
+                                        placeholder="Sekilas Tentang Desa Sejahtera Astra Kepongpongan"
+                                        class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy outline-none">
+                                </div>
+
+                                <!-- Description -->
+                                <div>
+                                    <label class="block text-sm font-bold text-brand-navy mb-2">
+                                        Description
+                                    </label>
+
+                                    <textarea name="description"
+                                            rows="5"
+                                            placeholder="Masukkan deskripsi tentang desa..."
+                                            class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy outline-none">{{ old('description', $aboutSection->description ?? '') }}</textarea>
+                                </div>
+
+                                <hr class="border-slate-100">
+
+                                <!-- Vision -->
+                                <div class="space-y-3">
+                                    <h3 class="text-sm font-bold text-brand-navy">Visi Desa</h3>
+
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 mb-2">
+                                            Vision Card Title
+                                        </label>
+
+                                        <input type="text"
+                                            name="vision_title"
+                                            value="{{ old('vision_title', $aboutSection->vision_title ?? '') }}"
+                                            placeholder="Visi Desa"
+                                            class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy outline-none">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 mb-2">
+                                            Vision Content
+                                        </label>
+
+                                        <textarea name="vision_content"
+                                                rows="3"
+                                                placeholder="Masukkan visi desa..."
+                                                class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy outline-none">{{ old('vision_content', $aboutSection->vision_content ?? '') }}</textarea>
+                                    </div>
+                                </div>
+
+                                <hr class="border-slate-100">
+
+                                <!-- Mission -->
+                                <div class="space-y-3">
+                                    <h3 class="text-sm font-bold text-brand-navy">Misi Desa</h3>
+
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 mb-2">
+                                            Mission Card Title
+                                        </label>
+
+                                        <input type="text"
+                                            name="mission_title"
+                                            value="{{ old('mission_title', $aboutSection->mission_title ?? '') }}"
+                                            placeholder="Misi Desa"
+                                            class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy outline-none">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 mb-2">
+                                            Mission Content
+                                        </label>
+
+                                        <textarea name="mission_content"
+                                                rows="3"
+                                                placeholder="Masukkan misi desa..."
+                                                class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy outline-none">{{ old('mission_content', $aboutSection->mission_content ?? '') }}</textarea>
+                                    </div>
+                                </div>
+
+                                <!-- Save Button -->
+                                <div class="flex justify-end pt-4 border-t border-slate-100">
+                                    <button type="submit"
+                                            class="px-6 py-2.5 rounded-lg bg-brand-navy hover:bg-brand-navy-dark text-white text-sm font-bold transition-all shadow-sm flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-[18px]">save</span>
+                                        Simpan Perubahan
+                                    </button>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
             <!-- ================= VIEW 3: SARANA & FASILITAS ================= -->
             <div id="view-facilities" class="module-view view-content hidden flex-col gap-6">
                 <div class="bg-white rounded-xl border border-surface-border p-6 shadow-sm">
@@ -456,7 +653,7 @@
         <div class="flex items-center justify-between mb-5 pb-4 border-b border-surface-border">
             <div>
                 <h2 class="text-lg font-bold text-brand-navy mb-1">
-                    4 Pilar Keberlanjutan Desa Sejahtera Astra Digital
+                    Pilar Keberlanjutan Desa Sejahtera Astra Digital
                 </h2>
                 <p class="text-xs text-slate-500">
                     Indikator kinerja utama binaan CSR Astra International.
@@ -478,6 +675,11 @@
     </div>
 </div>
 
+<!-- =====================================================================
+     MODAL LAYER: PILLAR ADD, FAQ ADD/EDIT, AND PILLAR EDIT
+     These dialogs are siblings of the module views, not children of a view.
+     Keep every modal's wrapper, panel, and form closing tags balanced.
+     ===================================================================== -->
 <!-- ================= PILLAR ADD MODAL ================= -->
 <div id="modal-pillar"
     class="fixed inset-0 z-50 items-center justify-center p-4 sm:p-6 overflow-y-auto hidden">
@@ -527,25 +729,12 @@
                 </div>
             </div>
 
-            <!-- Short Description -->
-            <div>
-                <label class="block text-xs font-bold mb-1.5">Deskripsi Singkat</label>
-                <textarea name="short_description" maxlength="255" rows="2"
-                    class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs"></textarea>
-            </div>
 
             <!-- Full Description -->
             <div>
                 <label class="block text-xs font-bold mb-1.5">Deskripsi Lengkap</label>
                 <textarea name="description" rows="4"
                     class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs"></textarea>
-            </div>
-
-            <!-- Icon -->
-            <div>
-                <label class="block text-xs font-bold mb-1.5">Material Icon Name</label>
-                <input type="text" name="icon"
-                    class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs">
             </div>
 
             <!-- Cover Image -->
@@ -560,12 +749,6 @@
                 </p>
             </div>
 
-            <!-- Activities -->
-            <div>
-                <label class="block text-xs font-bold mb-1.5">Activities</label>
-                <textarea name="activities" rows="3"
-                    class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs"></textarea>
-            </div>
 
             <!-- Achievements -->
             <div>
@@ -580,14 +763,6 @@
                     <label class="block text-xs font-bold mb-1.5">Sort Order</label>
                     <input type="number" name="sort_order" value="0" min="0"
                         class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold mb-1.5">Status</label>
-                    <label class="flex items-center gap-2 h-[38px]">
-                        <input type="checkbox" name="is_active" value="1" checked>
-                        <span class="text-xs">Active</span>
-                    </label>
                 </div>
             </div>
 
@@ -607,6 +782,173 @@
         </form>
     </div>
 </div>
+
+
+<!-- ================= FAQ ADD MODAL ================= -->
+<div id="modal-faq-add"
+    class="fixed inset-0 z-50 items-center justify-center p-4 sm:p-6 overflow-y-auto hidden">
+
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
+        onclick="closeFaqAddModal()"></div>
+
+    <div class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl z-10 flex flex-col my-auto">
+
+        <!-- Header -->
+        <div class="px-6 py-5 border-b border-surface-border flex items-center justify-between">
+            <div>
+                <h3 class="text-base font-bold text-brand-navy">Tambah FAQ Baru</h3>
+                <p class="text-xs text-slate-500 mt-1">
+                    Tambahkan pertanyaan dan jawaban untuk warga desa.
+                </p>
+            </div>
+
+            <button type="button" onclick="closeFaqAddModal()"
+                class="p-1.5 text-slate-400 hover:text-slate-700">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <!-- Form -->
+        <form action="{{ route('admin.faqs.store') }}"
+            method="POST"
+            class="p-6 overflow-y-auto max-h-[70vh] flex flex-col gap-4">
+
+            @csrf
+
+            <div>
+                <label class="block text-xs font-bold mb-1.5">Question *</label>
+                <input type="text" name="question" required maxlength="255"
+                    class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs"
+                    placeholder="Masukkan pertanyaan warga...">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold mb-1.5">Answer *</label>
+                <textarea name="answer" required rows="5"
+                    class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs"
+                    placeholder="Masukkan jawaban..."></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold mb-1.5">Category</label>
+                    <input type="text" name="category" maxlength="100"
+                        class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs"
+                        placeholder="Contoh: Layanan Desa">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold mb-1.5">Sort Order</label>
+                    <input type="number" name="sort_order" value="0" min="0"
+                        class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs">
+                </div>
+            </div>
+
+            <div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" name="is_active" value="1" checked>
+                    <span class="text-xs font-semibold">Active</span>
+                </label>
+            </div>
+
+            <!-- Footer -->
+            <div class="pt-4 border-t border-surface-border flex justify-end gap-2">
+                <button type="button" onclick="closeFaqAddModal()"
+                    class="px-4 py-2 rounded-lg border border-surface-border text-xs font-semibold">
+                    Batal
+                </button>
+
+                <button type="submit"
+                    class="px-5 py-2 bg-brand-orange text-white rounded-lg text-xs font-bold">
+                    Simpan FAQ
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+<!-- ================= FAQ EDIT MODAL ================= -->
+<div id="modal-faq-edit"
+    class="fixed inset-0 z-50 items-center justify-center p-4 sm:p-6 overflow-y-auto hidden">
+
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
+        onclick="closeFaqEditModal()"></div>
+
+    <div class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl z-10 flex flex-col my-auto">
+
+        <div class="px-6 py-5 border-b border-surface-border flex items-center justify-between">
+            <div>
+                <h3 class="text-base font-bold text-brand-navy">Edit FAQ</h3>
+                <p class="text-xs text-slate-500 mt-1">Update pertanyaan dan jawaban.</p>
+            </div>
+
+            <button type="button" onclick="closeFaqEditModal()"
+                class="p-1.5 text-slate-400 hover:text-slate-700">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <form id="form-faq-edit" method="POST"
+            class="p-6 overflow-y-auto max-h-[70vh] flex flex-col gap-4">
+
+            @csrf
+            @method('PUT')
+
+            <div>
+                <label class="block text-xs font-bold mb-1.5">Question *</label>
+                <input type="text" id="edit-faq-question" name="question"
+                    required maxlength="255"
+                    class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold mb-1.5">Answer *</label>
+                <textarea id="edit-faq-answer" name="answer" required rows="5"
+                    class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold mb-1.5">Category</label>
+                    <input type="text" id="edit-faq-category" name="category"
+                        maxlength="100"
+                        class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold mb-1.5">Sort Order</label>
+                    <input type="number" id="edit-faq-sort-order" name="sort_order"
+                        min="0"
+                        class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs">
+                </div>
+            </div>
+
+            <div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" id="edit-faq-active" name="is_active" value="1">
+                    <span class="text-xs font-semibold">Active</span>
+                </label>
+            </div>
+
+            <div class="pt-4 border-t border-surface-border flex justify-end gap-2">
+                <button type="button" onclick="closeFaqEditModal()"
+                    class="px-4 py-2 rounded-lg border border-surface-border text-xs font-semibold">
+                    Batal
+                </button>
+
+                <button type="submit"
+                    class="px-5 py-2 bg-brand-orange text-white rounded-lg text-xs font-bold">
+                    Update FAQ
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
 
 
             <!-- ================= PILLAR EDIT MODAL ================= -->
@@ -653,13 +995,6 @@
                 </div>
             </div>
 
-            <!-- Short Description -->
-            <div>
-                <label class="block text-xs font-bold mb-1.5">Deskripsi Singkat</label>
-                <textarea name="short_description" id="edit-pillar-short-description"
-                    maxlength="255" rows="2"
-                    class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs"></textarea>
-            </div>
 
             <!-- Full Description -->
             <div>
@@ -668,12 +1003,6 @@
                     class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs"></textarea>
             </div>
 
-            <!-- Icon -->
-            <div>
-                <label class="block text-xs font-bold mb-1.5">Material Icon Name</label>
-                <input type="text" name="icon" id="edit-pillar-icon"
-                    class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs">
-            </div>
 
             <!-- Current Image -->
             <div>
@@ -688,13 +1017,6 @@
                 <p class="text-[11px] text-slate-400 mt-1">
                     JPG, PNG, atau WEBP. Maksimal 5 MB. Kosongkan jika tidak ingin mengganti foto.
                 </p>
-            </div>
-
-            <!-- Activities -->
-            <div>
-                <label class="block text-xs font-bold mb-1.5">Activities</label>
-                <textarea name="activities" id="edit-pillar-activities" rows="3"
-                    class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs"></textarea>
             </div>
 
             <!-- Achievements -->
@@ -712,17 +1034,9 @@
                         min="0"
                         class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs">
                 </div>
+            </div> <!-- End Sort Order & Status grid -->
 
-                <div>
-                    <label class="block text-xs font-bold mb-1.5">Status</label>
-                    <label class="flex items-center gap-2 h-[38px]">
-                        <input type="checkbox" name="is_active" value="1"
-                            id="edit-pillar-is-active">
-                        <span class="text-xs">Active</span>
-                    </label>
-                </div>
-            </div>
-
+            <!-- Edit Pillar form actions -->
             <!-- Footer -->
             <div class="pt-4 border-t border-surface-border flex justify-end gap-2">
                 <button type="button" onclick="closePillarEditModal()"
@@ -739,6 +1053,8 @@
         </form>
     </div>
 </div>
+
+<!-- ================= END MODAL LAYER ================= -->
 
             <!-- ================= VIEW 7: KABAR & AGENDA ================= -->
             <div id="view-news" class="module-view view-content hidden flex-col gap-6">
@@ -764,13 +1080,23 @@
             <!-- ================= VIEW 8: FAQ & MODERASI ================= -->
             <div id="view-faq" class="module-view view-content hidden flex-col gap-6">
                 <div class="bg-white rounded-xl border border-surface-border p-6 shadow-sm">
-                    <div class="flex items-center justify-between mb-5 pb-4 border-b border-surface-border">
-                        <div>
-                            <h2 class="text-lg font-bold text-brand-navy">Moderasi Tanya Jawab (FAQ Warga)</h2>
-                            <p class="text-xs text-slate-500">Pertanyaan masuk dari warga seputar beasiswa, KTP, dan
-                                layanan desa.</p>
-                        </div>
-                    </div>
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 pb-4 border-b border-surface-border">
+    <div>
+        <h2 class="text-lg font-bold text-brand-navy">Moderasi Tanya Jawab (FAQ Warga)</h2>
+        <p class="text-xs text-slate-500">
+            Pertanyaan dan jawaban seputar layanan desa.
+        </p>
+    </div>
+
+    <button type="button"
+        onclick="openFaqAddModal()"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-brand-navy text-white text-sm font-bold hover:bg-navy-dark transition-all">
+        <span class="material-symbols-outlined text-[18px]">add</span>
+        Tambah FAQ
+    </button>
+</div>
+
                     <div class="flex flex-col gap-4" id="faq-container">
                         <!-- FAQ items populated via JS -->
                     </div>
@@ -991,7 +1317,7 @@
                 <div>
                     <label class="block text-xs font-bold text-brand-navy mb-1.5" for="add-desc">Deskripsi
                         Singkat</label>
-                    <textarea id="add-desc" name="description" maxlength="255" rows="2"
+                    <textarea id="add-desc" name="description" rows="4"
                         placeholder="Uraikan penjelasan ringkas slide atau fasilitas..."
                         class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-xs text-slate-700 resize-none">Sinergi kemitraan terpadu membina potensi desa dan memperkuat kemandirian warga.</textarea>
                 </div>
@@ -1299,9 +1625,9 @@
 
     <!-- ================= NEWS ADD MODAL ================= -->
 <div id="modal-news-add"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
 
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl my-auto">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
 
         <div class="p-6 border-b border-surface-border flex justify-between items-center">
             <div>
@@ -1314,7 +1640,7 @@
         </div>
 
         <form action="{{ route('admin.news.store') }}" method="POST"
-            enctype="multipart/form-data" class="p-6 space-y-4">
+            enctype="multipart/form-data" class="p-6 space-y-4 overflow-y-auto flex-1">
 
             @csrf
 
@@ -1397,9 +1723,9 @@
 
 <!-- ================= NEWS EDIT MODAL ================= -->
 <div id="modal-news-edit"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
 
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl my-auto">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
 
         <div class="p-6 border-b border-surface-border flex justify-between items-center">
             <div>
@@ -1412,7 +1738,7 @@
         </div>
 
         <form id="form-news-edit" method="POST"
-            enctype="multipart/form-data" class="p-6 space-y-4">
+            enctype="multipart/form-data" class="p-6 space-y-4 overflow-y-auto flex-1">
 
             @csrf
             @method('PUT')
@@ -1530,7 +1856,8 @@ const state = {
     facilities: {{ Illuminate\Support\Js::from($facilitiesData) }},
     tourism: {{ Illuminate\Support\Js::from($destinationsData) }},
     pillars: {{ Illuminate\Support\Js::from($pillarsData) }},
-    news: {{ Illuminate\Support\Js::from($newsData) }}
+    news: {{ Illuminate\Support\Js::from($newsData) }},
+    faqs: {{ Illuminate\Support\Js::from($faqsData) }}
 };
 
     let itemToDelete = null;
@@ -1595,7 +1922,7 @@ function closeAllModals() {
             form.action = "{{ route('admin.facilities.store') }}";
 
             document.getElementById('add-title').name = 'name';
-            document.getElementById('add-desc').name = 'short_description';
+            document.getElementById('add-desc').name = 'description';
 
             document.getElementById('modal-add-title').textContent =
                 'Tambah Fasilitas Baru';
@@ -1857,14 +2184,141 @@ function closeAllModals() {
         document.getElementById('badge-tour-count').textContent = `${state.tourism.length} Destinasi`;
         document.getElementById('kpi-tour-count').textContent = state.tourism.length;
     }
-// Render Sustainability Pillars
 function renderPillars() {
     const container = document.getElementById('pillars-container');
 
     container.innerHTML = '';
 
     state.pillars.forEach((pillar) => {
-        const isActive = pillar.is_active;
+
+        const card = document.createElement('div');
+
+        card.className = `
+            bg-white rounded-xl border border-surface-border
+            shadow-sm hover:shadow-md transition-all overflow-hidden
+            flex flex-col
+        `;
+
+        card.innerHTML = `
+
+            <!-- PILLAR IMAGE -->
+            <div class="w-full h-52 bg-slate-100 overflow-hidden">
+
+                ${pillar.image ? `
+                    <img
+                        src="${pillar.image}"
+                        alt="${pillar.title || 'Pillar image'}"
+                        class="w-full h-full object-cover"
+                        loading="lazy"
+                    >
+                ` : `
+                    <div class="w-full h-full flex items-center justify-center">
+                        <span class="material-symbols-outlined text-5xl text-slate-300">
+                            image
+                        </span>
+                    </div>
+                `}
+
+            </div>
+
+
+            <!-- PILLAR CONTENT -->
+            <div class="p-5 flex flex-col flex-1">
+
+                <!-- PILLAR NUMBER -->
+                <span class="text-xs font-bold text-brand-orange uppercase tracking-wider mb-2">
+                    ${pillar.number || ''}
+                </span>
+
+
+                <!-- PILLAR NAME -->
+                <h3 class="text-lg font-bold text-brand-navy mb-3">
+                    ${pillar.title || 'Untitled Pillar'}
+                </h3>
+
+
+                <!-- DESCRIPTION -->
+                <div class="mb-5">
+
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                        Deskripsi
+                    </h4>
+
+                    <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
+                        ${pillar.full_description || 'Belum ada deskripsi.'}
+                    </p>
+
+                </div>
+
+
+                <!-- ACHIEVEMENTS -->
+                <div class="mt-auto p-4 rounded-lg bg-orange-50 border border-orange-100">
+
+                    <div class="flex items-center gap-2 mb-2">
+
+                        <span class="material-symbols-outlined text-brand-orange text-lg">
+                            emoji_events
+                        </span>
+
+                        <h4 class="text-xs font-bold text-brand-navy uppercase tracking-wider">
+                            Pencapaian
+                        </h4>
+
+                    </div>
+
+                    <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+                        ${pillar.achievements || 'Belum ada pencapaian.'}
+                    </p>
+
+                </div>
+
+
+                <!-- ACTION BUTTONS -->
+                <div class="mt-5 pt-4 border-t border-surface-border flex items-center justify-end gap-2">
+
+                    <button
+                        type="button"
+                        onclick="openPillarEditModal(${pillar.id})"
+                        class="px-4 py-2 rounded-lg text-xs font-bold text-brand-navy bg-indigo-50 hover:bg-indigo-100 transition-all flex items-center gap-1.5">
+
+                        <span class="material-symbols-outlined text-[16px]">
+                            edit
+                        </span>
+
+                        Edit
+                    </button>
+
+
+                    <button
+                        type="button"
+                        onclick="confirmDelete('pillars', ${pillar.id}, '${pillar.title}')"
+                        class="px-4 py-2 rounded-lg text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 transition-all flex items-center gap-1.5">
+
+                        <span class="material-symbols-outlined text-[16px]">
+                            delete
+                        </span>
+
+                        Delete
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+        container.appendChild(card);
+
+    });
+}
+// Render FAQs
+function renderFaq() {
+    const container = document.getElementById('faq-container');
+
+    container.innerHTML = '';
+
+    state.faqs.forEach((faq) => {
+        const isActive = faq.is_active;
 
         const card = document.createElement('div');
 
@@ -1873,58 +2327,53 @@ function renderPillars() {
             ${isActive
                 ? 'border-surface-border bg-white'
                 : 'border-dashed border-slate-300 bg-slate-50'}
-            shadow-sm flex flex-col justify-between
+            shadow-sm
         `;
 
         card.innerHTML = `
-            <div>
-                <div class="flex items-center justify-between mb-3">
-                    <span class="text-xs font-bold text-brand-orange">
-                        ${pillar.number}
-                    </span>
+            <div class="flex flex-col gap-3">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-bold uppercase text-brand-orange">
+                            ${faq.category || 'Umum'}
+                        </span>
 
-                    <span class="material-symbols-outlined text-brand-navy text-2xl">
-                        ${pillar.icon || 'category'}
+                        <h3 class="font-bold text-sm text-brand-navy mt-1">
+                            ${faq.question}
+                        </h3>
+                    </div>
+
+                    <span class="text-xs font-bold shrink-0 ${
+                        isActive ? 'text-emerald-700' : 'text-slate-500'
+                    }">
+                        ${isActive ? 'Aktif' : 'Nonaktif'}
                     </span>
                 </div>
 
-                <h3 class="font-bold text-sm text-brand-navy">
-                    ${pillar.title}
-                </h3>
-
-                <p class="text-[11px] text-slate-500 mt-2">
-                    ${pillar.description || ''}
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    ${faq.answer}
                 </p>
 
-                <div class="mt-3 p-2 rounded-lg bg-slate-50">
-                    <p class="text-[11px] font-semibold text-brand-navy">
-                        ${pillar.achievements || 'Belum ada pencapaian'}
-                    </p>
-                </div>
-            </div>
+                <div class="pt-3 border-t border-surface-border flex items-center justify-between">
+                    <span class="text-[10px] text-slate-400">
+                        Urutan: ${faq.sort_order ?? 0}
+                    </span>
 
-            <div class="mt-4 pt-3 border-t border-surface-border flex items-center justify-between">
+                    <div class="flex items-center gap-1">
+                        <button type="button"
+                            onclick="openFaqEditModal(${faq.id})"
+                            class="p-1.5 text-brand-navy hover:bg-surface-hover rounded-lg"
+                            title="Edit FAQ">
+                            <span class="material-symbols-outlined text-[18px]">edit</span>
+                        </button>
 
-                <span class="text-xs font-bold ${
-                    isActive ? 'text-emerald-700' : 'text-slate-500'
-                }">
-                    ${pillar.status}
-                </span>
-
-                <div class="flex items-center gap-1">
-
-                    <button type="button"
-                        onclick="openPillarEditModal(${pillar.id})"
-                        class="p-1.5 text-brand-navy hover:bg-surface-hover rounded-lg">
-                        <span class="material-symbols-outlined text-[18px]">edit</span>
-                    </button>
-
-                    <button type="button"
-                        onclick="confirmDelete('pillars', ${pillar.id}, '${pillar.title}')"
-                        class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg">
-                        <span class="material-symbols-outlined text-[18px]">delete</span>
-                    </button>
-
+                        <button type="button"
+                            onclick="confirmDelete('faqs', ${faq.id}, ${JSON.stringify(faq.question).replace(/"/g, '&quot;')})"
+                            class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg"
+                            title="Hapus FAQ">
+                            <span class="material-symbols-outlined text-[18px]">delete</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         `;
@@ -1943,24 +2392,30 @@ function openPillarEditModal(id) {
 
     const form = document.getElementById('form-edit-pillar');
 
+    if (!form) {
+        console.error('Edit pillar form not found');
+        return;
+    }
+
     form.action = "{{ route('admin.pillars.update', ':id') }}"
         .replace(':id', id);
 
     document.getElementById('edit-pillar-name').value = pillar.title || '';
     document.getElementById('edit-pillar-category').value = pillar.category || '';
-    document.getElementById('edit-pillar-short-description').value = pillar.description || '';
-    document.getElementById('edit-pillar-description').value = pillar.full_description || '';
-    document.getElementById('edit-pillar-icon').value = pillar.icon || '';
-    document.getElementById('edit-pillar-activities').value = pillar.activities || '';
-    document.getElementById('edit-pillar-achievements').value = pillar.achievements || '';
-    document.getElementById('edit-pillar-sort-order').value = pillar.sort_order ?? 0;
-    document.getElementById('edit-pillar-is-active').checked =
-        Boolean(Number(pillar.is_active));
+    document.getElementById('edit-pillar-description').value =
+        pillar.full_description || '';
+
+    document.getElementById('edit-pillar-achievements').value =
+        pillar.achievements || '';
+
+    document.getElementById('edit-pillar-sort-order').value =
+        pillar.sort_order ?? 0;
 
     document.getElementById('edit-pillar-image-preview').src =
         pillar.image || 'https://placehold.co/800x450?text=No+Image';
 
     const modal = document.getElementById('modal-edit-pillar');
+
     modal.classList.remove('hidden');
     modal.classList.add('flex');
 }
@@ -1992,6 +2447,49 @@ function closePillarModal() {
     modal.classList.add('hidden');
     modal.classList.remove('flex');
 }
+
+// FAQ Add Modal
+function openFaqAddModal() {
+    const modal = document.getElementById('modal-faq-add');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+}
+
+function closeFaqAddModal() {
+    const modal = document.getElementById('modal-faq-add');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+}
+
+// FAQ Edit Modal
+function openFaqEditModal(id) {
+    const faq = state.faqs.find(item => item.id == id);
+
+    if (!faq) {
+        alert('FAQ tidak ditemukan.');
+        return;
+    }
+
+    document.getElementById('form-faq-edit').action =
+        "{{ route('admin.faqs.update', ':id') }}".replace(':id', id);
+
+    document.getElementById('edit-faq-question').value = faq.question ?? '';
+    document.getElementById('edit-faq-answer').value = faq.answer ?? '';
+    document.getElementById('edit-faq-category').value = faq.category ?? '';
+    document.getElementById('edit-faq-sort-order').value = faq.sort_order ?? 0;
+    document.getElementById('edit-faq-active').checked = Boolean(faq.is_active);
+
+    const modal = document.getElementById('modal-faq-edit');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+}
+
+function closeFaqEditModal() {
+    const modal = document.getElementById('modal-faq-edit');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+}
+
 
 // ================= NEWS CRUD MODALS =================
 
@@ -2145,7 +2643,13 @@ function renderNews() {
 
     document.getElementById('badge-news-count').textContent = state.news.length;
 }
+// Update FAQ Counters
+function updateFaqCounters() {
+    const faqCount = state.faqs.length;
 
+    document.getElementById('kpi-faq-count').textContent = faqCount;
+    document.getElementById('badge-faq-count').textContent = `${faqCount} FAQ`;
+}
     // Toggle Status (Enable / Disable)
     function toggleStatus(module, id) {
         const item = state[module].find(x => x.id === id);
@@ -2173,7 +2677,7 @@ function renderNews() {
                 .replace(':id', id);
 
             document.getElementById('edit-title').name = 'name';
-            document.getElementById('edit-desc').name = 'short_description';
+            document.getElementById('edit-desc').name = 'description';
 
         } else if (module === 'heroSlides') {
             form.action = "{{ route('admin.hero-slides.update', ':id') }}"
@@ -2257,7 +2761,8 @@ function renderNews() {
             facilities: "{{ route('admin.facilities.destroy', ':id') }}",
             tourism: "{{ route('admin.tourism-destinations.destroy', ':id') }}",
             pillars: "{{ route('admin.pillars.destroy', ':id') }}",
-            news: "{{ route('admin.news.destroy', ':id') }}"
+            news: "{{ route('admin.news.destroy', ':id') }}",
+            faqs: "{{ route('admin.faqs.destroy', ':id') }}"
         };
 
         // Delete real database records
@@ -2345,6 +2850,8 @@ window.addEventListener('DOMContentLoaded', () => {
     renderTourism();
     renderPillars();
     renderNews();
+    renderFaq();
+    updateFaqCounters();
 });
 
 function previewLogo(event, previewId) {
@@ -2354,6 +2861,31 @@ function previewLogo(event, previewId) {
         document.getElementById(previewId).src = URL.createObjectURL(file);
     }
 }
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const alerts = [
+            document.getElementById('success-alert'),
+            document.getElementById('error-alert')
+        ];
+
+        alerts.forEach(alert => {
+            if (alert) {
+                setTimeout(() => {
+                    alert.style.opacity = '0';
+                    alert.style.transform = 'translateY(-10px)';
+
+                    setTimeout(() => {
+                        alert.remove();
+                    }, 500);
+
+                }, 4000);
+            }
+        });
+
+    });
+
     </script>
 </body>
 

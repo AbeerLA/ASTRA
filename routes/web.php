@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\HeroSlideController;
+use App\Http\Controllers\Admin\AboutSectionController;
 use App\Http\Controllers\Admin\FacilityController;
 use App\Http\Controllers\Admin\TourismDestinationController;
 use App\Http\Controllers\Admin\TourismPackageController;
@@ -17,7 +18,8 @@ use App\Models\HeroSlide;
 use App\Models\Facility;
 use App\Models\Pillar;
 use App\Models\News;
-
+use App\Models\Faq;
+use App\Models\AboutSection;
 /*
 |--------------------------------------------------------------------------
 | PUBLIC WEBSITE
@@ -31,12 +33,16 @@ Route::get('/', function () {
         ->orderBy('sort_order')
         ->get();
 
-    $facilities = Facility::where('is_active', true)
-        ->orderBy('sort_order')
-        ->get();
+        
+// Homepage: Show only 4 active facilities.
+$facilities = Facility::where('is_active', true)
+    ->orderBy('sort_order')
+    ->take(4)
+    ->get();
 
     $destinations = TourismDestination::where('is_active', true)
         ->orderBy('sort_order')
+        ->take(3)
         ->get();
 
     $pillars = Pillar::where('is_active', true)
@@ -52,13 +58,23 @@ Route::get('/', function () {
         ->take(3)
         ->get();
 
-    return view('pages.home', compact(
-        'slides',
-        'facilities',
-        'destinations',
-        'pillars',
-        'newsItems'
-    ));
+    $faqs = Faq::where('is_active', true)
+        ->orderBy('sort_order')
+        ->get();
+
+
+        // Get About Section
+$aboutSection = AboutSection::first();
+
+return view('pages.home', compact(
+    'slides',
+    'facilities',
+    'destinations',
+    'pillars',
+    'newsItems',
+    'aboutSection',
+    'faqs'
+));
 
 })->name('home');
 
@@ -69,9 +85,15 @@ Route::redirect('/home', '/')
 
 
 // Wisata Page
-Route::view('/wisata', 'pages.wisata')
-    ->name('wisata.index');
+Route::get('/wisata', function () {
 
+    $destinations = TourismDestination::where('is_active', true)
+        ->orderBy('sort_order')
+        ->get();
+
+    return view('pages.wisata', compact('destinations'));
+
+})->name('wisata.index');
 
 // Profil Desa
 Route::redirect('/profil-desa', '/#tentang-desa')
@@ -89,18 +111,36 @@ Route::redirect('/wisata-kampung', '/wisata')
 
 
 // Berita
-Route::redirect('/berita', '/#berita')
-    ->name('news');
+Route::get('/berita', function () {
+    $newsItems = \App\Models\News::where('status', 'published')
+        ->where(function ($query) {
+            $query->whereNull('published_at')
+                ->orWhere('published_at', '<=', now());
+        })
+        ->orderByDesc('published_at')
+        ->get();
+
+    return view('pages.berita', compact('newsItems'));
+})->name('news.index');
 
 
 // Kontak
 Route::redirect('/kontak', '/#footer')
     ->name('contact');
 
-// Facilities Page
-Route::view('/facilities', 'pages.fasilitas')
-    ->name('facilities');
+// Facilities Page: Show ALL active facilities.
+// Newest facility appears first.
+Route::get('/fasilitas', function () {
 
+    $facilities = Facility::where('is_active', true)
+        ->orderByDesc('created_at')
+        ->orderByDesc('id')
+        ->get();
+
+    return view('pages.fasilitas', compact('facilities'));
+
+})->name('facilities');
+    
 
     /*
 |--------------------------------------------------------------------------
@@ -158,6 +198,11 @@ Route::prefix('admin')
         Route::resource('faqs', FaqController::class)
             ->except(['create', 'show', 'edit']);
 
+        // ABOUT SECTION
+        Route::post('/about-section', [AboutSectionController::class, 'update'])
+            ->name('about-section.update');
+
+        // SETTINGS
         Route::get('/settings', [SettingController::class, 'index'])
             ->name('settings.index');
 

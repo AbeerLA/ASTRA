@@ -3,819 +3,701 @@
 @section('content')
 
 <main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]">
-        <div class="flex flex-col w-full">
-            <!-- Top Utility & Breadcrumb Bar -->
-            <section class="w-full bg-surface-container-low py-6">
-                <div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
-                    <!-- Breadcrumbs -->
-                    <nav aria-label="Breadcrumb"
-                        class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md mb-4">
-                        <a class="hover:text-primary transition-colors flex items-center gap-1" data-path="beranda"
-                            href="#">
-                            <span class="material-symbols-outlined text-[16px]">home</span>
-                            Beranda
-                        </a>
-                        <span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
-                        <span class="text-on-surface font-semibold">Sarana Kampung</span>
-                        <span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
-                        <span class="text-secondary font-semibold">Direktori Pemetaan Infrastruktur</span>
-                    </nav>
-                    <!-- Page Header & Overview Metrics -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-end">
-                        <div class="lg:col-span-8 flex flex-col gap-2">
-                            <div
-                                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed w-fit font-label-sm text-label-sm">
-                                <span class="w-2 h-2 rounded-full bg-secondary-container animate-ping"></span>
-                                Database Infrastruktur Pemdes Kepongpongan Terverifikasi
+    <div class="flex flex-col w-full">
+        <!-- Top Utility & Breadcrumb Bar -->
+        <section class="facility-page-header w-full py-8 sm:py-10">
+            <div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
+                <nav aria-label="Breadcrumb" class="facility-breadcrumb flex items-center gap-2 mb-5">
+                    <a class="hover:text-primary transition-colors flex items-center gap-1.5" data-path="beranda" href="#">
+                        <span class="material-symbols-outlined text-[16px]">home</span>
+                        Beranda
+                    </a>
+                    <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+                    <span>Sarana Kampung</span>
+                    <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+                    <span class="facility-breadcrumb-current">Direktori Pemetaan Infrastruktur</span>
+                </nav>
+
+                <div class="max-w-3xl">
+                    <div class="mb-4">
+                        <span class="facility-verification-badge">
+                            <span class="w-1.5 h-1.5 rounded-full"></span>
+                            Database Infrastruktur Pemdes Kepongpongan Terverifikasi
+                        </span>
+                    </div>
+                    <h2 class="facility-page-title">
+                        Sarana Fasilitas Unggulan Warga
+                    </h2>
+                    <p class="facility-page-description">
+                        Transparansi dan pemetaan infrastruktur publik, fasilitas kesehatan, pendidikan, serta
+                        ruang terbuka komunitas Desa Kepongpongan berbasis pemantauan berkala dan partisipasi
+                        warga.
+                    </p>
+                </div>
+            </div>
+        </section>
+<!-- ==========================================
+     FACILITY SHOWCASE
+     One Large Featured + Three Small Cards
+=========================================== -->
+
+<section class="w-full pb-16">
+
+    <div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
+
+        <div id="facilityGrid" class="facility-showcase-grid">
+
+            @forelse ($facilities as $facility)
+
+                <article
+                    class="facility-showcase-card {{ $loop->first ? 'is-featured' : '' }}"
+                >
+
+                    <!-- LARGE FEATURED CARD -->
+
+                    <div class="facility-featured-view">
+
+                        @if ($facility->image_path)
+
+                            <img
+                                src="{{ asset('storage/' . $facility->image_path) }}"
+                                alt="{{ $facility->name }}"
+                                class="facility-featured-image"
+                            >
+
+                        @else
+
+                            <div class="facility-image-placeholder">
+                                <span class="material-symbols-outlined">
+                                    apartment
+                                </span>
                             </div>
-                            <h1 class="font-headline-lg text-headline-lg text-primary tracking-tight"></h1>
-                            <h2 class="font-headline-lg text-headline-lg text-primary"
-                                style="--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; --tw-text-opacity: 1; color: rgb(20, 20, 124); user-select: text !important; outline: none !important; box-shadow: none !important;">
-                                Sarana Fasilitas Unggulan Warga</h2>
-                            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
-                                Transparansi dan pemetaan infrastruktur publik, fasilitas kesehatan, pendidikan, serta
-                                ruang terbuka komunitas Desa Kepongpongan berbasis pemantauan berkala dan partisipasi
-                                warga.
+
+                        @endif
+
+                        <div class="facility-image-overlay"></div>
+
+                        <div class="facility-featured-content">
+
+                        <span class="facility-featured-label">
+                            {{ $facility->category ?? 'Umum' }}
+                        </span>
+
+                            <h2>{{ $facility->name }}</h2>
+
+                            <p>
+                                {{ $facility->short_description
+                                    ?: ($facility->description ?: 'Belum ada deskripsi.') }}
                             </p>
+
+                            @if ($facility->address)
+
+                                <div class="facility-address">
+                                    <span class="material-symbols-outlined">
+                                        location_on
+                                    </span>
+
+                                    {{ $facility->address }}
+                                </div>
+
+                            @endif
+
                         </div>
-                        <!-- Quick Summary Stats Bento Widget -->
-                        <div class="lg:col-span-4 grid grid-cols-3 gap-3">
 
-
-
-                        </div>
                     </div>
+
+
+                    <!-- SMALL CARD -->
+
+                    <button
+                        type="button"
+                        class="facility-compact-view"
+                        aria-label="Tampilkan {{ $facility->name }}"
+                    >
+
+                        <div class="facility-compact-image">
+
+                            @if ($facility->image_path)
+
+                                <img
+                                    src="{{ asset('storage/' . $facility->image_path) }}"
+                                    alt="{{ $facility->name }}"
+                                >
+
+                            @else
+
+                                <span class="material-symbols-outlined">
+                                    apartment
+                                </span>
+
+                            @endif
+
+                        </div>
+
+                        <div class="facility-compact-content">
+
+                            <span class="facility-compact-category">
+                                {{ $facility->category ?? 'Umum' }}
+                            </span>
+
+                            <h3>{{ $facility->name }}</h3>
+
+
+
+                        </div>
+
+                    </button>
+
+                </article>
+
+            @empty
+
+                <div class="facility-empty-state">
+
+                    <span class="material-symbols-outlined">
+                        apartment
+                    </span>
+
+                    <h3>Belum Ada Fasilitas</h3>
+
+                    <p>
+                        Informasi fasilitas desa akan segera tersedia.
+                    </p>
+
                 </div>
-            </section>
-            <!-- Interactive Controls: Live Search, RW Selection, & Map/List Toggle -->
-            <section class="w-full bg-surface-container-lowest shadow-sm sticky top-20 z-30">
-                <div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin py-4">
-                    <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-                        <!-- Search Input -->
-                        <div class="relative flex-1 max-w-2xl">
-                            <div
-                                class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-outline">
-                                <span class="material-symbols-outlined text-[20px]">search</span>
-                            </div>
-                            <input
-                                class="w-full pl-10 pr-10 py-2.5 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container transition-all"
-                                id="facilitySearch" placeholder="Cari nama sarana, lokasi, atau fasilitas..."
-                                type="text">
-                            <button
-                                class="absolute inset-y-0 right-0 pr-3 flex items-center text-outline hover:text-on-surface hidden"
-                                id="clearSearchBtn">
-                                <span class="material-symbols-outlined text-[18px]">cancel</span>
-                            </button>
-                        </div>
-                        <!-- Secondary Controls: RW Filter & View Toggles -->
-                        <div class="flex items-center gap-3 shrink-0">
-                            <!-- RW Filter Dropdown -->
-                            <div class="relative">
-                                <select
-                                    class="appearance-none bg-surface-container-low text-on-surface font-label-md text-label-md py-2.5 pl-3.5 pr-9 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-container cursor-pointer"
-                                    id="rwFilter">
-                                    <option value="all">Semua Wilayah RW</option>
-                                    <option value="RW 01">RW 01 - Dusun Krajan</option>
-                                    <option value="RW 02">RW 02 - Dusun Cantilan</option>
-                                    <option value="RW 03">RW 03 - Dusun Kidul</option>
-                                    <option value="RW 04">RW 04 - Dusun Cirebon Girang</option>
-                                    <option value="RW 05">RW 05 - Dusun Kebon Baru</option>
-                                    <option value="RW 06">RW 06 - Dusun Sariwangi</option>
-                                    <option value="RW 07">RW 07 - Dusun Rancagede</option>
-                                    <option value="RW 08">RW 08 - Dusun Kertaharja</option>
-                                </select>
-                                <div
-                                    class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-outline">
-                                    <span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
-                                </div>
-                            </div>
-                            <!-- View Mode Toggle -->
 
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <!-- Category Pills Filter Bar -->
-            <section class="w-full bg-surface py-5">
-                <div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
-                    <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none"
-                        id="categoryFilterContainer">
-                        <button
-                            class="category-pill active flex items-center gap-2 px-4 py-2 rounded-full font-label-md text-label-md shrink-0 bg-primary-container text-on-primary transition-all shadow-sm"
-                            data-cat="all">
-                            <span>Semua Fasilitas</span>
-                            <span
-                                class="bg-surface-container-lowest/20 px-2 py-0.5 rounded-full text-label-sm font-bold">28</span>
-                        </button>
-                        <button
-                            class="category-pill flex items-center gap-2 px-4 py-2 rounded-full font-label-md text-label-md shrink-0 bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all"
-                            data-cat="pemerintahan">
-                            <span>Publik &amp; Pemerintahan</span>
-                            <span
-                                class="bg-surface-container-lowest px-2 py-0.5 rounded-full text-label-sm font-semibold text-primary">6</span>
-                        </button>
-                        <button
-                            class="category-pill flex items-center gap-2 px-4 py-2 rounded-full font-label-md text-label-md shrink-0 bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all"
-                            data-cat="pendidikan">
-                            <span>Pendidikan &amp; Literasi</span>
-                            <span
-                                class="bg-surface-container-lowest px-2 py-0.5 rounded-full text-label-sm font-semibold text-primary">5</span>
-                        </button>
-                        <button
-                            class="category-pill flex items-center gap-2 px-4 py-2 rounded-full font-label-md text-label-md shrink-0 bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all"
-                            data-cat="kesehatan">
-                            <span>Kesehatan &amp; Posyandu</span>
-                            <span
-                                class="bg-surface-container-lowest px-2 py-0.5 rounded-full text-label-sm font-semibold text-primary">7</span>
-                        </button>
-                        <button
-                            class="category-pill flex items-center gap-2 px-4 py-2 rounded-full font-label-md text-label-md shrink-0 bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all"
-                            data-cat="infrastruktur">
-                            <span>Infrastruktur &amp; Sanitasi</span>
-                            <span
-                                class="bg-surface-container-lowest px-2 py-0.5 rounded-full text-label-sm font-semibold text-primary">5</span>
-                        </button>
-                        <button
-                            class="category-pill flex items-center gap-2 px-4 py-2 rounded-full font-label-md text-label-md shrink-0 bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all"
-                            data-cat="lingkungan">
-                            <span>Lingkungan &amp; Bank Sampah</span>
-                            <span
-                                class="bg-surface-container-lowest px-2 py-0.5 rounded-full text-label-sm font-semibold text-primary">3</span>
-                        </button>
-                        <button
-                            class="category-pill flex items-center gap-2 px-4 py-2 rounded-full font-label-md text-label-md shrink-0 bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all"
-                            data-cat="darurat">
-                            <span>Tanggap Darurat &amp; Evakuasi</span>
-                            <span
-                                class="bg-surface-container-lowest px-2 py-0.5 rounded-full text-label-sm font-semibold text-primary">2</span>
-                        </button>
-                    </div>
-                </div>
-            </section>
-            <!-- Interactive Map Canvas Section (Toggleable or Featured Companion) -->
-            <section class="w-full pb-8" id="mapSection">
+            @endforelse
 
-            </section>
-            <!-- Facility Cards Grid Section -->
-            <section class="w-full pb-16">
-                <div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
-                    <!-- Section Title & Counter Results -->
-                    <div class="flex items-center justify-between mb-6">
-                        <div class="flex items-center gap-2">
-                            <h2 class="font-headline-sm text-headline-sm text-primary">Daftar Inventaris Sarana Desa
-                            </h2>
-                            <span
-                                class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm"
-                                id="resultCountBadge">Menampilkan 6 dari 28</span>
-                        </div>
-                        <div class="text-on-surface-variant font-body-sm text-body-sm hidden sm:block">
-                            Terakhir diperbarui: <span class="font-semibold text-on-surface">14 Februari 2025</span>
-                        </div>
-                    </div>
-                    <!-- Grid Cards -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="facilityGrid">
-                        <!-- Card 1: Kantor Kuwu & Balai Desa Digital -->
-                        <div class="facility-card bg-surface-container-lowest rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
-                            data-category="pemerintahan" data-name="Kantor Kuwu Balai Desa Digital Kepongpongan"
-                            data-rw="RW 02">
-                            <div>
-                                <!-- Card Image Media -->
-                                <div class="relative w-full h-48 rounded-xl overflow-hidden mb-4">
-                                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                        data-alt="Modern Indonesian village hall office building at Kepongpongan Talun Cirebon with clean paved front yard, Indonesian national flag, modern digital service kiosk signage, bright daylight, welcoming civic atmosphere in photorealistic style."
-                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0l4PjXKBglGinUiN5svan7SxZvVUjYVzj7xfFGQDrwDnHwzct4OFw7B9JufVIgP5_IkBLbPeik-rE-iIZDOiJBOHvWDS1t7rAU8BBc5z34XhOSS25Qnk5ZMoVenWVOise9bjNXsosS7zqXE7Nb3T9O9EqvmR-a_jCXXOSPH8NIF169AtCK1CTp4lYrD9SmnMwPSSiEcAq4wcW8FdyVmHMEgIg5IZF35qC499lyA8">
-                                    <div class="absolute top-3 left-3 flex gap-2">
-                                        <span
-                                            class="px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container-lowest/95 backdrop-blur-sm text-primary shadow-sm">
-                                            Pemerintahan
-                                        </span>
-                                        <span
-                                            class="px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-emerald-500/15 text-emerald-800 backdrop-blur-sm">
-                                            Sangat Baik
-                                        </span>
-                                    </div>
-                                    <div
-                                        class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-surface-container-lowest/90 backdrop-blur-sm font-label-sm text-label-sm font-bold text-on-surface flex items-center gap-1 shadow-sm">
-                                        <span
-                                            class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
-                                        RW 02
-                                    </div>
-                                </div>
-                                <!-- Content -->
-                                <div class="flex flex-col gap-1.5">
-                                    <div
-                                        class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
-                                        <span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
-                                        Jam Layanan: 08:00 - 15:30 WIB
-                                    </div>
-                                    <h3
-                                        class="font-title-md text-title-md text-primary font-bold line-clamp-1 group-hover:text-secondary-container transition-colors">
-                                        Kantor Kuwu &amp; Balai Desa Digital Kepongpongan
-                                    </h3>
-                                    <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
-                                        Pusat administrasi kependudukan desa terpadu, aula musyawarah rencana
-                                        pembangunan (Musrenbang), dan layanan anjungan mandiri surat desa online Astra
-                                        Digital.
-                                    </p>
-                                </div>
-                                <!-- Specifications Bento Badges -->
-                                <div
-                                    class="mt-4 pt-3 bg-surface-container-low rounded-xl p-3 grid grid-cols-2 gap-2 text-on-surface font-body-sm text-body-sm">
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined text-[16px] text-primary">wifi</span>
-                                        <span>Wifi 100 Mbps</span>
-                                    </div>
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined text-[16px] text-primary">groups</span>
-                                        <span>Kapasitas 150 Org</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Action Button -->
-                            <div class="mt-5 pt-3 flex items-center justify-between">
-                                <span class="font-label-sm text-label-sm text-on-surface-variant">PJ: Sekdes &amp; Kaur
-                                    Umum</span>
-
-                            </div>
-                        </div>
-                        <!-- Card 2: Posyandu Dahlia Terpadu -->
-                        <div class="facility-card bg-surface-container-lowest rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
-                            data-category="kesehatan" data-name="Posyandu Dahlia Terpadu Layanan Lansia"
-                            data-rw="RW 04">
-                            <div>
-                                <!-- Card Image Media -->
-                                <div class="relative w-full h-48 rounded-xl overflow-hidden mb-4">
-                                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                        data-alt="Community health center posyandu in clean village setting with measuring equipment, digital baby scale, educational nutritional posters, village health cadres in uniform, bright warm morning daylight, friendly welcoming atmosphere."
-                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpSomsDkXtNQ3_fbua47zZaDH5R4RcaYz6NqAF2nkGMpIeBet9oiNeMKlCc13Hwoi1T-0Mf6_WMHAr3ufTIjfXO_DwmKZEqjIt6YVmvtVXh3D5-2ATCU3oPUTLtJK5iTpC3mNyOk1ATv3GIcTLT9roamqIvxr7Bn7pPB1p2K2wjrPKyrQZUlK4CkA6nalmnntYiyP21IHKBCINnMsVpGXGiwaCsoenmnX9V21_y7M">
-                                    <div class="absolute top-3 left-3 flex gap-2">
-                                        <span
-                                            class="px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container-lowest/95 backdrop-blur-sm text-primary shadow-sm">
-                                            Kesehatan
-                                        </span>
-                                        <span
-                                            class="px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-emerald-500/15 text-emerald-800 backdrop-blur-sm">
-                                            Beroperasi Baik
-                                        </span>
-                                    </div>
-                                    <div
-                                        class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-surface-container-lowest/90 backdrop-blur-sm font-label-sm text-label-sm font-bold text-on-surface flex items-center gap-1 shadow-sm">
-                                        <span
-                                            class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
-                                        RW 04
-                                    </div>
-                                </div>
-                                <!-- Content -->
-                                <div class="flex flex-col gap-1.5">
-                                    <div
-                                        class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
-                                        <span
-                                            class="material-symbols-outlined text-[16px] text-secondary-container">event_available</span>
-                                        Jadwal: Selasa Pekan ke-2 &amp; ke-4
-                                    </div>
-                                    <h3
-                                        class="font-title-md text-title-md text-primary font-bold line-clamp-1 group-hover:text-secondary-container transition-colors">
-                                        Posyandu Dahlia Terpadu &amp; Layanan Lansia
-                                    </h3>
-                                    <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
-                                        Fasilitas pemantauan tumbuh kembang balita stunting-free, imunisasi dasar
-                                        lengkap, konsultasi gizi keluarga, serta cek tensi dan gula darah gratis bagi
-                                        lansia.
-                                    </p>
-                                </div>
-                                <!-- Specifications Bento Badges -->
-                                <div
-                                    class="mt-4 pt-3 bg-surface-container-low rounded-xl p-3 grid grid-cols-2 gap-2 text-on-surface font-body-sm text-body-sm">
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined text-[16px] text-primary">scale</span>
-                                        <span>Antropometri Digital</span>
-                                    </div>
-                                    <div class="flex items-center gap-1.5">
-                                        <span
-                                            class="material-symbols-outlined text-[16px] text-primary">vital_signs</span>
-                                        <span>Bidan Desa Siaga</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Action Button -->
-                            <div class="mt-5 pt-3 flex items-center justify-between">
-                                <span class="font-label-sm text-label-sm text-on-surface-variant">PJ: Bidan Desa &amp;
-                                    PKK</span>
-
-                            </div>
-                        </div>
-                        <!-- Card 3: Sentra Pengolahan Sampah & Bank Sampah -->
-                        <div class="facility-card bg-surface-container-lowest rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
-                            data-category="lingkungan" data-name="Sentra Pengolahan Sampah Organik Bank Sampah Bersih"
-                            data-rw="RW 06">
-                            <div>
-                                <!-- Card Image Media -->
-                                <div class="relative w-full h-48 rounded-xl overflow-hidden mb-4">
-                                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                        data-alt="Community organic waste composting shed with labeled sorting bins, compost bins, bio-fertilizer drums, organized neat recycling depot at village fringe surrounded by trees, daytime natural light, clean sustainable sanitation facility."
-                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0bDUPLDgAwNipO7HfFUdKEUBd-CGd5NpCu2z8N6nbQ-t3w7QOPKtfTw0lcbUUACRPkocmRMqvGpNydGY03Bl_LATvcXczv86Y1rPtEyx0J-Li2wxi-RU2xt8w5TKDevGExzZEgZRx1Win9oODBME49bIDJnecA5K3JDS0hfv-Dc5_3WAGqfORw3Z2nfWZW9ID2i62dEP2e1dnxd0e8UUszfJIz412noEM371BvjU">
-                                    <div class="absolute top-3 left-3 flex gap-2">
-                                        <span
-                                            class="px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container-lowest/95 backdrop-blur-sm text-primary shadow-sm">
-                                            Lingkungan
-                                        </span>
-                                        <span
-                                            class="px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-amber-500/15 text-amber-800 backdrop-blur-sm">
-                                            Dalam Pengembangan
-                                        </span>
-                                    </div>
-                                    <div
-                                        class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-surface-container-lowest/90 backdrop-blur-sm font-label-sm text-label-sm font-bold text-on-surface flex items-center gap-1 shadow-sm">
-                                        <span
-                                            class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
-                                        RW 06
-                                    </div>
-                                </div>
-                                <!-- Content -->
-                                <div class="flex flex-col gap-1.5">
-                                    <div
-                                        class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
-                                        <span
-                                            class="material-symbols-outlined text-[16px] text-secondary">compost</span>
-                                        Kapasitas: 850 Kg Pupuk / Bulan
-                                    </div>
-                                    <h3
-                                        class="font-title-md text-title-md text-primary font-bold line-clamp-1 group-hover:text-secondary-container transition-colors">
-                                        Sentra Pengolahan Sampah &amp; Bank Sampah Bersih
-                                    </h3>
-                                    <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
-                                        Program ekonomi sirkular desa: unit pencacah organik maggot Black Soldier Fly
-                                        (BSF), konversi sampah botol plastik menjadi saldo tabungan warga.
-                                    </p>
-                                </div>
-                                <!-- Specifications Bento Badges -->
-                                <div
-                                    class="mt-4 pt-3 bg-surface-container-low rounded-xl p-3 grid grid-cols-2 gap-2 text-on-surface font-body-sm text-body-sm">
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined text-[16px] text-primary">balance</span>
-                                        <span>Timbangan Digital</span>
-                                    </div>
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined text-[16px] text-primary">eco</span>
-                                        <span>Dukungan CSR Astra</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Action Button -->
-                            <div class="mt-5 pt-3 flex items-center justify-between">
-                                <span class="font-label-sm text-label-sm text-on-surface-variant">PJ: KSM Mandiri
-                                    Bersih</span>
-
-                            </div>
-                        </div>
-                        <!-- Card 4: PAUD Mawar Ceria & Pojok Baca Digital Astra -->
-                        <div class="facility-card bg-surface-container-lowest rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
-                            data-category="pendidikan" data-name="PAUD Mawar Ceria Pojok Baca Digital Astra"
-                            data-rw="RW 03">
-                            <div>
-                                <!-- Card Image Media -->
-                                <div class="relative w-full h-48 rounded-xl overflow-hidden mb-4">
-                                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                        data-alt="Vibrant colorful village early childhood education center and modern digital reading room with computer terminals, book racks, low reading tables with children's mats, cheerful bright interior, natural morning sunlight streaming through windows."
-                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEX_VaffioGc8SkfcAH23xIFg-qlTTH0MUjJB_njvcwXcvwQ8w6pEo2kzkYf471JOsBQVcSIaZWs7KsUqVgYBOApjnLb87M4qzHCzQQdqq7bEOJPwAZy4OZkjKeWxn0gEnCFlQsijAMiyqMtNEgAGHKaM6SG89LBf5eDJEWbBTrjY5YQzi5beJ4RffROLUpF49ltnlfqMjEY-BT-Z9kijWVYsxrkrKgLAj2T-kYik">
-                                    <div class="absolute top-3 left-3 flex gap-2">
-                                        <span
-                                            class="px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container-lowest/95 backdrop-blur-sm text-primary shadow-sm">
-                                            Pendidikan
-                                        </span>
-                                        <span
-                                            class="px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-emerald-500/15 text-emerald-800 backdrop-blur-sm">
-                                            Sangat Baik
-                                        </span>
-                                    </div>
-                                    <div
-                                        class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-surface-container-lowest/90 backdrop-blur-sm font-label-sm text-label-sm font-bold text-on-surface flex items-center gap-1 shadow-sm">
-                                        <span
-                                            class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
-                                        RW 03
-                                    </div>
-                                </div>
-                                <!-- Content -->
-                                <div class="flex flex-col gap-1.5">
-                                    <div
-                                        class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
-                                        <span
-                                            class="material-symbols-outlined text-[16px] text-primary">local_library</span>
-                                        Koleksi: 1.200 Judul &amp; E-Book
-                                    </div>
-                                    <h3
-                                        class="font-title-md text-title-md text-primary font-bold line-clamp-1 group-hover:text-secondary-container transition-colors">
-                                        PAUD Mawar Ceria &amp; Pojok Baca Digital Astra
-                                    </h3>
-                                    <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
-                                        Ruang belajar interaktif usia dini dan perpustakaan digital warga desa.
-                                        Dilengkapi 12 unit komputer riset anak sekolah serta akses Wi-Fi Desa Cerdas
-                                        gratis.
-                                    </p>
-                                </div>
-                                <!-- Specifications Bento Badges -->
-                                <div
-                                    class="mt-4 pt-3 bg-surface-container-low rounded-xl p-3 grid grid-cols-2 gap-2 text-on-surface font-body-sm text-body-sm">
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined text-[16px] text-primary">devices</span>
-                                        <span>12 Unit Komputer</span>
-                                    </div>
-                                    <div class="flex items-center gap-1.5">
-                                        <span
-                                            class="material-symbols-outlined text-[16px] text-primary">auto_stories</span>
-                                        <span>Akses Perpusnas</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Action Button -->
-                            <div class="mt-5 pt-3 flex items-center justify-between">
-                                <span class="font-label-sm text-label-sm text-on-surface-variant">PJ: Bunda PAUD
-                                    Desa</span>
-
-                            </div>
-                        </div>
-                        <!-- Card 5: Jembatan Penghubung & Irigasi Tersier -->
-                        <div class="facility-card bg-surface-container-lowest rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
-                            data-category="infrastruktur" data-name="Jembatan Penghubung Dusun Saluran Irigasi Tersier"
-                            data-rw="RW 07">
-                            <div>
-                                <!-- Card Image Media -->
-                                <div class="relative w-full h-48 rounded-xl overflow-hidden mb-4">
-                                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                        data-alt="Concrete village bridge crossing irrigation canal stream between lush green rice paddy fields in rural Cirebon with solar street lamps on posts, motorcyclists crossing safely, clear daytime agricultural scenery."
-                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXscOLu0fOs8eGklitTgceXjLNgDMxVgEeQP5kFNTQSIkvG3A-MSac16DDVs7-K6l1-VDVoAhF1ncC-8lnumOC1oB2p1Yd3MNG_M_EJTolXjwcpzKxm9KYfUXAQ-wBk30r0bGl6R9qUVy4SUXv_fZlmjwemUE2Wb-qxssl2BnqZBP7YGkMHdon9i8STqV40iF-_SUhxh8HUlr396DHt9tOJ7Vmjg7vE6QQxngtOjk">
-                                    <div class="absolute top-3 left-3 flex gap-2">
-                                        <span
-                                            class="px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container-lowest/95 backdrop-blur-sm text-primary shadow-sm">
-                                            Infrastruktur
-                                        </span>
-                                        <span
-                                            class="px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-yellow-500/20 text-yellow-800 backdrop-blur-sm">
-                                            Perlu Pemeliharaan
-                                        </span>
-                                    </div>
-                                    <div
-                                        class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-surface-container-lowest/90 backdrop-blur-sm font-label-sm text-label-sm font-bold text-on-surface flex items-center gap-1 shadow-sm">
-                                        <span
-                                            class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
-                                        RW 07
-                                    </div>
-                                </div>
-                                <!-- Content -->
-                                <div class="flex flex-col gap-1.5">
-                                    <div
-                                        class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
-                                        <span
-                                            class="material-symbols-outlined text-[16px] text-secondary">straighten</span>
-                                        Bentang Jembatan: 45 Meter
-                                    </div>
-                                    <h3
-                                        class="font-title-md text-title-md text-primary font-bold line-clamp-1 group-hover:text-secondary-container transition-colors">
-                                        Jembatan Dusun &amp; Irigasi Pertanian Tersier
-                                    </h3>
-                                    <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
-                                        Urat nadi mobilitas hasil panen mangga gedong gincu dan padi. Saluran irigasi
-                                        mengairi 140 hektar sawah kelompok tani Kepongpongan.
-                                    </p>
-                                </div>
-                                <!-- Specifications Bento Badges -->
-                                <div
-                                    class="mt-4 pt-3 bg-surface-container-low rounded-xl p-3 grid grid-cols-2 gap-2 text-on-surface font-body-sm text-body-sm">
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined text-[16px] text-primary">water</span>
-                                        <span>Debit Air 1.8 m³/s</span>
-                                    </div>
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined text-[16px] text-primary">warning</span>
-                                        <span>Agenda Perbaikan Q2</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Action Button -->
-                            <div class="mt-5 pt-3 flex items-center justify-between">
-                                <span class="font-label-sm text-label-sm text-on-surface-variant">PJ: Kaur Kesra &amp;
-                                    Gapoktan</span>
-
-                            </div>
-                        </div>
-                        <!-- Card 6: Titik Kumpul Evakuasi & Posko Siaga Bencana -->
-                        <div class="facility-card bg-surface-container-lowest rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
-                            data-category="darurat" data-name="Titik Kumpul Evakuasi Utama Posko Siaga Bencana"
-                            data-rw="RW 01">
-                            <div>
-                                <!-- Card Image Media -->
-                                <div class="relative w-full h-48 rounded-xl overflow-hidden mb-4">
-                                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                        data-alt="Expansive village community sports field in Cirebon with green emergency assembly point signage, solar emergency siren tower, disaster preparedness equipment tent, clear blue skies, organized open civil safety zone."
-                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV9dd_ZZfr6YANTjWtC-I3qgNZVw1Z9hyRjsjHEdZpRYDJLS5hMSicaWzkia7OKLtZY-IqYlSBbFlrQjNAmeXwYnpPkDFBXAAZS5ywlN1hPDmw8rzmUsEOxMonfXDmbW8KpkWrYizx0mZLT2suzpMJER_EF_AHNI1_QjHhzn0puxoIQPZ_HB0RPk56fqqzc1kw2EAPEh3wf30zysL2nXoxaX1NXAmXoNFsA4IYfUA">
-                                    <div class="absolute top-3 left-3 flex gap-2">
-                                        <span
-                                            class="px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container-lowest/95 backdrop-blur-sm text-primary shadow-sm">
-                                            Tanggap Darurat
-                                        </span>
-                                        <span
-                                            class="px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-sky-500/15 text-sky-800 backdrop-blur-sm">
-                                            Siaga Siap
-                                        </span>
-                                    </div>
-                                    <div
-                                        class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-surface-container-lowest/90 backdrop-blur-sm font-label-sm text-label-sm font-bold text-on-surface flex items-center gap-1 shadow-sm">
-                                        <span
-                                            class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
-                                        RW 01 (Lapangan Desa)
-                                    </div>
-                                </div>
-                                <!-- Content -->
-                                <div class="flex flex-col gap-1.5">
-                                    <div
-                                        class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
-                                        <span class="material-symbols-outlined text-[16px] text-primary">groups</span>
-                                        Kapasitas: 500 Jiwa Pengungsi
-                                    </div>
-                                    <h3
-                                        class="font-title-md text-title-md text-primary font-bold line-clamp-1 group-hover:text-secondary-container transition-colors">
-                                        Titik Kumpul Evakuasi Utama &amp; Posko Siaga Bencana
-                                    </h3>
-                                    <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
-                                        Lokasi terstandarisasi BPBD Kabupaten Cirebon dan Tim Tanggap Bencana Astra
-                                        untuk mitigasi banjir luapan dan angin puting beliung musiman.
-                                    </p>
-                                </div>
-                                <!-- Specifications Bento Badges -->
-                                <div
-                                    class="mt-4 pt-3 bg-surface-container-low rounded-xl p-3 grid grid-cols-2 gap-2 text-on-surface font-body-sm text-body-sm">
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined text-[16px] text-primary">campaign</span>
-                                        <span>Sirine Early Warning</span>
-                                    </div>
-                                    <div class="flex items-center gap-1.5">
-                                        <span
-                                            class="material-symbols-outlined text-[16px] text-primary">medical_services</span>
-                                        <span>Gudang Tenda Medis</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Action Button -->
-                            <div class="mt-5 pt-3 flex items-center justify-between">
-                                <span class="font-label-sm text-label-sm text-on-surface-variant">PJ: Satgas Linmas
-                                    Desa</span>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Empty State Container (Hidden by default) -->
-                    <div class="hidden py-16 text-center bg-surface-container-lowest rounded-2xl p-8 mt-4 shadow-sm"
-                        id="noResultsState">
-                        <div
-                            class="w-16 h-16 rounded-full bg-surface-container-high text-outline mx-auto flex items-center justify-center mb-4">
-                            <span class="material-symbols-outlined text-[32px]">manage_search</span>
-                        </div>
-                        <h3 class="font-title-md text-title-md text-primary font-bold">Fasilitas Tidak Ditemukan</h3>
-                        <p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto mt-1">
-                            Tidak ada sarana kampung yang cocok dengan kata kunci atau filter yang Anda pilih. Coba
-                            sesuaikan pilihan RW atau kata kunci pencarian.
-                        </p>
-                        <button
-                            class="mt-4 px-4 py-2 rounded-lg bg-primary-fixed text-primary font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all"
-                            id="resetFiltersBtn" type="button">
-                            Reset Filter &amp; Tampilkan Semua
-                        </button>
-                    </div>
-                </div>
-            </section>
-            <!-- Interactive Quick Reporting Banner (Layanan Pengaduan Sarana) -->
-            <section class="w-full pb-20">
-                <div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
-                    <div
-                        class="relative bg-gradient-to-r from-primary via-primary-container to-primary text-on-primary rounded-3xl p-6 sm:p-10 shadow-xl overflow-hidden">
-                        <!-- Subtle Ambient Background Illumination -->
-                        <div
-                            class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none">
-                        </div>
-                        <div
-                            class="absolute left-1/3 -bottom-20 w-64 h-64 rounded-full bg-surface-tint/20 blur-2xl pointer-events-none">
-                        </div>
-                        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                            <div class="lg:col-span-8 flex flex-col gap-3">
-                                <div class="flex items-center gap-2 text-secondary-fixed font-label-md text-label-md">
-                                    <span
-                                        class="material-symbols-outlined text-[20px] text-secondary-container">report_problem</span>
-                                    <span>Layanan Tanggap Sarana Warga Desa Kepongpongan</span>
-                                </div>
-                                <h2 class="font-headline-lg text-headline-lg text-on-primary tracking-tight">
-                                    Menemukan Sarana Rusak atau Butuh Perbaikan Cepat?
-                                </h2>
-                                <p class="font-body-lg text-body-lg text-primary-fixed max-w-2xl leading-relaxed">
-                                    Laporkan kerusakan lampu jalan, saluran air tersumbat, fasilitas posyandu, atau
-                                    jembatan melalui formulir aduan masyarakat terintegrasi. Anda juga dapat
-                                    berkonsultasi langsung secara interaktif dengan Asisten AI Desa untuk pelacakan
-                                    status tiket.
-                                </p>
-                                <!-- Quick Service Metrics -->
-                                <div class="flex flex-wrap items-center gap-6 pt-2">
-                                    <div class="flex items-center gap-2">
-                                        <span
-                                            class="material-symbols-outlined text-secondary-container text-[20px]">timer</span>
-                                        <span class="font-label-md text-label-md text-surface-bright">Respon Satgas &lt;
-                                            24 Jam</span>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <span
-                                            class="material-symbols-outlined text-secondary-container text-[20px]">mark_email_read</span>
-                                        <span class="font-label-md text-label-md text-surface-bright">Terintegrasi
-                                            SP4N-LAPOR</span>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <span
-                                            class="material-symbols-outlined text-secondary-container text-[20px]">verified_user</span>
-                                        <span class="font-label-md text-label-md text-surface-bright">Kerahasiaan
-                                            Pelapor Terjamin</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Action CTA Group -->
-                            <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
-                                <a class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-label-lg text-label-lg text-on-secondary bg-secondary-container hover:bg-secondary transition-all shadow-md"
-                                    data-path="kontak" href="#">
-                                    <span class="material-symbols-outlined text-[20px]">campaign</span>
-                                    <span>Kirim Laporan Kerusakan</span>
-                                </a>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
         </div>
-        <!-- Embedded Interactive Scripts for Filter, Search & View Controls -->
-        <script>
-        (function initSaranaKampungInteractions() {
-            const searchInput = document.getElementById('facilitySearch');
-            const clearBtn = document.getElementById('clearSearchBtn');
-            const rwFilter = document.getElementById('rwFilter');
-            const categoryButtons = document.querySelectorAll('.category-pill');
-            const cards = document.querySelectorAll('.facility-card');
-            const resultCount = document.getElementById('resultCountBadge');
-            const emptyState = document.getElementById('noResultsState');
-            const resetFiltersBtn = document.getElementById('resetFiltersBtn');
-            const mapSection = document.getElementById('mapSection');
-            const viewGridBtn = document.getElementById('viewGridBtn');
-            const viewMapBtn = document.getElementById('viewMapBtn');
-            const toggleExpandMapBtn = document.getElementById('toggleExpandMap');
 
-            let currentCategory = 'all';
-            let currentRW = 'all';
-            let searchQuery = '';
+    </div>
 
-            function filterCards() {
-                let visibleCount = 0;
+</section>
 
-                cards.forEach(card => {
-                    const cardCat = card.getAttribute('data-category') || '';
-                    const cardRw = card.getAttribute('data-rw') || '';
-                    const cardName = (card.getAttribute('data-name') || '').toLowerCase();
-                    const cardText = card.innerText.toLowerCase();
+<!-- END FACILITY SHOWCASE -->
+        <!-- Interactive Quick Reporting Banner (Layanan Pengaduan Sarana) -->
+        <section class="w-full pb-20">
+            <div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
+                <div
+                    class="relative bg-gradient-to-r from-primary via-primary-container to-primary text-on-primary rounded-3xl p-6 sm:p-10 shadow-xl overflow-hidden">
+                    <!-- Subtle Ambient Background Illumination -->
+                    <div
+                        class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none">
+                    </div>
+                    <div
+                        class="absolute left-1/3 -bottom-20 w-64 h-64 rounded-full bg-surface-tint/20 blur-2xl pointer-events-none">
+                    </div>
+                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-8 flex flex-col gap-3">
+                            <div class="flex items-center gap-2 text-secondary-fixed font-label-md text-label-md">
+                                <span
+                                    class="material-symbols-outlined text-[20px] text-secondary-container">report_problem</span>
+                                <span>Layanan Tanggap Sarana Warga Desa Kepongpongan</span>
+                            </div>
+                            <h2 class="font-headline-lg text-headline-lg text-on-primary tracking-tight">
+                                Menemukan Sarana Rusak atau Butuh Perbaikan Cepat?
+                            </h2>
+                            <p class="font-body-lg text-body-lg text-primary-fixed max-w-2xl leading-relaxed">
+                                Laporkan kerusakan lampu jalan, saluran air tersumbat, fasilitas posyandu, atau
+                                jembatan melalui formulir aduan masyarakat terintegrasi. Anda juga dapat
+                                berkonsultasi langsung secara interaktif dengan Asisten AI Desa untuk pelacakan
+                                status tiket.
+                            </p>
+                            <!-- Quick Service Metrics -->
+                            <div class="flex flex-wrap items-center gap-6 pt-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="material-symbols-outlined text-secondary-container text-[20px]">timer</span>
+                                    <span class="font-label-md text-label-md text-surface-bright">Respon Satgas &lt;
+                                        24 Jam</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="material-symbols-outlined text-secondary-container text-[20px]">mark_email_read</span>
+                                    <span class="font-label-md text-label-md text-surface-bright">Terintegrasi
+                                        SP4N-LAPOR</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="material-symbols-outlined text-secondary-container text-[20px]">verified_user</span>
+                                    <span class="font-label-md text-label-md text-surface-bright">Kerahasiaan
+                                        Pelapor Terjamin</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Action CTA Group -->
+                        <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
+                            <a class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-label-lg text-label-lg text-on-secondary bg-secondary-container hover:bg-secondary transition-all shadow-md"
+                                data-path="kontak" href="#">
+                                <span class="material-symbols-outlined text-[20px]">campaign</span>
+                                <span>Kirim Laporan Kerusakan</span>
+                            </a>
 
-                    const matchCat = (currentCategory === 'all') || (cardCat === currentCategory);
-                    const matchRw = (currentRW === 'all') || cardRw.includes(currentRW);
-                    const matchQuery = !searchQuery || cardName.includes(searchQuery) || cardText.includes(
-                        searchQuery);
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- Embedded Interactive Scripts for Filter, Search & View Controls -->
+    <script>
+    (function initSaranaKampungInteractions() {
+        const searchInput = document.getElementById('facilitySearch');
+        const clearBtn = document.getElementById('clearSearchBtn');
+        const rwFilter = document.getElementById('rwFilter');
+        const categoryButtons = document.querySelectorAll('.category-pill');
+        const cards = document.querySelectorAll('.facility-card');
+        const resultCount = document.getElementById('resultCountBadge');
+        const emptyState = document.getElementById('noResultsState');
+        const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+        const mapSection = document.getElementById('mapSection');
+        const viewGridBtn = document.getElementById('viewGridBtn');
+        const viewMapBtn = document.getElementById('viewMapBtn');
+        const toggleExpandMapBtn = document.getElementById('toggleExpandMap');
 
-                    if (matchCat && matchRw && matchQuery) {
-                        card.style.display = 'flex';
-                        visibleCount++;
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
+        let currentCategory = 'all';
+        let currentRW = 'all';
+        let searchQuery = '';
 
-                // Update Result Counter Badge
-                if (resultCount) {
-                    resultCount.textContent = `Menampilkan ${visibleCount} dari 28`;
+        function filterCards() {
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category') || '';
+                const cardRw = card.getAttribute('data-rw') || '';
+                const cardName = (card.getAttribute('data-name') || '').toLowerCase();
+                const cardText = card.innerText.toLowerCase();
+
+                const matchCat = (currentCategory === 'all') || (cardCat === currentCategory);
+                const matchRw = (currentRW === 'all') || cardRw.includes(currentRW);
+                const matchQuery = !searchQuery || cardName.includes(searchQuery) || cardText.includes(
+                    searchQuery);
+
+                if (matchCat && matchRw && matchQuery) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
                 }
-
-                // Empty state handler
-                if (emptyState) {
-                    if (visibleCount === 0) {
-                        emptyState.classList.remove('hidden');
-                    } else {
-                        emptyState.classList.add('hidden');
-                    }
-                }
-            }
-
-            // Category Tabs Event
-            categoryButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    categoryButtons.forEach(b => {
-                        b.classList.remove('bg-primary-container', 'text-on-primary',
-                            'shadow-sm');
-                        b.classList.add('bg-surface-container', 'text-on-surface-variant');
-                    });
-                    btn.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
-                    btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
-
-                    currentCategory = btn.getAttribute('data-cat') || 'all';
-                    filterCards();
-                });
             });
 
-            // Search Input Event
-            if (searchInput) {
-                searchInput.addEventListener('input', (e) => {
-                    searchQuery = e.target.value.trim().toLowerCase();
-                    if (clearBtn) {
-                        if (searchQuery.length > 0) {
-                            clearBtn.classList.remove('hidden');
-                        } else {
-                            clearBtn.classList.add('hidden');
-                        }
+            // Update Result Counter Badge
+            if (resultCount) {
+                resultCount.textContent = `Menampilkan ${visibleCount} dari ${cards.length}`;
+            }
+
+            // Empty state handler
+            if (emptyState) {
+                if (visibleCount === 0) {
+                    emptyState.classList.remove('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                }
+            }
+        }
+
+        // Category Tabs Event
+        categoryButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryButtons.forEach(b => {
+                    b.classList.remove('bg-primary-container', 'text-on-primary',
+                        'shadow-sm');
+                    b.classList.add('bg-surface-container', 'text-on-surface-variant');
+                });
+                btn.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+                btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+
+                currentCategory = btn.getAttribute('data-cat') || 'all';
+                filterCards();
+            });
+        });
+
+        // Search Input Event
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                if (clearBtn) {
+                    if (searchQuery.length > 0) {
+                        clearBtn.classList.remove('hidden');
+                    } else {
+                        clearBtn.classList.add('hidden');
                     }
-                    filterCards();
-                });
-            }
+                }
+                filterCards();
+            });
+        }
 
-            if (clearBtn) {
-                clearBtn.addEventListener('click', () => {
-                    if (searchInput) searchInput.value = '';
-                    searchQuery = '';
-                    clearBtn.classList.add('hidden');
-                    filterCards();
-                });
-            }
+        if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+                if (searchInput) searchInput.value = '';
+                searchQuery = '';
+                clearBtn.classList.add('hidden');
+                filterCards();
+            });
+        }
 
-            // RW Filter Event
-            if (rwFilter) {
-                rwFilter.addEventListener('change', (e) => {
-                    currentRW = e.target.value;
-                    filterCards();
-                });
-            }
+        // RW Filter Event
+        if (rwFilter) {
+            rwFilter.addEventListener('change', (e) => {
+                currentRW = e.target.value;
+                filterCards();
+            });
+        }
 
-            // Reset Filter Button
-            if (resetFiltersBtn) {
-                resetFiltersBtn.addEventListener('click', () => {
-                    if (searchInput) searchInput.value = '';
-                    if (rwFilter) rwFilter.value = 'all';
-                    searchQuery = '';
-                    currentRW = 'all';
-                    currentCategory = 'all';
+        // Reset Filter Button
+        if (resetFiltersBtn) {
+            resetFiltersBtn.addEventListener('click', () => {
+                if (searchInput) searchInput.value = '';
+                if (rwFilter) rwFilter.value = 'all';
+                searchQuery = '';
+                currentRW = 'all';
+                currentCategory = 'all';
 
-                    categoryButtons.forEach(b => {
-                        const isAll = b.getAttribute('data-cat') === 'all';
-                        b.classList.toggle('bg-primary-container', isAll);
-                        b.classList.toggle('text-on-primary', isAll);
-                        b.classList.toggle('bg-surface-container', !isAll);
-                        b.classList.toggle('text-on-surface-variant', !isAll);
-                    });
-
-                    if (clearBtn) clearBtn.classList.add('hidden');
-                    filterCards();
-                });
-            }
-
-            // View Switch Controls (List vs Map Focus)
-            if (viewGridBtn && viewMapBtn && mapSection) {
-                viewGridBtn.addEventListener('click', () => {
-                    viewGridBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
-                    viewGridBtn.classList.remove('text-on-surface-variant');
-                    viewMapBtn.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
-                    viewMapBtn.classList.add('text-on-surface-variant');
-
-                    const gridSection = document.getElementById('facilityGrid');
-                    if (gridSection) {
-                        gridSection.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
+                categoryButtons.forEach(b => {
+                    const isAll = b.getAttribute('data-cat') === 'all';
+                    b.classList.toggle('bg-primary-container', isAll);
+                    b.classList.toggle('text-on-primary', isAll);
+                    b.classList.toggle('bg-surface-container', !isAll);
+                    b.classList.toggle('text-on-surface-variant', !isAll);
                 });
 
-                viewMapBtn.addEventListener('click', () => {
-                    viewMapBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
-                    viewMapBtn.classList.remove('text-on-surface-variant');
-                    viewGridBtn.classList.remove('bg-surface-container-lowest', 'text-primary',
-                    'shadow-sm');
-                    viewGridBtn.classList.add('text-on-surface-variant');
+                if (clearBtn) clearBtn.classList.add('hidden');
+                filterCards();
+            });
+        }
 
-                    mapSection.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'center'
-                    });
-                });
-            }
+        // View Switch Controls (List vs Map Focus)
+        if (viewGridBtn && viewMapBtn && mapSection) {
+            viewGridBtn.addEventListener('click', () => {
+                viewGridBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+                viewGridBtn.classList.remove('text-on-surface-variant');
+                viewMapBtn.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+                viewMapBtn.classList.add('text-on-surface-variant');
 
-            // Map Expand Toggle Button
-            if (toggleExpandMapBtn && mapSection) {
-                toggleExpandMapBtn.addEventListener('click', () => {
-                    mapSection.scrollIntoView({
+                const gridSection = document.getElementById('facilityGrid');
+                if (gridSection) {
+                    gridSection.scrollIntoView({
                         behavior: 'smooth',
                         block: 'start'
                     });
-                });
-            }
-        })();
-        </script>
-    </main>
+                }
+            });
 
+            viewMapBtn.addEventListener('click', () => {
+                viewMapBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+                viewMapBtn.classList.remove('text-on-surface-variant');
+                viewGridBtn.classList.remove('bg-surface-container-lowest', 'text-primary',
+                    'shadow-sm');
+                viewGridBtn.classList.add('text-on-surface-variant');
+
+                mapSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            });
+        }
+
+        // Map Expand Toggle Button
+        if (toggleExpandMapBtn && mapSection) {
+            toggleExpandMapBtn.addEventListener('click', () => {
+                mapSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        }
+    })();
+    </script>
+    <script>
+
+/* ==========================================
+   FACILITY FEATURED SWITCHER
+
+   When a small card is clicked:
+   1. Move it to the featured position.
+   2. Remove featured status from old card.
+   3. Make selected card the new featured card.
+========================================== */
+
+(function () {
+
+    const grid = document.getElementById('facilityGrid');
+
+    if (!grid) return;
+
+    grid.addEventListener('click', function (event) {
+
+        const button = event.target.closest('.facility-compact-view');
+
+        if (!button) return;
+
+        const selectedCard = button.closest('.facility-showcase-card');
+
+        const currentFeatured = grid.querySelector(
+            '.facility-showcase-card.is-featured'
+        );
+
+        if (!selectedCard || !currentFeatured) return;
+
+        // No action if already featured.
+        if (selectedCard === currentFeatured) return;
+
+        // Move selected card before the previous featured card.
+        grid.insertBefore(selectedCard, currentFeatured);
+
+        // Previous featured card becomes compact.
+        currentFeatured.classList.remove('is-featured');
+
+        // Selected card becomes featured.
+        selectedCard.classList.add('is-featured');
+
+    });
+
+})();
+
+</script>
+</main>
+<style>
+/* ==========================================
+   FACILITIES PAGE — REFERENCE DESIGN
+========================================== */
+.facility-page-header {
+    background: rgba(244, 242, 255, 0.82);
+    border-bottom: 1px solid rgba(99, 102, 241, 0.12);
+}
+.facility-breadcrumb {
+    color: #64748b;
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+}
+.facility-breadcrumb a { display: inline-flex; align-items: center; gap: 6px; }
+.facility-breadcrumb .material-symbols-outlined { color: #94a3b8; }
+.facility-breadcrumb-current { color: #fc6c29; font-weight: 700; }
+.facility-verification-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    color: #fc6c29;
+    background: rgba(252, 108, 41, 0.10);
+    border: 1px solid rgba(252, 108, 41, 0.20);
+    font: 600 11px/1.5 Inter, sans-serif;
+}
+.facility-verification-badge > span { background: #fc6c29; }
+.facility-page-title {
+    margin: 0 0 12px;
+    color: #14147c;
+    font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+.facility-page-description {
+    max-width: 760px;
+    color: #64748b;
+    font: 400 14px/1.8 Inter, sans-serif;
+}
+
+/* Bento grid */
+.facility-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 164px;
+    gap: 20px;
+}
+.facility-showcase-card {
+    position: relative;
+    min-width: 0;
+    min-height: 164px;
+    overflow: hidden;
+    border: 1px solid #f1f5f9;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: box-shadow .3s ease, border-color .3s ease;
+}
+.facility-showcase-card:hover {
+    border-color: rgba(252, 108, 41, .30);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, .09);
+}
+.facility-showcase-card.is-featured {
+    grid-column: span 2;
+    grid-row: span 3;
+    min-height: 516px;
+    border: 0;
+    border-radius: 16px;
+    background: #0e1140;
+}
+.facility-featured-view { display: none; position: absolute; inset: 0; }
+.facility-showcase-card.is-featured .facility-featured-view {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+.facility-featured-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+.facility-showcase-card.is-featured:hover .facility-featured-image { transform: scale(1.05); }
+.facility-image-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e9eaf5;
+}
+.facility-image-placeholder span { color: #14147c; font-size: 80px; }
+.facility-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #0e1140 0%, rgba(14,17,64,.72) 48%, transparent 100%);
+}
+.facility-featured-content {
+    position: relative;
+    z-index: 2;
+    padding: 32px 36px;
+    color: #fff;
+}
+.facility-featured-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fc6c29;
+    color: #fff;
+    font: 700 10px/1.5 Inter, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.facility-featured-content h2 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -.025em;
+}
+.facility-featured-content p {
+    max-width: 650px;
+    color: rgba(226,232,240,.92);
+    font: 400 14px/1.8 Inter, sans-serif;
+}
+.facility-address {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    color: rgba(226,232,240,.9);
+    font: 500 12px/1.6 Inter, sans-serif;
+}
+.facility-address .material-symbols-outlined { font-size: 17px; }
+
+/* Horizontal compact facility cards */
+.facility-compact-view {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-height: 164px;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+}
+.facility-showcase-card.is-featured .facility-compact-view { display: none; }
+.facility-compact-image {
+    width: 38%;
+    max-width: 160px;
+    min-width: 112px;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+}
+.facility-compact-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+.facility-compact-view:hover .facility-compact-image img { transform: scale(1.05); }
+.facility-compact-image > span { color: #14147c; font-size: 38px; }
+.facility-compact-content {
+    flex: 1;
+    min-width: 0;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.facility-compact-category {
+    margin-bottom: 7px;
+    color: #fc6c29;
+    font: 700 10px/1.5 Inter, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.facility-compact-content h3 {
+    color: #14147c;
+    font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    transition: color .25s ease;
+}
+.facility-compact-view:hover .facility-compact-content h3 { color: #fc6c29; }
+.facility-empty-state {
+    grid-column: 1 / -1;
+    padding: 70px 20px;
+    border: 1px solid #f1f5f9;
+    border-radius: 16px;
+    background: #fff;
+    text-align: center;
+}
+.facility-empty-state > span { color: #14147c; font-size: 55px; }
+.facility-empty-state h3 {
+    margin-top: 15px;
+    color: #14147c;
+    font: 800 22px/1.3 'Plus Jakarta Sans', Inter, sans-serif;
+}
+.facility-empty-state p { margin-top: 8px; color: #64748b; font: 14px/1.7 Inter, sans-serif; }
+
+@media (max-width: 1023px) {
+    .facility-showcase-grid { grid-auto-rows: 155px; gap: 16px; }
+    .facility-showcase-card.is-featured { min-height: 497px; }
+    .facility-compact-content { padding: 14px; }
+    .facility-compact-image { width: 36%; min-width: 95px; }
+}
+@media (max-width: 640px) {
+    .facility-page-header { padding-top: 26px; padding-bottom: 30px; }
+    .facility-breadcrumb { flex-wrap: wrap; font-size: 11px; }
+    .facility-verification-badge { font-size: 10px; }
+    .facility-page-title { font-size: 29px; }
+    .facility-page-description { font-size: 13px; }
+    .facility-showcase-grid { grid-template-columns: 1fr; grid-auto-rows: 145px; gap: 12px; }
+    .facility-showcase-card.is-featured {
+        grid-column: span 1;
+        grid-row: span 1;
+        min-height: 340px;
+    }
+    .facility-featured-content { padding: 22px; }
+    .facility-featured-content h2 { font-size: 25px; }
+    .facility-featured-content p { font-size: 13px; }
+    .facility-compact-image { width: 36%; min-width: 105px; }
+    .facility-compact-content { padding: 12px; }
+    .facility-compact-content h3 { font-size: 14px; }
+}
+</style>
 @endsection

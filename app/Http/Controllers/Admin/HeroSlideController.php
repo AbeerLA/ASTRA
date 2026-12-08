@@ -4,12 +4,14 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\HeroSlide;
+use App\Models\AboutSection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Facility;
 use App\Models\TourismDestination;
 use App\Models\Pillar;
 use App\Models\News;
+use App\Models\Faq;
 use App\Models\Setting;
 
 class HeroSlideController extends Controller
@@ -35,7 +37,7 @@ public function index()
         'id' => $facility->id,
         'title' => $facility->name,
         'category' => $facility->category,
-        'description' => $facility->short_description,
+        'description' => $facility->description,
         'image' => $facility->image_path
             ? asset('storage/' . $facility->image_path)
             : 'https://placehold.co/120x90?text=Facility',
@@ -107,8 +109,24 @@ $newsData = $news->map(fn ($article) => [
     'status' => $article->status,
 ])->values();
 
+// Get FAQs
+$faqs = Faq::orderBy('sort_order')->get();
+
+$faqsData = $faqs->map(fn ($faq) => [
+    'id' => $faq->id,
+    'question' => $faq->question,
+    'answer' => $faq->answer,
+    'category' => $faq->category,
+    'sort_order' => $faq->sort_order,
+    'is_active' => $faq->is_active,
+    'status' => $faq->is_active ? 'Aktif' : 'Nonaktif',
+])->values();
+
 // Get Website Logos
 $settings = Setting::pluck('value', 'key');
+
+// Get About Section
+$aboutSection = AboutSection::first();
 
 return view('admin.layouts.app', compact(
     'heroSlides',
@@ -117,7 +135,9 @@ return view('admin.layouts.app', compact(
     'pillarsData',
     'pillarsCount',
     'newsData',
-    'settings'
+    'faqsData',
+    'settings',
+    'aboutSection'
 ));
 }
 

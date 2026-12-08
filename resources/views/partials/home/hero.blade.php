@@ -80,7 +80,6 @@
                 </div>
                 <!-- Carousel Controls (Bottom Right) -->
                 <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center gap-4">
-                    <!-- Prev / Next Navigation Arrows -->
 
                     <!-- Pagination Dots -->
                     <div class="flex items-center gap-1.5 ml-2" id="hero-dots">

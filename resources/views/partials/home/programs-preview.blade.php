@@ -7,7 +7,7 @@
                             <span class="material-symbols-outlined text-[14px]">handshake</span>
                             <span>Semangat Astra Terpadu Untuk (SATU) Indonesia</span>
                         </div>
-                        <h2 class="font-headline-lg text-headline-lg text-primary">4 Pilar Keberlanjutan Astra Desa
+                        <h2 class="font-headline-lg text-headline-lg text-primary">Pilar Keberlanjutan Astra Desa
                             Digital</h2>
                         <p class="font-body-md text-body-md text-on-surface-variant mt-2">
                             Program intervensi komprehensif dari hulu ke hilir untuk menciptakan kemandirian warga yang
@@ -21,11 +21,24 @@
     <div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
 
         <div>
-            <div class="w-14 h-14 rounded-2xl {{ $index % 2 === 0 ? 'bg-secondary-fixed text-secondary' : 'bg-primary-fixed text-primary' }} flex items-center justify-center mb-6">
-                <span class="material-symbols-outlined text-[32px]">
-                    {{ $pillar->icon ?: 'verified' }}
-                </span>
-            </div>
+<div class="w-full h-48 rounded-xl overflow-hidden mb-6 bg-surface-container">
+
+    @if ($pillar->cover_image)
+        <img
+            src="{{ asset('storage/' . $pillar->cover_image) }}"
+            alt="{{ $pillar->name }}"
+            class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+            loading="lazy"
+        >
+    @else
+        <div class="w-full h-full flex items-center justify-center bg-primary-fixed">
+            <span class="material-symbols-outlined text-5xl text-primary">
+                image
+            </span>
+        </div>
+    @endif
+
+</div>
 
             <span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider block mb-1">
                 Pilar {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
@@ -35,9 +48,9 @@
                 {{ $pillar->name }}
             </h3>
 
-            <p class="font-body-md text-body-md text-on-surface-variant mb-4">
-                {{ $pillar->short_description }}
-            </p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+    {{ $pillar->description }}
+</p>
         </div>
 
         @if ($pillar->achievements)

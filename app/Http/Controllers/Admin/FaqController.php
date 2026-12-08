@@ -29,8 +29,7 @@ class FaqController extends Controller
 
         Faq::create($validated);
 
-        return redirect()
-            ->route('admin.faqs.index')
+        return redirect()->route('admin.dashboard')
             ->with('success', 'FAQ created successfully.');
     }
 
@@ -48,17 +47,15 @@ class FaqController extends Controller
 
         $faq->update($validated);
 
-        return redirect()
-            ->route('admin.faqs.index')
-            ->with('success', 'FAQ updated successfully.');
+return redirect()->route('admin.dashboard')
+    ->with('success', 'FAQ updated successfully.');
     }
 
     public function destroy(Faq $faq)
     {
         $faq->delete();
 
-        return redirect()
-            ->route('admin.faqs.index')
-            ->with('success', 'FAQ deleted successfully.');
+return redirect()->route('admin.dashboard')
+    ->with('success', 'FAQ deleted successfully.');
     }
 }
