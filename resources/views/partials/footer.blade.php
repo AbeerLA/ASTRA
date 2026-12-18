@@ -31,55 +31,6 @@
 <!-- ================= SERA & VILLAGE SOCIAL MEDIA ================= -->
 <div class="flex flex-wrap items-center gap-3 pt-space-xs">
 
-    <!-- SERA WEBSITE -->
-    <a href="https://www.sera.astra.co.id/"
-        target="_blank" rel="noopener noreferrer"
-        aria-label="SERA Official Website"
-        title="SERA Official Website"
-        class="footer-social-icon">
-
-        <span class="material-symbols-outlined">language</span>
-    </a>
-
-
-    <!-- SERA INSTAGRAM -->
-    <a href="https://www.instagram.com/serasiautoraya/"
-        target="_blank" rel="noopener noreferrer"
-        aria-label="SERA Instagram"
-        title="SERA Instagram"
-        class="footer-social-icon">
-
-        <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="1.8"
-            stroke-linecap="round" stroke-linejoin="round"
-            class="w-5 h-5">
-
-            <rect x="3" y="3" width="18" height="18" rx="5"/>
-            <circle cx="12" cy="12" r="4"/>
-            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
-        </svg>
-    </a>
-
-
-    <!-- SERA LINKEDIN -->
-    <a href="https://id.linkedin.com/company/pt.-serasi-autoraya"
-        target="_blank" rel="noopener noreferrer"
-        aria-label="SERA LinkedIn"
-        title="SERA LinkedIn"
-        class="footer-social-icon">
-
-        <svg viewBox="0 0 24 24" fill="currentColor"
-            class="w-5 h-5">
-
-            <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.34 18H5.67V9.4h2.67ZM7 8.23a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1ZM18.34 18h-2.67v-4.18c0-1-.02-2.29-1.4-2.29-1.4 0-1.61 1.09-1.61 2.22V18H10V9.4h2.56v1.17h.04a2.8 2.8 0 0 1 2.52-1.39c2.7 0 3.22 1.78 3.22 4.1Z"/>
-        </svg>
-    </a>
-
-
-    <!-- DIVIDER -->
-    <span class="h-7 w-px bg-outline-variant/70 mx-1"></span>
-
-
     <!-- DESA KEPONGPONGAN INSTAGRAM - SPECIAL -->
     <a href="https://www.instagram.com/dsa_kepongpongan/"
         target="_blank" rel="noopener noreferrer"
@@ -104,37 +55,137 @@
 <!-- END SERA SOCIAL MEDIA -->
 
 
-                <!-- ================= SPONSORS & PARTNERS LOGOS ================= -->
-                <div class="pt-2 flex flex-col gap-2">
+<!-- ================= SPONSORS & PARTNERS LOGOS ================= -->
+<div class="pt-2 flex flex-col gap-2">
 
-                    <span class="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider">
-                        Didukung &amp; Bermitra Dengan:
-                    </span>
+    <span class="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider">
+        Didukung &amp; Bermitra Dengan:
+    </span>
 
-                    <div class="flex flex-wrap items-center gap-3 pt-1">
+    <div class="flex flex-wrap items-center gap-3 pt-1">
+
+        <!-- ================= DESA SEJAHTERA ASTRA ================= -->
+        <div class="footer-sponsor">
+
+            <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg5b-AFsaX6-89RAhvgFxrYbfki4OlPS1h5iGpGMzh1-AUHzGXx7ivrgu6kZTG0HN3OJg4s9i0_VPJ7aIzx4RDIS5SjzFXAEEstvRw4i8UZ7dKc_LQ_G5kY_J9Xt9fCtofUKVE9eDv3CUQV6sFtS9x4l0VBZisPKGtktIdxGwGqa8MWEqwj5hk0yrTSP3NvAu4e21ns-PO_Z8dPYM6rymlCAxYIbDYq7olsfzPAcSA_chE8FKP-fUq"
+                alt="Desa Sejahtera Astra"
+                class="h-7 w-auto object-contain"
+            >
+
+            <div class="footer-sponsor-overlay">
+
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/company/pt.-astra-international" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.34 18H5.67V9.4h2.67ZM7 8.23a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1ZM18.34 18h-2.67v-4.18c0-1-.02-2.29-1.4-2.29-1.4 0-1.61 1.09-1.61 2.22V18H10V9.4h2.56v1.17h.04a2.8 2.8 0 0 1 2.52-1.39c2.7 0 3.22 1.78 3.22 4.1Z"/>
+                    </svg>
+                </a>
+
+                <!-- Website -->
+                <a href="https://www.astra.co.id/en/about-astra" target="_blank" rel="noopener noreferrer" title="Website">
+                    <span class="material-symbols-outlined">language</span>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/SATU_indonesia/" target="_blank" rel="noopener noreferrer" title="Instagram">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
+                    </svg>
+                </a>
+
+            </div>
+        </div>
 
 
-                        <!-- Desa Sejahtera Astra -->
-                        <div class="px-2.5 py-1.5 flex items-center justify-center">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg5b-AFsaX6-89RAhvgFxrYbfki4OlPS1h5iGpGMzh1-AUHzGXx7ivrgu6kZTG0HN3OJg4s9i0_VPJ7aIzx4RDIS5SjzFXAEEstvRw4i8UZ7dKc_LQ_G5kY_J9Xt9fCtofUKVE9eDv3CUQV6sFtS9x4l0VBZisPKGtktIdxGwGqa8MWEqwj5hk0yrTSP3NvAu4e21ns-PO_Z8dPYM6rymlCAxYIbDYq7olsfzPAcSA_chE8FKP-fUq"
-                                alt="Desa Sejahtera Astra" class="h-7 w-auto object-contain">
-                        </div>
+        <!-- ================= SERA ================= -->
+        <div class="footer-sponsor">
 
-                        <!-- SERA -->
-                        <div class="px-2.5 py-1.5 flex items-center justify-center">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkDJ_5CVyUpg_nGqx_XxDzL8LVdIxVckmNCc-R1fFHj1QSusmnCaXbmUDEvV9aQLGm7BgXRiubqTotFaQ1Y8QygePUE2XOlXI4M3XaQvsnGIEnw858dG03l2SRwegy0-tlUMW8ojnkiSaEt_UFgnlMF7YEJhBZcdbeZADN9qw4qQM6vOfoir5eSmkD9vSkSM2UCGjOkSbgfDNG6EbRbh6EctUejV7rpMHh4P3hhGiFmvLDyWOLFtST"
-                                alt="SERA member of Astra" class="h-7 w-auto object-contain">
-                        </div>
+            <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkDJ_5CVyUpg_nGqx_XxDzL8LVdIxVckmNCc-R1fFHj1QSusmnCaXbmUDEvV9aQLGm7BgXRiubqTotFaQ1Y8QygePUE2XOlXI4M3XaQvsnGIEnw858dG03l2SRwegy0-tlUMW8ojnkiSaEt_UFgnlMF7YEJhBZcdbeZADN9qw4qQM6vOfoir5eSmkD9vSkSM2UCGjOkSbgfDNG6EbRbh6EctUejV7rpMHh4P3hhGiFmvLDyWOLFtST"
+                alt="SERA member of Astra"
+                class="h-7 w-auto object-contain"
+            >
 
-                        <!-- Smaart Kreasi Digital -->
-                        <div class="px-2.5 py-1.5 flex items-center justify-center">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ5lGc-TNuHOcTaKmqpdkwICcaUNhwjG7uz6ydXwVHWppIY_xuPFyE9k43mgyEaTknQQErQtXRQ-FNf6GTbKHfgQg7r0ryjzH1fOQjHqHhynHF8S4bSi11nv8s5gp6k6mssk6FDnS7Hkyj1vlINTYkDjMmS9_oJtiYpojLy9nHC-4JqCXv7BntPzEEV7R7koH9KlAR0DNY6c-nSWMavJLH6o2kmy_AxeMej7YyEZil_VkH9eBLZ4I_"
-                                alt="Smaart Kreasi Digital" class="h-7 w-auto object-contain">
-                        </div>
+            <div class="footer-sponsor-overlay">
 
-                    </div>
-                </div>
-                <!-- END SPONSORS & PARTNERS LOGOS -->
+                <!-- LinkedIn -->
+                <a href="https://id.linkedin.com/company/pt.-serasi-autoraya"
+                    target="_blank" rel="noopener noreferrer" title="SERA LinkedIn">
+
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.34 18H5.67V9.4h2.67ZM7 8.23a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1ZM18.34 18h-2.67v-4.18c0-1-.02-2.29-1.4-2.29-1.4 0-1.61 1.09-1.61 2.22V18H10V9.4h2.56v1.17h.04a2.8 2.8 0 0 1 2.52-1.39c2.7 0 3.22 1.78 3.22 4.1Z"/>
+                    </svg>
+                </a>
+
+                <!-- Website -->
+                <a href="https://www.sera.astra.co.id/"
+                    target="_blank" rel="noopener noreferrer" title="SERA Website">
+
+                    <span class="material-symbols-outlined">language</span>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/serasiautoraya/"
+                    target="_blank" rel="noopener noreferrer" title="SERA Instagram">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
+                    </svg>
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- ================= SMAART KREASI DIGITAL ================= -->
+        <div class="footer-sponsor">
+
+            <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ5lGc-TNuHOcTaKmqpdkwICcaUNhwjG7uz6ydXwVHWppIY_xuPFyE9k43mgyEaTknQQErQtXRQ-FNf6GTbKHfgQg7r0ryjzH1fOQjHqHhynHF8S4bSi11nv8s5gp6k6mssk6FDnS7Hkyj1vlINTYkDjMmS9_oJtiYpojLy9nHC-4JqCXv7BntPzEEV7R7koH9KlAR0DNY6c-nSWMavJLH6o2kmy_AxeMej7YyEZil_VkH9eBLZ4I_"
+                alt="Smaart Kreasi Digital"
+                class="h-7 w-auto object-contain"
+            >
+
+            <div class="footer-sponsor-overlay">
+
+                <!-- LinkedIn -->
+                <a href="info@smaart.id" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.34 18H5.67V9.4h2.67ZM7 8.23a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1ZM18.34 18h-2.67v-4.18c0-1-.02-2.29-1.4-2.29-1.4 0-1.61 1.09-1.61 2.22V18H10V9.4h2.56v1.17h.04a2.8 2.8 0 0 1 2.52-1.39c2.7 0 3.22 1.78 3.22 4.1Z"/>
+                    </svg>
+                </a>
+
+                <!-- Website -->
+                <a href="https://smaart.id/" target="_blank" rel="noopener noreferrer" title="Website">
+                    <span class="material-symbols-outlined">language</span>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/smaart.digital/" target="_blank" rel="noopener noreferrer" title="Instagram">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
+                    </svg>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- END SPONSORS & PARTNERS LOGOS -->
 
             </div>
             <!-- END BRAND INFORMATION -->
@@ -311,22 +362,73 @@
 <style>
 /* ================= FOOTER SOCIAL ICONS ================= */
 
-.footer-social-icon {
-    width: 40px;
-    height: 40px;
-    display: inline-flex;
+/* ================= SPONSOR LOGO HOVER ================= */
+
+.footer-sponsor {
+    position: relative;
+    padding: 10px 12px;
+    display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 9999px;
-    background: #F1F0F5;
-    color: #2D3091;
+    min-height: 48px;
+    border-radius: 10px;
     transition: all 0.3s ease;
 }
 
-.footer-social-icon:hover {
+/* Social Icons Overlay */
+
+.footer-sponsor-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Show Icons on Hover or Keyboard Focus */
+
+.footer-sponsor:hover .footer-sponsor-overlay,
+.footer-sponsor:focus-within .footer-sponsor-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Individual Social Icons */
+
+.footer-sponsor-overlay a {
+    width: 29px;
+    height: 29px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     background: #F16421;
     color: #FFFFFF;
+
+    border-radius: 50%;
+    font-size: 14px;
+
+    transition: all 0.3s ease;
+}
+
+/* Icon Hover */
+
+.footer-sponsor-overlay a:hover {
+    background: #2D3091;
     transform: translateY(-3px);
+}
+
+.footer-sponsor-overlay a .material-symbols-outlined {
+    font-size: 17px;
 }
 
 

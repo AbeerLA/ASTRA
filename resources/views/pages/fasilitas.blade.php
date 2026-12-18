@@ -49,63 +49,147 @@
 
             @forelse ($facilities as $facility)
 
+            @php
+    $mediaItems = $facility->media->map(function ($media) {
+        return [
+            'id' => $media->id,
+            'type' => $media->type,
+            'url' => $media->file_path
+                ? asset('storage/' . $media->file_path)
+                : $media->video_url,
+        ];
+    });
+
+    // Legacy image fallback
+    if ($mediaItems->isEmpty() && $facility->image_path) {
+        $imageUrl = \Illuminate\Support\Str::startsWith(
+            $facility->image_path,
+            ['http://', 'https://']
+        )
+            ? $facility->image_path
+            : asset('storage/' . $facility->image_path);
+
+        $mediaItems->push([
+            'id' => 'legacy-' . $facility->id,
+            'type' => 'image',
+            'url' => $imageUrl,
+        ]);
+    }
+@endphp
+
                 <article
                     class="facility-showcase-card {{ $loop->first ? 'is-featured' : '' }}"
                 >
 
                     <!-- LARGE FEATURED CARD -->
+<div class="facility-featured-view">
 
-                    <div class="facility-featured-view">
+    <!-- MEDIA GALLERY -->
+    <div class="facility-gallery w-full h-full absolute inset-0"
+         data-current="0">
 
-                        @if ($facility->image_path)
+        @forelse ($mediaItems as $index => $media)
 
-                            <img
-                                src="{{ asset('storage/' . $facility->image_path) }}"
-                                alt="{{ $facility->name }}"
-                                class="facility-featured-image"
-                            >
+            <div class="facility-gallery-slide absolute inset-0 {{ $index === 0 ? '' : 'hidden' }}"
+                 data-index="{{ $index }}">
 
-                        @else
+                @if ($media['type'] === 'image')
 
-                            <div class="facility-image-placeholder">
-                                <span class="material-symbols-outlined">
-                                    apartment
-                                </span>
-                            </div>
+                    <img
+                        src="{{ $media['url'] }}"
+                        alt="{{ $facility->name }}"
+                        class="facility-featured-image"
+                    >
 
-                        @endif
+                @else
 
-                        <div class="facility-image-overlay"></div>
+                    <video
+                        src="{{ $media['url'] }}"
+                        class="facility-featured-image"
+                        controls
+                        muted
+                        playsinline
+                        preload="metadata">
+                    </video>
 
-                        <div class="facility-featured-content">
+                @endif
 
-                        <span class="facility-featured-label">
-                            {{ $facility->category ?? 'Umum' }}
-                        </span>
+            </div>
 
-                            <h2>{{ $facility->name }}</h2>
+        @empty
 
-                            <p>
-                                {{ $facility->short_description
-                                    ?: ($facility->description ?: 'Belum ada deskripsi.') }}
-                            </p>
+            <div class="facility-image-placeholder">
+                <span class="material-symbols-outlined">
+                    apartment
+                </span>
+            </div>
 
-                            @if ($facility->address)
+        @endforelse
 
-                                <div class="facility-address">
-                                    <span class="material-symbols-outlined">
-                                        location_on
-                                    </span>
+        @if ($mediaItems->count() > 1)
 
-                                    {{ $facility->address }}
-                                </div>
+            <!-- PREVIOUS -->
+            <button
+                type="button"
+                onclick="changeStandaloneFacilityMedia(this, -1)"
+                class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center transition"
+                aria-label="Previous media">
 
-                            @endif
+                <span class="material-symbols-outlined">chevron_left</span>
+            </button>
 
-                        </div>
+            <!-- NEXT -->
+            <button
+                type="button"
+                onclick="changeStandaloneFacilityMedia(this, 1)"
+                class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center transition"
+                aria-label="Next media">
 
-                    </div>
+                <span class="material-symbols-outlined">chevron_right</span>
+            </button>
 
+            <!-- COUNTER -->
+            <div class="absolute bottom-5 right-5 z-20 px-3 py-1.5 rounded-full bg-black/60 text-white text-xs font-semibold">
+                <span class="facility-gallery-current">1</span>
+                / {{ $mediaItems->count() }}
+            </div>
+
+        @endif
+
+    </div>
+
+    <!-- DARK OVERLAY -->
+    <div class="facility-image-overlay"></div>
+
+    <!-- FACILITY INFORMATION -->
+    <div class="facility-featured-content">
+
+        <span class="facility-featured-label">
+            {{ $facility->category ?? 'Umum' }}
+        </span>
+
+        <h2>{{ $facility->name }}</h2>
+
+        <p>
+            {{ $facility->short_description
+                ?: ($facility->description ?: 'Belum ada deskripsi.') }}
+        </p>
+
+        @if ($facility->address)
+
+            <div class="facility-address">
+                <span class="material-symbols-outlined">
+                    location_on
+                </span>
+
+                {{ $facility->address }}
+            </div>
+
+        @endif
+
+    </div>
+
+</div>
 
                     <!-- SMALL CARD -->
 
@@ -175,6 +259,57 @@
 </section>
 
 <!-- END FACILITY SHOWCASE -->
+
+<script>
+function playActiveStandaloneVideo(gallery) {
+    const slides = gallery.querySelectorAll('.facility-gallery-slide');
+    const current = Number(gallery.dataset.current || 0);
+    const video = slides[current]?.querySelector('video');
+
+    if (video) {
+        video.muted = true;
+        video.play().catch(error => {
+            console.log('Standalone facility video autoplay prevented:', error);
+        });
+    }
+}
+
+function changeStandaloneFacilityMedia(button, direction) {
+    const gallery = button.closest('.facility-gallery');
+    if (!gallery) return;
+
+    const slides = gallery.querySelectorAll('.facility-gallery-slide');
+    if (slides.length <= 1) return;
+
+    let current = Number(gallery.dataset.current || 0);
+
+    const currentVideo = slides[current].querySelector('video');
+
+    if (currentVideo) {
+        currentVideo.pause();
+        currentVideo.currentTime = 0;
+    }
+
+    slides[current].classList.add('hidden');
+
+    current = (current + direction + slides.length) % slides.length;
+
+    slides[current].classList.remove('hidden');
+    gallery.dataset.current = current;
+
+    const counter = gallery.querySelector('.facility-gallery-current');
+    if (counter) counter.textContent = current + 1;
+
+    playActiveStandaloneVideo(gallery);
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.facility-gallery').forEach(gallery => {
+        playActiveStandaloneVideo(gallery);
+    });
+});
+</script>
+
         <!-- Interactive Quick Reporting Banner (Layanan Pengaduan Sarana) -->
         <section class="w-full pb-20">
             <div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
@@ -461,19 +596,34 @@
 /* ==========================================
    FACILITIES PAGE — REFERENCE DESIGN
 ========================================== */
+
 .facility-page-header {
     background: rgba(244, 242, 255, 0.82);
     border-bottom: 1px solid rgba(99, 102, 241, 0.12);
 }
+
 .facility-breadcrumb {
     color: #64748b;
     font-family: Inter, sans-serif;
     font-size: 12px;
     font-weight: 500;
 }
-.facility-breadcrumb a { display: inline-flex; align-items: center; gap: 6px; }
-.facility-breadcrumb .material-symbols-outlined { color: #94a3b8; }
-.facility-breadcrumb-current { color: #fc6c29; font-weight: 700; }
+
+.facility-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.facility-breadcrumb .material-symbols-outlined {
+    color: #94a3b8;
+}
+
+.facility-breadcrumb-current {
+    color: #fc6c29;
+    font-weight: 700;
+}
+
 .facility-verification-badge {
     display: inline-flex;
     align-items: center;
@@ -485,7 +635,11 @@
     border: 1px solid rgba(252, 108, 41, 0.20);
     font: 600 11px/1.5 Inter, sans-serif;
 }
-.facility-verification-badge > span { background: #fc6c29; }
+
+.facility-verification-badge > span {
+    background: #fc6c29;
+}
+
 .facility-page-title {
     margin: 0 0 12px;
     color: #14147c;
@@ -495,19 +649,24 @@
     line-height: 1.2;
     letter-spacing: -0.035em;
 }
+
 .facility-page-description {
     max-width: 760px;
     color: #64748b;
     font: 400 14px/1.8 Inter, sans-serif;
 }
 
-/* Bento grid */
+/* ==========================================
+   BENTO GRID
+========================================== */
+
 .facility-showcase-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-auto-rows: 164px;
     gap: 20px;
 }
+
 .facility-showcase-card {
     position: relative;
     min-width: 0;
@@ -519,10 +678,12 @@
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     transition: box-shadow .3s ease, border-color .3s ease;
 }
+
 .facility-showcase-card:hover {
     border-color: rgba(252, 108, 41, .30);
     box-shadow: 0 8px 22px rgba(15, 23, 42, .09);
 }
+
 .facility-showcase-card.is-featured {
     grid-column: span 2;
     grid-row: span 3;
@@ -531,12 +692,41 @@
     border-radius: 16px;
     background: #0e1140;
 }
-.facility-featured-view { display: none; position: absolute; inset: 0; }
+
+/* ==========================================
+   FEATURED VIEW
+========================================== */
+
+.facility-featured-view {
+    display: none;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
 .facility-showcase-card.is-featured .facility-featured-view {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
 }
+
+/* ==========================================
+   MEDIA GALLERY
+========================================== */
+
+.facility-gallery {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.facility-gallery-slide {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
 .facility-featured-image {
     position: absolute;
     inset: 0;
@@ -545,7 +735,34 @@
     object-fit: cover;
     transition: transform .5s ease;
 }
-.facility-showcase-card.is-featured:hover .facility-featured-image { transform: scale(1.05); }
+
+.facility-gallery video.facility-featured-image {
+    pointer-events: auto;
+}
+
+.facility-showcase-card.is-featured:hover .facility-featured-image {
+    transform: scale(1.05);
+}
+
+/* ==========================================
+   GALLERY ARROWS AND COUNTER
+========================================== */
+
+.facility-gallery button {
+    position: absolute;
+    z-index: 20;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.facility-gallery button:hover {
+    transform: translateY(-50%) scale(1.05);
+}
+
+/* ==========================================
+   IMAGE OVERLAY
+========================================== */
+
 .facility-image-placeholder {
     position: absolute;
     inset: 0;
@@ -554,18 +771,37 @@
     justify-content: center;
     background: #e9eaf5;
 }
-.facility-image-placeholder span { color: #14147c; font-size: 80px; }
+
+.facility-image-placeholder span {
+    color: #14147c;
+    font-size: 80px;
+}
+
 .facility-image-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, #0e1140 0%, rgba(14,17,64,.72) 48%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        to top,
+        #0e1140 0%,
+        rgba(14,17,64,.72) 48%,
+        transparent 100%
+    );
 }
+
+/* ==========================================
+   FEATURED CONTENT
+========================================== */
+
 .facility-featured-content {
     position: relative;
     z-index: 2;
     padding: 32px 36px;
     color: #fff;
+    pointer-events: none;
 }
+
 .facility-featured-label {
     display: inline-block;
     margin-bottom: 14px;
@@ -577,6 +813,7 @@
     letter-spacing: .08em;
     text-transform: uppercase;
 }
+
 .facility-featured-content h2 {
     margin: 0 0 10px;
     color: #fff;
@@ -586,11 +823,13 @@
     line-height: 1.25;
     letter-spacing: -.025em;
 }
+
 .facility-featured-content p {
     max-width: 650px;
     color: rgba(226,232,240,.92);
     font: 400 14px/1.8 Inter, sans-serif;
 }
+
 .facility-address {
     display: flex;
     align-items: center;
@@ -599,9 +838,15 @@
     color: rgba(226,232,240,.9);
     font: 500 12px/1.6 Inter, sans-serif;
 }
-.facility-address .material-symbols-outlined { font-size: 17px; }
 
-/* Horizontal compact facility cards */
+.facility-address .material-symbols-outlined {
+    font-size: 17px;
+}
+
+/* ==========================================
+   COMPACT FACILITY CARDS
+========================================== */
+
 .facility-compact-view {
     display: flex;
     width: 100%;
@@ -613,7 +858,11 @@
     cursor: pointer;
     text-align: left;
 }
-.facility-showcase-card.is-featured .facility-compact-view { display: none; }
+
+.facility-showcase-card.is-featured .facility-compact-view {
+    display: none;
+}
+
 .facility-compact-image {
     width: 38%;
     max-width: 160px;
@@ -625,14 +874,23 @@
     justify-content: center;
     background: #f1f5f9;
 }
+
 .facility-compact-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform .5s ease;
 }
-.facility-compact-view:hover .facility-compact-image img { transform: scale(1.05); }
-.facility-compact-image > span { color: #14147c; font-size: 38px; }
+
+.facility-compact-view:hover .facility-compact-image img {
+    transform: scale(1.05);
+}
+
+.facility-compact-image > span {
+    color: #14147c;
+    font-size: 38px;
+}
+
 .facility-compact-content {
     flex: 1;
     min-width: 0;
@@ -641,6 +899,7 @@
     flex-direction: column;
     justify-content: center;
 }
+
 .facility-compact-category {
     margin-bottom: 7px;
     color: #fc6c29;
@@ -648,6 +907,7 @@
     letter-spacing: .08em;
     text-transform: uppercase;
 }
+
 .facility-compact-content h3 {
     color: #14147c;
     font-family: 'Plus Jakarta Sans', Inter, sans-serif;
@@ -657,7 +917,15 @@
     overflow-wrap: anywhere;
     transition: color .25s ease;
 }
-.facility-compact-view:hover .facility-compact-content h3 { color: #fc6c29; }
+
+.facility-compact-view:hover .facility-compact-content h3 {
+    color: #fc6c29;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
 .facility-empty-state {
     grid-column: 1 / -1;
     padding: 70px 20px;
@@ -666,38 +934,111 @@
     background: #fff;
     text-align: center;
 }
-.facility-empty-state > span { color: #14147c; font-size: 55px; }
+
+.facility-empty-state > span {
+    color: #14147c;
+    font-size: 55px;
+}
+
 .facility-empty-state h3 {
     margin-top: 15px;
     color: #14147c;
     font: 800 22px/1.3 'Plus Jakarta Sans', Inter, sans-serif;
 }
-.facility-empty-state p { margin-top: 8px; color: #64748b; font: 14px/1.7 Inter, sans-serif; }
+
+.facility-empty-state p {
+    margin-top: 8px;
+    color: #64748b;
+    font: 14px/1.7 Inter, sans-serif;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
 
 @media (max-width: 1023px) {
-    .facility-showcase-grid { grid-auto-rows: 155px; gap: 16px; }
-    .facility-showcase-card.is-featured { min-height: 497px; }
-    .facility-compact-content { padding: 14px; }
-    .facility-compact-image { width: 36%; min-width: 95px; }
+    .facility-showcase-grid {
+        grid-auto-rows: 155px;
+        gap: 16px;
+    }
+
+    .facility-showcase-card.is-featured {
+        min-height: 497px;
+    }
+
+    .facility-compact-content {
+        padding: 14px;
+    }
+
+    .facility-compact-image {
+        width: 36%;
+        min-width: 95px;
+    }
 }
+
+/* ==========================================
+   MOBILE
+========================================== */
+
 @media (max-width: 640px) {
-    .facility-page-header { padding-top: 26px; padding-bottom: 30px; }
-    .facility-breadcrumb { flex-wrap: wrap; font-size: 11px; }
-    .facility-verification-badge { font-size: 10px; }
-    .facility-page-title { font-size: 29px; }
-    .facility-page-description { font-size: 13px; }
-    .facility-showcase-grid { grid-template-columns: 1fr; grid-auto-rows: 145px; gap: 12px; }
+    .facility-page-header {
+        padding-top: 26px;
+        padding-bottom: 30px;
+    }
+
+    .facility-breadcrumb {
+        flex-wrap: wrap;
+        font-size: 11px;
+    }
+
+    .facility-verification-badge {
+        font-size: 10px;
+    }
+
+    .facility-page-title {
+        font-size: 29px;
+    }
+
+    .facility-page-description {
+        font-size: 13px;
+    }
+
+    .facility-showcase-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 145px;
+        gap: 12px;
+    }
+
     .facility-showcase-card.is-featured {
         grid-column: span 1;
         grid-row: span 1;
         min-height: 340px;
     }
-    .facility-featured-content { padding: 22px; }
-    .facility-featured-content h2 { font-size: 25px; }
-    .facility-featured-content p { font-size: 13px; }
-    .facility-compact-image { width: 36%; min-width: 105px; }
-    .facility-compact-content { padding: 12px; }
-    .facility-compact-content h3 { font-size: 14px; }
+
+    .facility-featured-content {
+        padding: 22px;
+    }
+
+    .facility-featured-content h2 {
+        font-size: 25px;
+    }
+
+    .facility-featured-content p {
+        font-size: 13px;
+    }
+
+    .facility-compact-image {
+        width: 36%;
+        min-width: 105px;
+    }
+
+    .facility-compact-content {
+        padding: 12px;
+    }
+
+    .facility-compact-content h3 {
+        font-size: 14px;
+    }
 }
 </style>
 @endsection

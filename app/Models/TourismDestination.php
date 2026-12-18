@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TourismDestination extends Model
 {
@@ -20,6 +21,8 @@ class TourismDestination extends Model
         'booking_contact',
         'sort_order',
         'is_active',
+        'video_path',
+        'video_url',
     ];
 
     protected function casts(): array
@@ -30,5 +33,12 @@ class TourismDestination extends Model
             'sort_order' => 'integer',
             'is_active' => 'boolean',
         ];
+    }
+
+    public function media(): HasMany
+    {
+        return $this->hasMany(TourismDestinationMedia::class)
+            ->orderBy('sort_order')
+            ->orderBy('id');
     }
 }

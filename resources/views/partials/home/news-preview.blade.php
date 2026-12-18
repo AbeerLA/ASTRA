@@ -113,7 +113,7 @@
 
 
                         <!-- TITLE -->
-                        <h3 class="font-headline-sm text-headline-sm text-primary mb-2 group-hover:text-secondary transition-colors line-clamp-2">
+                        <h3 class="font-headline-sm text-headline-sm text-primary mb-2 group-hover:text-[#F16421] transition-colors line-clamp-2">
 
                             {{ $news->title }}
 

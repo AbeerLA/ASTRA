@@ -16,6 +16,23 @@ use App\Models\Setting;
 
 class HeroSlideController extends Controller
 {
+    public function toggleStatus(Request $request, HeroSlide $heroSlide)
+{
+    $validated = $request->validate([
+        'is_active' => ['required', 'boolean'],
+    ]);
+
+    $heroSlide->update([
+        'is_active' => $validated['is_active'],
+    ]);
+
+    return response()->json([
+        'success' => true,
+        'is_active' => (bool) $heroSlide->is_active,
+        'status' => $heroSlide->is_active ? 'Aktif' : 'Nonaktif',
+        'message' => 'Hero slide status updated successfully.',
+    ]);
+}
 public function index()
 {
     // Get Hero Slides
@@ -30,22 +47,48 @@ public function index()
         'status' => $slide->is_active ? 'Aktif' : 'Nonaktif',
     ])->values();
 
-    // Get Facilities
-    $facilities = Facility::orderBy('sort_order')->get();
+// Get Facilities with Media Gallery
+$facilities = Facility::with('media')
+    ->orderBy('sort_order')
+    ->get();
 
-    $facilitiesData = $facilities->map(fn ($facility) => [
-        'id' => $facility->id,
-        'title' => $facility->name,
-        'category' => $facility->category,
-        'description' => $facility->description,
-        'image' => $facility->image_path
-            ? asset('storage/' . $facility->image_path)
-            : 'https://placehold.co/120x90?text=Facility',
-        'status' => $facility->is_active ? 'Aktif' : 'Nonaktif',
-    ])->values();
+$facilitiesData = $facilities->map(fn ($facility) => [
+    'id' => $facility->id,
+    'title' => $facility->name,
+    'category' => $facility->category,
+    'short_description' => $facility->short_description,
+    'description' => $facility->description,
+    'address' => $facility->address,
+    'operating_hours' => $facility->operating_hours,
+    'contact' => $facility->contact,
+    'sort_order' => $facility->sort_order,
+    'is_active' => $facility->is_active,
+
+    'image' => $facility->image_path
+        ? asset('storage/' . $facility->image_path)
+        : 'https://placehold.co/120x90?text=Facility',
+
+    'video_path' => $facility->video_path,
+    'video_url' => $facility->video_url,
+
+    'media' => $facility->media->map(fn ($media) => [
+        'id' => $media->id,
+        'type' => $media->type,
+        'file_path' => $media->file_path,
+        'video_url' => $media->video_url,
+        'url' => $media->file_path
+            ? asset('storage/' . $media->file_path)
+            : $media->video_url,
+        'sort_order' => $media->sort_order,
+    ])->values(),
+
+    'status' => $facility->is_active ? 'Aktif' : 'Nonaktif',
+])->values();
 
 // Get Tourism Destinations
-$destinations = TourismDestination::orderBy('sort_order')->get();
+$destinations = TourismDestination::with('media')
+    ->orderBy('sort_order')
+    ->get();
 
 $destinationsData = $destinations->map(fn ($destination) => [
     'id' => $destination->id,
@@ -53,9 +96,24 @@ $destinationsData = $destinations->map(fn ($destination) => [
     'category' => $destination->category,
     'description' => $destination->short_description,
     'full_description' => $destination->description,
+
+    // Keep the existing image field for compatibility.
     'image' => $destination->cover_image
         ? asset('storage/' . $destination->cover_image)
         : 'https://placehold.co/400x250?text=Destination',
+
+    // Complete media gallery.
+    'media' => $destination->media->map(fn ($item) => [
+        'id' => $item->id,
+        'type' => $item->type,
+        'file_path' => $item->file_path,
+        'video_url' => $item->video_url,
+        'url' => $item->file_path
+            ? asset('storage/' . $item->file_path)
+            : $item->video_url,
+        'sort_order' => $item->sort_order,
+    ])->values(),
+
     'address' => $destination->address,
     'maps_url' => $destination->maps_url,
     'opening_hours' => $destination->opening_hours,
@@ -69,7 +127,9 @@ $destinationsData = $destinations->map(fn ($destination) => [
 ])->values();
 
 // Get Sustainability Pillars
-$pillars = Pillar::orderBy('sort_order')->get();
+$pillars = Pillar::with('media')
+    ->orderBy('sort_order')
+    ->get();
 
 $pillarsData = $pillars->map(fn ($pillar, $index) => [
     'id' => $pillar->id,
@@ -80,8 +140,18 @@ $pillarsData = $pillars->map(fn ($pillar, $index) => [
     'full_description' => $pillar->description,
     'icon' => $pillar->icon,
     'image' => $pillar->cover_image
+    
         ? asset('storage/' . $pillar->cover_image)
         : null,
+        'media' => $pillar->media->map(fn ($item) => [
+    'id' => $item->id,
+    'type' => $item->type,
+    'url' => $item->file_path
+        ? asset('storage/' . $item->file_path)
+        : $item->video_url,
+    'video_url' => $item->video_url,
+    'file_path' => $item->file_path,
+])->values(),
     'activities' => $pillar->activities,
     'achievements' => $pillar->achievements,
     'is_active' => $pillar->is_active,
@@ -92,7 +162,7 @@ $pillarsData = $pillars->map(fn ($pillar, $index) => [
 $pillarsCount = Pillar::count();
 
 // Get News Articles
-$news = News::latest()->get();
+$news = News::with('media')->latest()->get();
 
 $newsData = $news->map(fn ($article) => [
     'id' => $article->id,
@@ -101,9 +171,24 @@ $newsData = $news->map(fn ($article) => [
     'category' => $article->category,
     'excerpt' => $article->excerpt,
     'content' => $article->content,
+
+    // Keep the existing image field for compatibility.
     'image' => $article->featured_image
         ? asset('storage/' . $article->featured_image)
         : 'https://placehold.co/400x250?text=News',
+
+    // Complete media gallery.
+    'media' => $article->media->map(fn ($item) => [
+        'id' => $item->id,
+        'type' => $item->type,
+        'file_path' => $item->file_path,
+        'video_url' => $item->video_url,
+        'url' => $item->file_path
+            ? asset('storage/' . $item->file_path)
+            : $item->video_url,
+        'sort_order' => $item->sort_order,
+    ])->values(),
+
     'author' => $article->author,
     'published_at' => $article->published_at?->format('d M Y H:i'),
     'status' => $article->status,

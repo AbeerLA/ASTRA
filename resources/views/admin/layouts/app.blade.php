@@ -1,7 +1,27 @@
 <!DOCTYPE html>
+
+{{--
+==============================================================
+  ADMIN PANEL - Desa Sejahtera Astra Kepongpongan
+==============================================================
+  1. Head: fonts, Tailwind theme, global styles
+  2. Sidebar and top bar
+  3. Views: Dashboard, Hero, About, Facilities, Tourism, Pillars
+  4. Modals: Pillar and FAQ
+  5. Views: News, FAQ, Settings
+  6. Modals: Slide/Facility, Tourism, News, Delete
+  7. JavaScript: data, helpers, render, modals, navigation
+
+  Tip: search "VIEW:", "MODAL:" or a function name to jump.
+==============================================================
+--}}
 <html lang="id">
 
 <head>
+
+    {{-- ==============================================================
+         HEAD: meta tags, title, fonts and icons
+         ============================================================== --}}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Admin Terpadu - Desa Sejahtera Astra Kepongpongan</title>
@@ -14,6 +34,10 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
         rel="stylesheet">
+
+    {{-- ==============================================================
+         TAILWIND: CDN and custom theme (brand and surface colors, fonts)
+         ============================================================== --}}
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
     tailwind.config = {
@@ -46,6 +70,10 @@
         }
     };
     </script>
+
+    {{-- ==============================================================
+         GLOBAL STYLES
+         ============================================================== --}}
     <style>
     @layer base {
 
@@ -56,6 +84,8 @@
         }
     }
 
+
+    /* Custom scrollbar */
     ::-webkit-scrollbar {
         width: 6px;
         height: 6px;
@@ -70,6 +100,8 @@
         border-radius: 9999px;
     }
 
+
+    /* Icon style (outlined and filled) */
     .material-symbols-outlined {
         font-variation-settings: 'FILL'0, 'wght'500, 'GRAD'0, 'opsz'22;
     }
@@ -78,6 +110,8 @@
         font-variation-settings: 'FILL'1, 'wght'500, 'GRAD'0, 'opsz'22;
     }
 
+
+    /* Fade-in animation when switching views */
     .view-content {
         animation: fadeIn 0.25s ease-out forwards;
     }
@@ -99,6 +133,10 @@
 <body class="bg-surface-main text-slate-800 font-sans antialiased flex min-h-screen">
 
     <!-- ================= SIDEBAR NAVIGATION ================= -->
+
+    {{-- ==============================================================
+         SIDEBAR: branding, menu, admin account, server status
+         ============================================================== --}}
     <aside
         class="fixed left-0 top-0 h-full w-72 bg-white border-r border-surface-border z-40 flex flex-col justify-between overflow-y-auto">
         <div class="flex flex-col">
@@ -141,6 +179,8 @@
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Modul Manajemen
                     Publik</span>
             </div>
+
+            {{-- Menu buttons. Each data-target matches the id of a view below --}}
             <nav class="flex flex-col gap-1 px-3" id="admin-nav">
                 <button onclick="switchView('view-dashboard')"
                     class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-brand-navy text-white font-semibold text-sm transition-all"
@@ -230,6 +270,8 @@
             </nav>
         </div>
 
+
+{{-- Logged-in user name and logout form --}}
 <!-- Admin Account -->
 <div class="mt-auto p-4 border-t border-surface-border bg-white">
             <div class="flex items-center justify-between gap-3">
@@ -275,6 +317,10 @@
     <!-- ================= MAIN CONTENT WRAPPER ================= -->
     <div class="pl-72 flex flex-col min-h-screen w-full">
         <!-- Top Admin Header Bar -->
+
+        {{-- ==============================================================
+             TOP BAR: breadcrumb and admin profile
+             ============================================================== --}}
         <header
             class="fixed top-0 left-72 right-0 h-16 bg-white/95 backdrop-blur-md border-b border-surface-border z-30 flex items-center justify-between px-8">
             <div class="flex items-center gap-4 flex-1 max-w-xl">
@@ -300,6 +346,10 @@
         </header>
 
         <!-- Main Workspace -->
+
+        {{-- ==============================================================
+             MAIN CONTENT: alerts and all views
+             ============================================================== --}}
         <main class="w-full pt-20 px-8 pb-16 flex-1 flex flex-col gap-6 max-w-7xl mx-auto">
 {{-- Success Message --}}
 @if(session('success'))
@@ -328,6 +378,10 @@
 @endif
 
             <!-- ================= VIEW 1: DASHBOARD OVERVIEW ================= -->
+
+            {{-- ==============================================================
+                 VIEW: Dashboard (welcome card and KPI boxes)
+                 ============================================================== --}}
             <div id="view-dashboard" class="module-view view-content flex flex-col gap-6">
                 <div
                     class="p-6 rounded-2xl bg-white border border-surface-border shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -401,6 +455,10 @@
             </div>
 
             <!-- ================= VIEW 2: HERO CAROUSEL MANAGER ================= -->
+
+            {{-- ==============================================================
+                 VIEW: Hero slider (cards built by renderHeroSlides)
+                 ============================================================== --}}
             <div id="view-hero" class="module-view view-content hidden flex-col gap-6">
                 <div class="bg-white rounded-xl border border-surface-border p-6 shadow-sm">
                     <div
@@ -429,6 +487,10 @@
                 </div>
             </div>
                     <!-- ================= VIEW: ABOUT SECTION MANAGER ================= -->
+
+                    {{-- ==============================================================
+                         VIEW: About the village (image, text, vision, mission)
+                         ============================================================== --}}
                     <div id="view-about" class="module-view view-content hidden flex-col gap-6">
 
                         <div class="bg-white rounded-xl border border-surface-border p-6 shadow-sm">
@@ -457,30 +519,102 @@
                                 @csrf
 
                                 <!-- Main Image -->
-                                <div>
-                                    <h3 class="text-sm font-bold text-brand-navy mb-3">Gambar Utama</h3>
+<!-- About Media Gallery -->
+<div class="space-y-4">
 
-                                    @if($aboutSection && $aboutSection->image_path)
-                                        <div class="mb-3">
-                                            <img src="{{ asset('storage/' . $aboutSection->image_path) }}"
-                                                alt="About Section Image"
-                                                class="w-full max-w-md h-48 object-cover rounded-lg border border-slate-200">
-                                        </div>
-                                    @endif
+    <div>
+        <h3 class="text-sm font-bold text-brand-navy mb-1">
+            About Media Gallery
+        </h3>
 
-                                    <label class="block text-xs font-semibold text-slate-600 mb-2">
-                                        Upload Gambar
-                                    </label>
+        <p class="text-xs text-slate-500">
+            Upload multiple images and videos for the About section.
+        </p>
+    </div>
 
-                                    <input type="file"
-                                        name="about_image"
-                                        accept="image/jpeg,image/png,image/webp"
-                                        class="block w-full text-sm text-slate-500 border border-slate-200 rounded-lg p-2.5">
-                                    <p class="text-[11px] text-slate-400 mt-1">
-                                        Format: JPG, PNG, WEBP. Maksimal 5MB.
-                                    </p>
-                                </div>
+    <!-- Existing Media -->
+    <div id="about-existing-media"
+         class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
 
+        @if($aboutSection)
+            @foreach($aboutSection->media as $media)
+                <div class="about-media-card relative border border-slate-200 rounded-xl overflow-hidden bg-slate-50"
+                     data-media-id="{{ $media->id }}">
+
+                    @if($media->type === 'image' && $media->file_path)
+                        <img src="{{ asset('storage/' . $media->file_path) }}"
+                             class="w-full h-32 object-cover"
+                             alt="About media">
+
+                    @elseif($media->type === 'video' && $media->file_path)
+                        <video controls class="w-full h-32 object-cover">
+                            <source src="{{ asset('storage/' . $media->file_path) }}">
+                        </video>
+
+                    @elseif($media->type === 'video' && $media->video_url)
+                        <div class="h-32 flex items-center justify-center text-xs text-slate-500">
+                            Video URL
+                        </div>
+                    @endif
+
+                    <div class="p-2 flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-slate-600">
+                            {{ ucfirst($media->type) }}
+                        </span>
+
+                        <button type="button"
+                                class="about-remove-existing text-xs font-bold text-red-500 hover:text-red-700"
+                                data-media-id="{{ $media->id }}">
+                            Remove
+                        </button>
+                    </div>
+                </div>
+            @endforeach
+        @endif
+
+    </div>
+
+    <!-- Upload New Media -->
+    <div class="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center bg-slate-50">
+
+        <span class="material-symbols-outlined text-3xl text-brand-navy">
+            perm_media
+        </span>
+
+        <h4 class="text-sm font-bold text-slate-700 mt-2">
+            Add Images & Videos
+        </h4>
+
+        <p class="text-xs text-slate-500 mt-1 mb-4">
+            Select multiple images or videos at once.
+        </p>
+
+        <input type="file"
+               id="about-media-input"
+               name="media[]"
+               accept="image/*,video/mp4,video/webm,video/quicktime"
+               multiple
+               class="block w-full text-sm text-slate-500
+                      file:mr-3 file:py-2 file:px-4
+                      file:rounded-lg file:border-0
+                      file:bg-brand-navy file:text-white
+                      hover:file:bg-brand-navy-dark">
+
+        <p class="text-[11px] text-slate-400 mt-2">
+            Images: JPG, PNG, WEBP. Videos: MP4, WEBM, MOV.
+        </p>
+
+    </div>
+
+    <!-- New Media Preview -->
+    <div id="about-new-media-preview"
+         class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+    </div>
+
+    <!-- Removed Media IDs -->
+    <div id="about-removed-media"></div>
+
+</div>
                                 <hr class="border-slate-100">
 
                                 <!-- Badge -->
@@ -584,7 +718,7 @@
                                 <!-- Save Button -->
                                 <div class="flex justify-end pt-4 border-t border-slate-100">
                                     <button type="submit"
-                                            class="px-6 py-2.5 rounded-lg bg-brand-navy hover:bg-brand-navy-dark text-white text-sm font-bold transition-all shadow-sm flex items-center gap-2">
+                                            class="px-6 py-2.5 rounded-lg bg-[#F16421] hover:bg-[#D94F0E] text-white text-sm font-bold transition-all shadow-sm flex items-center gap-2">
                                         <span class="material-symbols-outlined text-[18px]">save</span>
                                         Simpan Perubahan
                                     </button>
@@ -594,6 +728,10 @@
                         </div>
                     </div>
             <!-- ================= VIEW 3: SARANA & FASILITAS ================= -->
+
+            {{-- ==============================================================
+                 VIEW: Facilities (list built by renderFacilities)
+                 ============================================================== --}}
             <div id="view-facilities" class="module-view view-content hidden flex-col gap-6">
                 <div class="bg-white rounded-xl border border-surface-border p-6 shadow-sm">
                     <div
@@ -603,7 +741,7 @@
                             <p class="text-xs text-slate-500 mt-0.5">Daftar sarana publik, status kelaikan fisik, jam
                                 layanan, dan pengelola.</p>
                         </div>
-                        <button onclick="openAddModal('facility')"
+                        <button onclick="openFacilityAddModal()"
                             class="px-4 py-2 rounded-lg bg-brand-navy hover:bg-brand-navy-dark text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5">
                             <span class="material-symbols-outlined text-[18px]">add_business</span>
                             <span> Tambah Fasilitas</span>
@@ -618,6 +756,10 @@
             </div>
 
             <!-- ================= VIEW 4: DESTINASI WISATA ================= -->
+
+            {{-- ==============================================================
+                 VIEW: Tourism (cards built by renderTourism)
+                 ============================================================== --}}
             <div id="view-tourism" class="module-view view-content hidden flex-col gap-6">
                 <div class="bg-white rounded-xl border border-surface-border p-6 shadow-sm">
                     <div
@@ -646,6 +788,10 @@
             <!-- ================= VIEW 5: PAKET ROMBONGAN ================= -->
 
  <!-- ================= VIEW 6: 4 PILAR ASTRA ================= -->
+
+{{-- ==============================================================
+     VIEW: 4 Astra pillars (cards built by renderPillars)
+     ============================================================== --}}
 <div id="view-pillars" class="module-view view-content hidden flex-col gap-6">
     <div class="bg-white rounded-xl border border-surface-border p-6 shadow-sm">
 
@@ -681,6 +827,10 @@
      Keep every modal's wrapper, panel, and form closing tags balanced.
      ===================================================================== -->
 <!-- ================= PILLAR ADD MODAL ================= -->
+
+{{-- ==============================================================
+     MODAL: Add pillar
+     ============================================================== --}}
 <div id="modal-pillar"
     class="fixed inset-0 z-50 items-center justify-center p-4 sm:p-6 overflow-y-auto hidden">
 
@@ -737,18 +887,38 @@
                     class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs"></textarea>
             </div>
 
-            <!-- Cover Image -->
+            <!-- Pillar Media Gallery -->
             <div>
                 <label class="block text-xs font-bold text-brand-navy mb-2">
-                    Cover Image
+                    Pillar Gallery (Images & Videos)
                 </label>
-                <input type="file" name="image" accept="image/*"
-                    class="w-full text-xs">
-                <p class="text-[11px] text-slate-400 mt-1">
-                    JPG, PNG, atau WEBP. Maksimal 5 MB.
-                </p>
-            </div>
 
+                <input
+                    type="file"
+                    name="media_files[]"
+                    multiple
+                    accept="image/*,video/mp4,video/webm,video/quicktime,video/x-msvideo"
+                    class="w-full text-xs"
+                >
+
+                <p class="text-[11px] text-slate-400 mt-1">
+                    You can select multiple images and videos.
+                    Supported: JPG, PNG, WEBP, MP4, WEBM, MOV, AVI. Maximum 50 MB per file.
+                </p>
+
+                <div class="mt-3">
+                    <label class="block text-xs font-bold text-brand-navy mb-2">
+                        Video URL (Optional)
+                    </label>
+
+                    <input
+                        type="url"
+                        name="media_urls[]"
+                        placeholder="https://www.youtube.com/watch?v=..."
+                        class="w-full rounded-xl border border-slate-200 p-3 text-sm"
+                    >
+                </div>
+            </div>
 
             <!-- Achievements -->
             <div>
@@ -785,6 +955,10 @@
 
 
 <!-- ================= FAQ ADD MODAL ================= -->
+
+{{-- ==============================================================
+     MODAL: Add FAQ
+     ============================================================== --}}
 <div id="modal-faq-add"
     class="fixed inset-0 z-50 items-center justify-center p-4 sm:p-6 overflow-y-auto hidden">
 
@@ -870,6 +1044,10 @@
 
 
 <!-- ================= FAQ EDIT MODAL ================= -->
+
+{{-- ==============================================================
+     MODAL: Edit FAQ
+     ============================================================== --}}
 <div id="modal-faq-edit"
     class="fixed inset-0 z-50 items-center justify-center p-4 sm:p-6 overflow-y-auto hidden">
 
@@ -952,6 +1130,10 @@
 
 
             <!-- ================= PILLAR EDIT MODAL ================= -->
+
+{{-- ==============================================================
+     MODAL: Edit pillar
+     ============================================================== --}}
 <div id="modal-edit-pillar"
     class="fixed inset-0 z-50 items-center justify-center p-4 sm:p-6 overflow-y-auto hidden">
 
@@ -1004,19 +1186,49 @@
             </div>
 
 
-            <!-- Current Image -->
+            <!-- Existing Pillar Gallery -->
             <div>
-                <label class="block text-xs font-bold mb-2">Cover Image</label>
+                <label class="block text-xs font-bold mb-2">
+                    Current Gallery
+                </label>
 
-                <img id="edit-pillar-image-preview"
-                    src="https://placehold.co/800x450?text=No+Image"
-                    class="w-full h-44 object-cover rounded-xl border border-surface-border mb-2">
+                <div id="edit-pillar-media-gallery"
+                    class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
 
-                <input type="file" name="image" accept="image/jpeg,image/png,image/webp"
-                    class="w-full text-xs">
+                    <p class="text-xs text-slate-400 col-span-full">
+                        No media available.
+                    </p>
+
+                </div>
+
+                <label class="block text-xs font-bold mb-2">
+                    Add More Images & Videos
+                </label>
+
+                <input
+                    type="file"
+                    name="media_files[]"
+                    multiple
+                    accept="image/*,video/mp4,video/webm,video/quicktime,video/x-msvideo"
+                    class="w-full text-xs"
+                >
+
                 <p class="text-[11px] text-slate-400 mt-1">
-                    JPG, PNG, atau WEBP. Maksimal 5 MB. Kosongkan jika tidak ingin mengganti foto.
+                    Select multiple images or videos. Maximum 50 MB per file.
                 </p>
+
+                <div class="mt-3">
+                    <label class="block text-xs font-bold mb-2">
+                        Add Video URL (Optional)
+                    </label>
+
+                    <input
+                        type="url"
+                        name="media_urls[]"
+                        placeholder="https://www.youtube.com/watch?v=..."
+                        class="w-full rounded-xl border border-slate-200 p-3 text-sm"
+                    >
+                </div>
             </div>
 
             <!-- Achievements -->
@@ -1057,6 +1269,10 @@
 <!-- ================= END MODAL LAYER ================= -->
 
             <!-- ================= VIEW 7: KABAR & AGENDA ================= -->
+
+            {{-- ==============================================================
+                 VIEW: News and agenda (list built by renderNews)
+                 ============================================================== --}}
             <div id="view-news" class="module-view view-content hidden flex-col gap-6">
                 <div class="bg-white rounded-xl border border-surface-border p-6 shadow-sm">
                     <div class="flex items-center justify-between mb-5 pb-4 border-b border-surface-border">
@@ -1078,6 +1294,10 @@
             </div>
 
             <!-- ================= VIEW 8: FAQ & MODERASI ================= -->
+
+            {{-- ==============================================================
+                 VIEW: FAQ moderation (list built by renderFaq)
+                 ============================================================== --}}
             <div id="view-faq" class="module-view view-content hidden flex-col gap-6">
                 <div class="bg-white rounded-xl border border-surface-border p-6 shadow-sm">
 
@@ -1104,6 +1324,10 @@
             </div>
 
 <!-- ================= VIEW 9: WEBSITE SETTINGS ================= -->
+
+{{-- ==============================================================
+     VIEW: Website settings (header, footer and admin logos)
+     ============================================================== --}}
 <div id="view-settings" class="module-view view-content hidden flex-col gap-6">
 
     <form action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data">
@@ -1199,6 +1423,10 @@
     <!-- ====================================================================
        MODAL 1: TAMBAH KONTEN / SLIDE HERO BARU (DENGAN PHOTO PREVIEW & UPLOAD)
        ==================================================================== -->
+
+    {{-- ==============================================================
+         MODAL: Add hero slide or facility (shared form)
+         ============================================================== --}}
     <div id="modal-add-item" class="fixed inset-0 z-50 items-center justify-center p-4 sm:p-6 overflow-y-auto hidden">
         <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="closeAllModals()"></div>
         <div
@@ -1313,6 +1541,31 @@
                     </div>
                 </div>
 
+
+
+<!-- Facility Video Fields -->
+<div id="add-facility-video-fields" class="hidden space-y-3">
+    <div>
+        <label class="block text-xs font-bold text-brand-navy mb-1.5">
+            Upload Video
+        </label>
+        <input type="file" name="video"
+            accept="video/mp4,video/webm,video/quicktime"
+            class="w-full px-3 py-2 border border-surface-border rounded-lg text-xs">
+        <p class="text-[11px] text-slate-400 mt-1">
+            MP4, WebM, MOV. Maksimal 50MB.
+        </p>
+    </div>
+
+    <div>
+        <label class="block text-xs font-bold text-brand-navy mb-1.5">
+            Video URL
+        </label>
+        <input type="url" name="video_url"
+            placeholder="https://example.com/video.mp4"
+            class="w-full px-3 py-2 border border-surface-border rounded-lg text-xs">
+    </div>
+</div>
                 <!-- Description -->
                 <div>
                     <label class="block text-xs font-bold text-brand-navy mb-1.5" for="add-desc">Deskripsi
@@ -1321,13 +1574,12 @@
                         placeholder="Uraikan penjelasan ringkas slide atau fasilitas..."
                         class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-xs text-slate-700 resize-none">Sinergi kemitraan terpadu membina potensi desa dan memperkuat kemandirian warga.</textarea>
                 </div>
-
                 <!-- Footer Actions -->
                 <div class="pt-4 border-t border-surface-border flex items-center justify-end gap-2.5">
                     <button type="button" onclick="closeAllModals()"
                         class="px-4 py-2 rounded-xl border border-surface-border text-xs font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
                     <button type="submit"
-                        class="px-5 py-2 rounded-xl bg-brand-navy hover:bg-brand-navy-dark text-white text-xs font-bold shadow-md flex items-center gap-1.5">
+                        class="px-5 py-2 rounded-xl bg-[#F16421] hover:bg-[#D94F0E] text-white text-xs font-bold shadow-md flex items-center gap-1.5">
                         <span class="material-symbols-outlined text-[16px]">cloud_upload</span>
                         <span>Simpan &amp; Publikasikan</span>
                     </button>
@@ -1336,9 +1588,260 @@
         </div>
     </div>
 
+    <!-- =========================================================
+     FACILITY ADD MODAL - INDEPENDENT FORM
+========================================================= -->
+
+<div id="modal-facility-add"
+    class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-6 overflow-y-auto">
+
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
+        onclick="closeAllModals()"></div>
+
+    <div class="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl z-10 flex flex-col my-auto">
+
+        <!-- Header -->
+        <div class="px-6 py-5 border-b border-surface-border flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-navy text-white flex items-center justify-center">
+                    <span class="material-symbols-outlined">add_business</span>
+                </div>
+
+                <div>
+                    <h3 class="text-base font-bold text-brand-navy">
+                        Tambah Fasilitas Baru
+                    </h3>
+                    <p class="text-xs text-slate-500">
+                        Tambahkan informasi dan galeri media fasilitas desa.
+                    </p>
+                </div>
+            </div>
+
+            <button type="button" onclick="closeAllModals()"
+                class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <!-- Form -->
+        <form id="form-facility-add"
+            action="{{ route('admin.facilities.store') }}"
+            method="POST"
+            enctype="multipart/form-data"
+            class="p-6 overflow-y-auto max-h-[75vh] flex flex-col gap-5 text-xs">
+
+            @csrf
+
+            <!-- Facility Name -->
+            <div>
+                <label class="block font-bold text-brand-navy mb-1.5">
+                    Nama Fasilitas <span class="text-rose-500">*</span>
+                </label>
+
+                <input type="text"
+                    name="name"
+                    required
+                    maxlength="150"
+                    placeholder="Contoh: Balai Desa Kepongpongan"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-sm focus:outline-none focus:border-brand-navy">
+            </div>
+
+            <!-- Category and Status -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div>
+                    <label class="block font-bold text-brand-navy mb-1.5">
+                        Kategori
+                    </label>
+
+                    <input type="text"
+                        name="category"
+                        list="facility-categories"
+                        placeholder="Contoh: Pendidikan"
+                        class="w-full px-3 py-2.5 rounded-xl border border-surface-border">
+
+                    <datalist id="facility-categories">
+                        <option value="Pemerintahan">
+                        <option value="Kesehatan">
+                        <option value="Pendidikan">
+                        <option value="Lingkungan">
+                        <option value="Ekonomi & UMKM">
+                        <option value="Olahraga">
+                        <option value="Keagamaan">
+                        <option value="Sosial & Budaya">
+                    </datalist>
+                </div>
+
+
+            </div>
+
+
+            <!-- Short Description -->
+            <div>
+                <label class="block font-bold text-brand-navy mb-1.5">
+                    Deskripsi Singkat
+                </label>
+
+                <textarea name="short_description"
+                    rows="2"
+                    maxlength="255"
+                    placeholder="Deskripsi singkat untuk kartu fasilitas..."
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border resize-none"></textarea>
+            </div>
+
+            <!-- Full Description -->
+            <div>
+                <label class="block font-bold text-brand-navy mb-1.5">
+                    Deskripsi Lengkap
+                </label>
+
+                <textarea name="description"
+                    rows="4"
+                    placeholder="Jelaskan informasi lengkap fasilitas..."
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border resize-y"></textarea>
+            </div>
+
+            <!-- Media Gallery -->
+            <div class="p-4 rounded-xl border border-brand-navy/20 bg-slate-50 space-y-3">
+
+                <div>
+                    <h4 class="font-bold text-brand-navy text-sm">
+                        Galeri Foto & Video
+                    </h4>
+                    <p class="text-slate-500 mt-1">
+                        Pilih beberapa foto atau video sekaligus.
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-brand-navy mb-1.5">
+                        Upload Media
+                    </label>
+
+                    <input type="file"
+                        id="facility-add-media-files"
+                        name="media_files[]"
+                        multiple
+                        accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime,video/x-msvideo"
+                        class="w-full px-3 py-3 rounded-lg border border-surface-border bg-white">
+
+                    <p class="text-[11px] text-slate-400 mt-1">
+                        Foto: JPG, PNG, WebP. Video: MP4, WebM, MOV, AVI.
+                        Maksimal 50MB per file.
+                    </p>
+                </div>
+
+                <div id="facility-add-media-preview"
+                    class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                </div>
+
+                <div class="border-t border-slate-200 pt-3">
+
+                    <label class="block font-bold text-brand-navy mb-1.5">
+                        Video URL
+                    </label>
+
+                    <div id="facility-add-video-urls" class="space-y-2">
+
+                        <input type="url"
+                            name="media_urls[]"
+                            placeholder="https://example.com/video.mp4"
+                            class="w-full px-3 py-2.5 rounded-lg border border-surface-border bg-white">
+
+                    </div>
+
+                    <button type="button"
+                        onclick="addFacilityVideoUrlField()"
+                        class="mt-2 text-brand-navy font-bold flex items-center gap-1 hover:text-brand-orange">
+
+                        <span class="material-symbols-outlined text-base">add_circle</span>
+                        Tambah URL Video
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div>
+                    <label class="block font-bold text-brand-navy mb-1.5">
+                        Alamat
+                    </label>
+
+                    <input type="text"
+                        name="address"
+                        maxlength="255"
+                        placeholder="Alamat fasilitas"
+                        class="w-full px-3 py-2.5 rounded-xl border border-surface-border">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-brand-navy mb-1.5">
+                        Jam Operasional
+                    </label>
+
+                    <input type="text"
+                        name="operating_hours"
+                        maxlength="255"
+                        placeholder="Contoh: Senin - Jumat, 08.00 - 16.00"
+                        class="w-full px-3 py-2.5 rounded-xl border border-surface-border">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-brand-navy mb-1.5">
+                        Kontak
+                    </label>
+
+                    <input type="text"
+                        name="contact"
+                        maxlength="255"
+                        placeholder="Nomor telepon atau kontak pengelola"
+                        class="w-full px-3 py-2.5 rounded-xl border border-surface-border">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-brand-navy mb-1.5">
+                        Urutan Tampilan
+                    </label>
+
+                    <input type="number"
+                        name="sort_order"
+                        min="0"
+                        value="0"
+                        class="w-full px-3 py-2.5 rounded-xl border border-surface-border">
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="pt-4 border-t border-surface-border flex justify-end gap-2.5">
+
+                <button type="button"
+                    onclick="closeAllModals()"
+                    class="px-4 py-2.5 rounded-xl border border-surface-border text-slate-600 font-semibold hover:bg-slate-100">
+                    Batal
+                </button>
+
+                <button type="submit"
+                    class="px-5 py-2.5 rounded-xl bg-[#F16421] hover:bg-[#D94F0E] text-white font-bold shadow-md flex items-center gap-1.5">
+
+                    <span class="material-symbols-outlined text-base">cloud_upload</span>
+                    Simpan Fasilitas
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
     <!-- ====================================================================
        MODAL 2: EDIT ITEM UNIVERSAL (INTERAKTIF GANTI FOTO, JUDUL, STATUS)
        ==================================================================== -->
+
+    {{-- ==============================================================
+         MODAL: Edit hero slide or facility (shared form)
+         ============================================================== --}}
     <div id="modal-edit-item" class="fixed inset-0 z-50 items-center justify-center p-4 sm:p-6 overflow-y-auto hidden">
         <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="closeAllModals()"></div>
         <div
@@ -1438,10 +1941,31 @@
 
                 <!-- Description -->
                 <div>
-                    <label class="block text-xs font-bold text-brand-navy mb-1.5" for="edit-desc">Uraian /
-                        Keterangan</label>
-                    <textarea id="edit-desc" name="short_description" rows="3"
-                        class="w-full px-3.5 py-2 rounded-xl border border-surface-border text-xs text-slate-700 resize-none"></textarea>
+                    <label class="block text-xs font-bold text-brand-navy mb-1.5" for="edit-desc">
+                        Uraian / Keterangan
+                    </label>
+                    <textarea id="edit-desc" name="description" rows="3"
+                        class="w-full px-3.5 py-2 rounded-xl border border-surface-border text-xs text-slate-700 resize-none focus:outline-none focus:border-brand-navy"></textarea>
+                </div>
+
+                <!-- Facility Video Fields -->
+                <div id="edit-facility-video-fields" class="hidden space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-brand-navy mb-1.5">
+                            Upload Video
+                        </label>
+                        <input type="file" name="video"
+                            accept="video/mp4,video/webm,video/quicktime,video/x-msvideo"
+                            class="w-full px-3 py-2 rounded-xl border border-surface-border text-xs">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-brand-navy mb-1.5" for="edit-video-url">
+                            URL Video
+                        </label>
+                        <input type="url" id="edit-video-url" name="video_url" placeholder="https://..."
+                            class="w-full px-3 py-2 rounded-xl border border-surface-border text-xs">
+                    </div>
                 </div>
 
                 <!-- Footer Actions -->
@@ -1457,9 +1981,210 @@
             </form>
         </div>
     </div>
+
+    <!-- =========================================================
+     FACILITY EDIT MODAL - INDEPENDENT
+========================================================= -->
+
+<div id="modal-facility-edit"
+    class="fixed inset-0 z-[60] items-center justify-center p-4 sm:p-6 overflow-y-auto hidden">
+
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
+        onclick="closeAllModals()"></div>
+
+    <div class="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl z-10 flex flex-col my-auto">
+
+        <!-- Header -->
+        <div class="px-6 py-5 border-b border-surface-border flex items-center justify-between">
+            <div>
+                <h2 class="text-lg font-bold text-brand-navy">Edit Facility</h2>
+                <p class="text-xs text-slate-500 mt-1">Update facility information and media gallery.</p>
+            </div>
+
+            <button type="button" onclick="closeAllModals()"
+                class="text-slate-400 hover:text-rose-500">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <form id="form-facility-edit"
+            method="POST"
+            enctype="multipart/form-data"
+            class="p-6 space-y-5">
+
+            @csrf
+            @method('PUT')
+
+            <!-- Facility ID -->
+            <input type="hidden" id="facility-edit-id">
+
+            <!-- Name -->
+            <div>
+                <label class="block text-xs font-bold text-brand-navy mb-1.5">
+                    Facility Name
+                </label>
+                <input type="text" name="name" id="facility-edit-name" required
+                    class="w-full px-3 py-2.5 rounded-xl border border-surface-border text-sm">
+            </div>
+
+            <!-- Category and Status -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div>
+                    <label class="block text-xs font-bold text-brand-navy mb-1.5">
+                        Category
+                    </label>
+                    <input type="text" name="category" id="facility-edit-category"
+                        list="facility-edit-categories"
+                        class="w-full px-3 py-2.5 rounded-xl border border-surface-border text-sm">
+
+                    <datalist id="facility-edit-categories">
+                        <option value="Pendidikan">
+                        <option value="Kesehatan">
+                        <option value="Olahraga">
+                        <option value="Umum">
+                        <option value="Keagamaan">
+                    </datalist>
+                </div>
+
+
+            </div>
+
+            <!-- Short Description -->
+            <div>
+                <label class="block text-xs font-bold text-brand-navy mb-1.5">
+                    Short Description
+                </label>
+                <textarea name="short_description" id="facility-edit-short-description"
+                    rows="2"
+                    class="w-full px-3 py-2.5 rounded-xl border border-surface-border text-sm"></textarea>
+            </div>
+
+            <!-- Full Description -->
+            <div>
+                <label class="block text-xs font-bold text-brand-navy mb-1.5">
+                    Full Description
+                </label>
+                <textarea name="description" id="facility-edit-description"
+                    rows="4"
+                    class="w-full px-3 py-2.5 rounded-xl border border-surface-border text-sm"></textarea>
+            </div>
+
+            <!-- Existing Media -->
+            <div class="border border-surface-border rounded-xl p-4">
+                <h3 class="text-sm font-bold text-brand-navy mb-3">
+                    Current Media Gallery
+                </h3>
+
+                <p class="text-xs text-slate-500 mb-3">
+                    Select the media you want to remove.
+                </p>
+
+                <div id="facility-edit-existing-media"
+                    class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                </div>
+            </div>
+
+            <!-- Upload New Media -->
+            <div>
+                <label class="block text-xs font-bold text-brand-navy mb-1.5">
+                    Add New Images / Videos
+                </label>
+
+                <input type="file"
+                    id="facility-edit-media-files"
+                    name="media_files[]"
+                    multiple
+                    accept="image/*,video/mp4,video/webm,video/quicktime,video/x-msvideo"
+                    class="w-full px-3 py-2.5 rounded-xl border border-surface-border text-xs">
+
+                <div id="facility-edit-media-preview"
+                    class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-3">
+                </div>
+            </div>
+
+            <!-- Video URLs -->
+            <div class="border border-surface-border rounded-xl p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xs font-bold text-brand-navy">
+                        Video URLs
+                    </h3>
+
+                    <button type="button" onclick="addFacilityEditVideoUrlField()"
+                        class="text-xs font-bold text-brand-orange hover:underline">
+                        + Add Video URL
+                    </button>
+                </div>
+
+                <div id="facility-edit-video-urls" class="space-y-2">
+                </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div>
+                    <label class="block text-xs font-bold text-brand-navy mb-1.5">
+                        Address
+                    </label>
+                    <input type="text" name="address" id="facility-edit-address"
+                        class="w-full px-3 py-2.5 rounded-xl border border-surface-border text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-brand-navy mb-1.5">
+                        Operating Hours
+                    </label>
+                    <input type="text" name="operating_hours" id="facility-edit-operating-hours"
+                        class="w-full px-3 py-2.5 rounded-xl border border-surface-border text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-brand-navy mb-1.5">
+                        Contact
+                    </label>
+                    <input type="text" name="contact" id="facility-edit-contact"
+                        class="w-full px-3 py-2.5 rounded-xl border border-surface-border text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-brand-navy mb-1.5">
+                        Sort Order
+                    </label>
+                    <input type="number" name="sort_order" id="facility-edit-sort-order"
+                        min="0"
+                        class="w-full px-3 py-2.5 rounded-xl border border-surface-border text-sm">
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="pt-4 border-t border-surface-border flex items-center justify-end gap-2.5">
+
+                <button type="button" onclick="closeAllModals()"
+                    class="px-4 py-2 rounded-xl border border-surface-border text-xs font-semibold text-slate-600 hover:bg-slate-100">
+                    Batal
+                </button>
+
+                <button type="submit"
+                    class="px-5 py-2 rounded-xl bg-brand-orange hover:bg-brand-orange-hover text-white text-xs font-bold shadow-md flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px]">save</span>
+                    <span>Simpan Perubahan</span>
+                </button>
+
+            </div>
+
+        </form>
+    </div>
+</div>
+
     <!-- =========================================================
      MODAL: TAMBAH / EDIT DESTINASI WISATA
 ========================================================= -->
+
+    {{-- ==============================================================
+         MODAL: Add or edit tourism destination (shared form)
+         ============================================================== --}}
     <div id="modal-tourism" class="fixed inset-0 z-50 items-center justify-center p-4 sm:p-6 overflow-y-auto hidden">
 
         <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeAllModals()"></div>
@@ -1491,30 +2216,6 @@
                 <input type="hidden" name="_method" id="tourism-form-method" value="">
                 <input type="hidden" id="tourism-destination-id">
 
-                <!-- Image -->
-                <div>
-                    <label class="block text-xs font-bold text-brand-navy mb-2">
-                        Foto Destinasi
-                    </label>
-
-                    <div class="relative h-44 rounded-xl border-2 border-dashed border-slate-300 overflow-hidden">
-                        <img id="tourism-image-preview" src="https://placehold.co/800x450?text=Destination+Image"
-                            class="w-full h-full object-cover">
-
-                        <label
-                            class="absolute inset-0 flex items-center justify-center bg-slate-900/40 opacity-0 hover:opacity-100 cursor-pointer transition-opacity">
-                            <span class="text-white text-xs font-bold">
-                                Pilih Foto
-                            </span>
-                            <input type="file" id="tourism-image" name="image" accept="image/jpeg,image/png,image/webp"
-                                class="hidden" onchange="previewFile(event, 'tourism-image-preview')">
-                        </label>
-                    </div>
-                    <p class="text-[11px] text-slate-400 mt-1">
-                        JPG, PNG, atau WEBP. Maksimal 5 MB.
-                    </p>
-                </div>
-
                 <!-- Name & Category -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -1528,6 +2229,74 @@
                         <input type="text" name="category" id="tourism-category"
                             class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs">
                     </div>
+                </div>
+
+                                <!-- TOURISM MEDIA GALLERY -->
+                <div class="border border-slate-200 rounded-xl p-4 space-y-4">
+
+                    <div>
+                        <label class="block text-xs font-bold text-brand-navy mb-1.5">
+                            Galeri Foto & Video
+                        </label>
+                        <p class="text-[11px] text-slate-400">
+                            Upload beberapa foto atau video sekaligus.
+                            Format foto JPG, PNG, WEBP. Video MP4, WEBM, MOV, AVI. Maksimal 50MB per file.
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">
+                            Upload Foto & Video
+                        </label>
+
+                        <input
+                            type="file"
+                            name="media_files[]"
+                            id="tourism-media-files"
+                            multiple
+                            accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime,video/x-msvideo"
+                            class="w-full px-3 py-2 border border-surface-border rounded-lg text-xs"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">
+                            Video URLs
+                        </label>
+
+                        <div id="tourism-media-url-list" class="space-y-2">
+                            <input
+                                type="url"
+                                name="media_urls[]"
+                                placeholder="https://example.com/video.mp4"
+                                class="w-full px-3 py-2 border border-surface-border rounded-lg text-xs"
+                            >
+                        </div>
+
+                        <button
+                            type="button"
+                            onclick="addTourismMediaUrl()"
+                            class="mt-2 text-xs font-bold text-brand-navy hover:text-orange-600"
+                        >
+                            + Tambah Video URL
+                        </button>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold mb-2">
+                            Media Saat Ini
+                        </label>
+
+                        <div
+                            id="tourism-existing-media"
+                            class="grid grid-cols-2 sm:grid-cols-3 gap-3"
+                        >
+                            <p class="text-[11px] text-slate-400 col-span-full">
+                                Media yang sudah tersimpan akan muncul di sini saat mengedit.
+                            </p>
+                        </div>
+                    </div>
+
                 </div>
 
                 <!-- Short Description -->
@@ -1596,15 +2365,6 @@
                         <input type="number" name="sort_order" id="tourism-sort-order" min="0" value="0"
                             class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs">
                     </div>
-
-                    <div>
-                        <label class="block text-xs font-bold mb-1.5">Status</label>
-                        <select name="is_active" id="tourism-status"
-                            class="w-full px-3 py-2.5 rounded-lg border border-surface-border text-xs">
-                            <option value="1">Aktif</option>
-                            <option value="0">Nonaktif</option>
-                        </select>
-                    </div>
                 </div>
 
                 <!-- Footer -->
@@ -1614,7 +2374,7 @@
                         Batal
                     </button>
 
-                    <button type="submit" class="px-5 py-2 rounded-lg bg-brand-orange text-white text-xs font-bold">
+                    <button type="submit" class="px-5 py-2 rounded-lg bg-[#F16421] hover:bg-[#D94F0E] text-white text-xs font-bold">
                         Simpan Destinasi
                     </button>
                 </div>
@@ -1624,6 +2384,10 @@
     </div>
 
     <!-- ================= NEWS ADD MODAL ================= -->
+
+{{-- ==============================================================
+     MODAL: Add news
+     ============================================================== --}}
 <div id="modal-news-add"
     class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
 
@@ -1676,11 +2440,29 @@
                     class="w-full border border-surface-border rounded-lg p-3 text-sm"></textarea>
             </div>
 
-            <div>
-                <label class="block text-xs font-bold mb-1">Gambar Berita</label>
-                <input type="file" name="image" accept="image/*"
-                    class="w-full border border-surface-border rounded-lg p-3 text-sm">
-            </div>
+<div class="space-y-3">
+    <label class="block text-xs font-bold mb-1">Galeri Foto & Video</label>
+
+    <div>
+        <label class="block text-xs text-slate-500 mb-1">Upload Foto atau Video</label>
+        <input type="file" name="media_files[]" multiple
+            accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime,video/x-msvideo"
+            class="w-full border border-surface-border rounded-lg p-3 text-sm">
+        <p class="text-[11px] text-slate-400 mt-1">
+            Bisa pilih beberapa file sekaligus. Maksimal 50 MB per file.
+        </p>
+    </div>
+
+    <div>
+        <label class="block text-xs text-slate-500 mb-1">URL Video (Opsional)</label>
+        <input type="url" name="media_urls[]"
+            placeholder="https://www.youtube.com/watch?v=..."
+            class="w-full border border-surface-border rounded-lg p-3 text-sm">
+        <p class="text-[11px] text-slate-400 mt-1">
+            Masukkan link video jika ingin menambahkan video dari URL.
+        </p>
+    </div>
+</div>
 
             <div>
                 <label class="block text-xs font-bold mb-1">Penulis</label>
@@ -1711,7 +2493,7 @@
                 </button>
 
                 <button type="submit"
-                    class="px-5 py-2 rounded-lg bg-brand-navy text-white text-xs font-bold">
+                    class="px-5 py-2 rounded-lg bg-[#F16421] hover:bg-[#D94F0E] text-white text-xs font-bold">
                     Simpan Berita
                 </button>
             </div>
@@ -1722,6 +2504,10 @@
 
 
 <!-- ================= NEWS EDIT MODAL ================= -->
+
+{{-- ==============================================================
+     MODAL: Edit news
+     ============================================================== --}}
 <div id="modal-news-edit"
     class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
 
@@ -1773,14 +2559,43 @@
                     class="w-full border border-surface-border rounded-lg p-3 text-sm"></textarea>
             </div>
 
-            <div>
-                <label class="block text-xs font-bold mb-1">Gambar Baru (Opsional)</label>
-                <img id="news-edit-preview" src=""
-                    class="w-40 h-24 object-cover rounded-lg mb-2">
+<div class="space-y-4">
+    <label class="block text-xs font-bold">Galeri Foto & Video</label>
 
-                <input id="news-edit-image" type="file" name="image" accept="image/*"
-                    class="w-full border border-surface-border rounded-lg p-3 text-sm">
-            </div>
+    <!-- Existing media -->
+    <div>
+        <p class="text-xs text-slate-500 mb-2">Media Saat Ini</p>
+        <div id="edit-news-media-gallery"
+            class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <p class="text-xs text-slate-400 col-span-full">
+                Belum ada media.
+            </p>
+        </div>
+    </div>
+
+    <!-- Upload new media -->
+    <div>
+        <label class="block text-xs text-slate-500 mb-1">
+            Tambah Foto atau Video
+        </label>
+        <input type="file" name="media_files[]" multiple
+            accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime,video/x-msvideo"
+            class="w-full border border-surface-border rounded-lg p-3 text-sm">
+        <p class="text-[11px] text-slate-400 mt-1">
+            Bisa memilih beberapa file sekaligus. Maksimal 50 MB per file.
+        </p>
+    </div>
+
+    <!-- Add video URL -->
+    <div>
+        <label class="block text-xs text-slate-500 mb-1">
+            Tambah URL Video (Opsional)
+        </label>
+        <input type="url" name="media_urls[]"
+            placeholder="https://www.youtube.com/watch?v=..."
+            class="w-full border border-surface-border rounded-lg p-3 text-sm">
+    </div>
+</div>
 
             <div>
                 <label class="block text-xs font-bold mb-1">Penulis</label>
@@ -1822,6 +2637,10 @@
     <!-- ====================================================================
        MODAL 3: KONFIRMASI HAPUS INTERAKTIF (DELETE DIALOG)
        ==================================================================== -->
+
+    {{-- ==============================================================
+         MODAL: Delete confirmation (used by all modules)
+         ============================================================== --}}
     <div id="modal-delete-confirm"
         class="fixed inset-0 z-50 items-center justify-center p-4 sm:p-6 overflow-y-auto hidden">
         <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="closeAllModals()"></div>
@@ -1846,11 +2665,23 @@
     </div>
 
     <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+
+    {{-- ==============================================================
+         TOAST NOTIFICATIONS
+         ============================================================== --}}
     <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- ================= JAVASCRIPT LOGIC (CRUD, MODAL, DISABLE/ENABLE, EDIT, PREVIEW) ================= -->
+
+    {{-- ==============================================================
+         JAVASCRIPT
+         ============================================================== --}}
     <script>
 // Initial State Data
+
+// ==============================================================
+// DATA: records passed in from the Laravel controller
+// ==============================================================
 const state = {
     heroSlides: {{ Illuminate\Support\Js::from($heroSlides) }},
     facilities: {{ Illuminate\Support\Js::from($facilitiesData) }},
@@ -1863,6 +2694,10 @@ const state = {
     let itemToDelete = null;
 
     // Toast Notification helper
+
+    // ==============================================================
+    // HELPERS: toast and modals
+    // ==============================================================
     function showToast(message, type = 'success') {
         const container = document.getElementById('toast-container');
         const toast = document.createElement('div');
@@ -1886,6 +2721,8 @@ const state = {
     }
 
     // Modal Control
+
+// Closes the shared, tourism, news and delete modals
 function closeAllModals() {
     const modalIds = [
         'modal-add-item',
@@ -1893,7 +2730,9 @@ function closeAllModals() {
         'modal-delete-confirm',
         'modal-tourism',
         'modal-news-add',
-        'modal-news-edit'
+        'modal-facility-add',
+        'modal-facility-edit',
+        'modal-news-edit' 
     ];
 
     modalIds.forEach(id => {
@@ -1906,45 +2745,438 @@ function closeAllModals() {
     });
 }
 
-    function openAddModal(type) {
-        const modal = document.getElementById('modal-add-item');
-        const form = document.getElementById('form-add-item');
+// =========================================================
+// FACILITY ADD MODAL - INDEPENDENT CONTROLS
+// =========================================================
 
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+function openFacilityAddModal() {
+    const modal = document.getElementById('modal-facility-add');
+    const form = document.getElementById('form-facility-add');
+    const preview = document.getElementById('facility-add-media-preview');
+    const urlsContainer = document.getElementById('facility-add-video-urls');
 
-        document.getElementById('add-title').value = '';
-        document.getElementById('add-desc').value = '';
-        document.getElementById('add-category').value = '';
-        document.getElementById('add-status').value = '1';
+    if (!modal || !form) return;
 
-        if (type === 'facility') {
-            form.action = "{{ route('admin.facilities.store') }}";
+    // Reset form
+    form.reset();
 
-            document.getElementById('add-title').name = 'name';
-            document.getElementById('add-desc').name = 'description';
+    // Clear media previews
+    preview.innerHTML = '';
 
-            document.getElementById('modal-add-title').textContent =
-                'Tambah Fasilitas Baru';
+    // Reset video URL fields
+    urlsContainer.innerHTML = `
+        <input type="url"
+            name="media_urls[]"
+            placeholder="https://example.com/video.mp4"
+            class="w-full px-3 py-2.5 rounded-lg border border-surface-border bg-white">
+    `;
 
-        } else if (type === 'slide') {
-            form.action = "{{ route('admin.hero-slides.store') }}";
+    // Open modal
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+}
 
-            document.getElementById('add-title').name = 'title';
-            document.getElementById('add-desc').name = 'description';
 
-            document.getElementById('modal-add-title').textContent =
-                'Tambah Konten Baru - Slide Hero';
+// Add another video URL field
+function addFacilityVideoUrlField() {
+    const container = document.getElementById('facility-add-video-urls');
+
+    if (!container) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'flex items-center gap-2';
+
+    const input = document.createElement('input');
+    input.type = 'url';
+    input.name = 'media_urls[]';
+    input.placeholder = 'https://example.com/video.mp4';
+    input.className = 'flex-1 min-w-0 px-3 py-2.5 rounded-lg border border-surface-border bg-white';
+
+    const removeButton = document.createElement('button');
+    removeButton.type = 'button';
+    removeButton.className = 'text-rose-500 hover:text-rose-700 p-2';
+    removeButton.innerHTML = `
+        <span class="material-symbols-outlined">delete</span>
+    `;
+
+    removeButton.addEventListener('click', function () {
+        wrapper.remove();
+    });
+
+    wrapper.appendChild(input);
+    wrapper.appendChild(removeButton);
+
+    container.appendChild(wrapper);
+}
+
+
+// Preview selected facility images and videos
+const facilityAddMediaInput = document.getElementById('facility-add-media-files');
+
+if (facilityAddMediaInput) {
+    facilityAddMediaInput.addEventListener('change', function () {
+
+        const preview = document.getElementById('facility-add-media-preview');
+
+        preview.innerHTML = '';
+
+        Array.from(this.files).forEach(file => {
+
+            const mediaUrl = URL.createObjectURL(file);
+
+            const card = document.createElement('div');
+            card.className = 'rounded-xl overflow-hidden border border-slate-200 bg-white';
+
+            let mediaElement;
+
+            if (file.type.startsWith('image/')) {
+                mediaElement = document.createElement('img');
+                mediaElement.src = mediaUrl;
+                mediaElement.alt = file.name;
+                mediaElement.className = 'w-full h-28 object-cover';
+            } else if (file.type.startsWith('video/')) {
+                mediaElement = document.createElement('video');
+                mediaElement.src = mediaUrl;
+                mediaElement.controls = true;
+                mediaElement.muted = true;
+                mediaElement.className = 'w-full h-28 object-cover';
+            } else {
+                return;
+            }
+
+            const fileName = document.createElement('p');
+            fileName.className = 'p-2 text-[10px] text-slate-600 truncate';
+            fileName.textContent = file.name;
+
+            card.appendChild(mediaElement);
+            card.appendChild(fileName);
+
+            preview.appendChild(card);
+        });
+    });
+
+}
+
+// =========================================================
+// FACILITY EDIT MODAL - INDEPENDENT CONTROLS
+// =========================================================
+
+function openFacilityEditModal(id) {
+    const facility = state.facilities.find(item => Number(item.id) === Number(id));
+
+    if (!facility) {
+        showToast('Facility not found.', 'error');
+        return;
+    }
+
+    const modal = document.getElementById('modal-facility-edit');
+    const form = document.getElementById('form-facility-edit');
+
+    if (!modal || !form) return;
+
+    // Set form action
+    form.action = "{{ route('admin.facilities.update', ':id') }}".replace(':id', facility.id);
+
+    // Fill facility information
+    document.getElementById('facility-edit-id').value = facility.id;
+    document.getElementById('facility-edit-name').value = facility.title || '';
+    document.getElementById('facility-edit-category').value = facility.category || '';
+    document.getElementById('facility-edit-short-description').value = facility.short_description || '';
+    document.getElementById('facility-edit-description').value = facility.description || '';
+    document.getElementById('facility-edit-address').value = facility.address || '';
+    document.getElementById('facility-edit-operating-hours').value = facility.operating_hours || '';
+    document.getElementById('facility-edit-contact').value = facility.contact || '';
+    document.getElementById('facility-edit-sort-order').value = facility.sort_order ?? 0;
+
+    // Reset new uploads
+    document.getElementById('facility-edit-media-files').value = '';
+    document.getElementById('facility-edit-media-preview').innerHTML = '';
+
+    // Reset video URL fields
+    document.getElementById('facility-edit-video-urls').innerHTML = `
+        <input type="url"
+            name="media_urls[]"
+            placeholder="https://example.com/video.mp4"
+            class="w-full px-3 py-2.5 rounded-lg border border-surface-border bg-white">
+    `;
+
+    // Display existing media
+    const existingContainer = document.getElementById('facility-edit-existing-media');
+    existingContainer.innerHTML = '';
+
+    (facility.media || []).forEach(media => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl overflow-hidden border border-slate-200 bg-white';
+
+        let mediaElement;
+
+        if (media.type === 'image') {
+            mediaElement = document.createElement('img');
+            mediaElement.src = media.url;
+            mediaElement.alt = 'Facility image';
+            mediaElement.className = 'w-full h-28 object-cover';
+        } else {
+            mediaElement = document.createElement('video');
+            mediaElement.src = media.url;
+            mediaElement.controls = true;
+            mediaElement.muted = true;
+            mediaElement.className = 'w-full h-28 object-cover';
         }
 
+        const footer = document.createElement('label');
+        footer.className = 'flex items-center gap-2 p-2 text-xs text-rose-600 cursor-pointer';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.name = 'delete_media[]';
+        checkbox.value = media.id;
+        checkbox.className = 'rounded border-slate-300';
+
+        const text = document.createElement('span');
+        text.textContent = 'Remove this media';
+
+        footer.appendChild(checkbox);
+        footer.appendChild(text);
+
+        card.appendChild(mediaElement);
+        card.appendChild(footer);
+
+        existingContainer.appendChild(card);
+    });
+
+    if (!facility.media || facility.media.length === 0) {
+        existingContainer.innerHTML = `
+            <p class="text-xs text-slate-400 col-span-full">
+                No media uploaded yet.
+            </p>
+        `;
     }
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+}
+
+
+// Add another video URL field in edit modal
+function addFacilityEditVideoUrlField() {
+    const container = document.getElementById('facility-edit-video-urls');
+    if (!container) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'flex items-center gap-2';
+
+    const input = document.createElement('input');
+    input.type = 'url';
+    input.name = 'media_urls[]';
+    input.placeholder = 'https://example.com/video.mp4';
+    input.className = 'flex-1 min-w-0 px-3 py-2.5 rounded-lg border border-surface-border bg-white';
+
+    const removeButton = document.createElement('button');
+    removeButton.type = 'button';
+    removeButton.className = 'text-rose-500 hover:text-rose-700 p-2';
+    removeButton.innerHTML = `
+        <span class="material-symbols-outlined">delete</span>
+    `;
+
+    removeButton.addEventListener('click', () => wrapper.remove());
+
+    wrapper.appendChild(input);
+    wrapper.appendChild(removeButton);
+    container.appendChild(wrapper);
+}
+
+
+// Preview newly selected media in edit modal
+const facilityEditMediaInput = document.getElementById('facility-edit-media-files');
+
+if (facilityEditMediaInput) {
+    facilityEditMediaInput.addEventListener('change', function () {
+        const preview = document.getElementById('facility-edit-media-preview');
+        preview.innerHTML = '';
+
+        Array.from(this.files).forEach(file => {
+            const mediaUrl = URL.createObjectURL(file);
+
+            const card = document.createElement('div');
+            card.className = 'rounded-xl overflow-hidden border border-slate-200 bg-white';
+
+            let mediaElement;
+
+            if (file.type.startsWith('image/')) {
+                mediaElement = document.createElement('img');
+                mediaElement.src = mediaUrl;
+                mediaElement.alt = file.name;
+                mediaElement.className = 'w-full h-28 object-cover';
+            } else if (file.type.startsWith('video/')) {
+                mediaElement = document.createElement('video');
+                mediaElement.src = mediaUrl;
+                mediaElement.controls = true;
+                mediaElement.muted = true;
+                mediaElement.className = 'w-full h-28 object-cover';
+            } else {
+                return;
+            }
+
+            const fileName = document.createElement('p');
+            fileName.className = 'p-2 text-[10px] text-slate-600 truncate';
+            fileName.textContent = file.name;
+
+            card.appendChild(mediaElement);
+            card.appendChild(fileName);
+            preview.appendChild(card);
+        });
+    });
+}
+
+    // Opens the shared add form; type is 'slide' or 'facility'
+function openAddModal(type) {
+    const modal = document.getElementById('modal-add-item');
+    const form = document.getElementById('form-add-item');
+
+    const videoFields = document.getElementById('add-facility-video-fields');
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+
+    document.getElementById('add-title').value = '';
+    document.getElementById('add-desc').value = '';
+    document.getElementById('add-category').value = '';
+    document.getElementById('add-status').value = '1';
+
+    // Reset video fields
+    videoFields.classList.add('hidden');
+    form.querySelector('[name="video"]').value = '';
+    form.querySelector('[name="video_url"]').value = '';
+
+    if (type === 'facility') {
+        form.action = "{{ route('admin.facilities.store') }}";
+
+        document.getElementById('add-title').name = 'name';
+        document.getElementById('add-desc').name = 'description';
+
+        videoFields.classList.remove('hidden');
+
+        document.getElementById('modal-add-title').textContent =
+            'Tambah Fasilitas Baru';
+
+    } else if (type === 'slide') {
+        form.action = "{{ route('admin.hero-slides.store') }}";
+
+        document.getElementById('add-title').name = 'title';
+        document.getElementById('add-desc').name = 'description';
+
+        document.getElementById('modal-add-title').textContent =
+            'Tambah Konten Baru - Slide Hero';
+    }
+}
+
+
+
 
     // Image preview from file upload
     // Open Add Tourism Modal
+
+    // ==============================================================
+    // TOURISM FORMS
+    // ==============================================================
+    function addTourismMediaUrl(value = '') {
+    const container = document.getElementById('tourism-media-url-list');
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'flex gap-2';
+
+    const input = document.createElement('input');
+    input.type = 'url';
+    input.name = 'media_urls[]';
+    input.placeholder = 'https://example.com/video.mp4';
+    input.value = value;
+    input.className = 'flex-1 min-w-0 px-3 py-2 border border-surface-border rounded-lg text-xs';
+
+    const removeButton = document.createElement('button');
+    removeButton.type = 'button';
+    removeButton.textContent = '×';
+    removeButton.className = 'px-3 rounded-lg bg-red-50 text-red-600 font-bold';
+    removeButton.onclick = () => wrapper.remove();
+
+    wrapper.appendChild(input);
+    wrapper.appendChild(removeButton);
+
+    container.appendChild(wrapper);
+}
+
+
+function renderTourismExistingMedia(media = []) {
+    const container = document.getElementById('tourism-existing-media');
+
+    container.innerHTML = '';
+
+    if (!media.length) {
+        container.innerHTML = `
+            <p class="text-[11px] text-slate-400 col-span-full">
+                Belum ada media tersimpan.
+            </p>
+        `;
+        return;
+    }
+
+    media.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'border border-slate-200 rounded-lg overflow-hidden';
+
+        const preview = document.createElement('div');
+        preview.className = 'h-24 bg-slate-100 flex items-center justify-center overflow-hidden';
+
+        if (item.type === 'image') {
+            const img = document.createElement('img');
+            img.src = item.url;
+            img.className = 'w-full h-full object-cover';
+            img.alt = 'Tourism media';
+            preview.appendChild(img);
+        } else {
+            const videoLabel = document.createElement('span');
+            videoLabel.className = 'text-xs font-bold text-brand-navy';
+            videoLabel.textContent = '▶ VIDEO';
+            preview.appendChild(videoLabel);
+        }
+
+        const label = document.createElement('label');
+        label.className = 'flex items-center gap-2 p-2 text-[10px] text-red-600 cursor-pointer';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.name = 'delete_media[]';
+        checkbox.value = item.id;
+        checkbox.className = 'rounded';
+
+        const text = document.createElement('span');
+        text.textContent = 'Hapus media ini';
+
+        label.appendChild(checkbox);
+        label.appendChild(text);
+
+        card.appendChild(preview);
+        card.appendChild(label);
+
+        container.appendChild(card);
+    });
+}
+
+
+function resetTourismGallery() {
+    document.getElementById('tourism-media-files').value = '';
+
+    document.getElementById('tourism-media-url-list').innerHTML = '';
+
+    addTourismMediaUrl();
+
+    renderTourismExistingMedia([]);
+}
+    
     function openTourismModal() {
         const form = document.getElementById('form-tourism');
 
         form.reset();
+        resetTourismGallery();
         form.action = "{{ route('admin.tourism-destinations.store') }}";
 
         document.getElementById('tourism-form-method').disabled = true;
@@ -1953,10 +3185,7 @@ function closeAllModals() {
         document.getElementById('tourism-modal-title').textContent =
             'Tambah Destinasi Wisata';
 
-        document.getElementById('tourism-image-preview').src =
-            'https://placehold.co/800x450?text=Destination+Image';
 
-        document.getElementById('tourism-status').value = '1';
         document.getElementById('tourism-sort-order').value = '0';
 
         document.getElementById('modal-tourism').classList.remove('hidden');
@@ -1965,6 +3194,8 @@ function closeAllModals() {
 
 
     // Open Edit Tourism Modal
+
+    // Fills the tourism form with an existing record
     function openTourismEditModal(id) {
         const item = state.tourism.find(tour => Number(tour.id) === Number(id));
 
@@ -1998,18 +3229,26 @@ function closeAllModals() {
         document.getElementById('tourism-price').value = item.price_per_person || '';
         document.getElementById('tourism-booking-contact').value = item.booking_contact || '';
         document.getElementById('tourism-sort-order').value = item.sort_order ?? 0;
-        document.getElementById('tourism-status').value = item.is_active ? '1' : '0';
 
-        document.getElementById('tourism-image-preview').src =
-            item.image || 'https://placehold.co/800x450?text=Destination+Image';
 
-        // Reset file input so the existing image remains unless a new one is selected
-        document.getElementById('tourism-image').value = '';
+        // Show the existing gallery.
+        renderTourismExistingMedia(item.media || []);
+
+        // Reset new upload inputs.
+        document.getElementById('tourism-media-files').value = '';
+
+        // Start with one empty URL field.
+        document.getElementById('tourism-media-url-list').innerHTML = '';
+        addTourismMediaUrl();
 
         document.getElementById('modal-tourism').classList.remove('hidden');
         document.getElementById('modal-tourism').classList.add('flex');
     }
 
+
+    // ==============================================================
+    // IMAGE PREVIEW HELPERS
+    // ==============================================================
     function previewFile(event, previewId, urlInputId) {
         const file = event.target.files[0];
 
@@ -2031,6 +3270,8 @@ function closeAllModals() {
         }
     }
 
+
+    // Preview an image from a typed URL
     function updatePreviewFromUrl(url, previewId) {
         if (url) {
             document.getElementById(previewId).src = url;
@@ -2038,6 +3279,8 @@ function closeAllModals() {
         }
     }
 
+
+    // Restore the default preview image
     function resetImage(previewId, urlInputId) {
         document.getElementById(previewId).src =
             "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80";
@@ -2046,6 +3289,10 @@ function closeAllModals() {
     }
 
     // Render Hero Slides
+
+    // ==============================================================
+    // RENDER FUNCTIONS: build the cards and lists from state
+    // ==============================================================
     function renderHeroSlides() {
         const container = document.getElementById('hero-slides-grid');
         container.innerHTML = '';
@@ -2105,85 +3352,129 @@ function closeAllModals() {
     }
 
     // Render Facilities
-    function renderFacilities() {
-        const container = document.getElementById('facilities-list-container');
-        container.innerHTML = '';
-        state.facilities.forEach((fac) => {
-            const isActive = fac.status === 'Aktif';
-            const item = document.createElement('div');
-            item.className =
-                `p-4 rounded-xl border ${isActive ? 'border-surface-border bg-white' : 'border-dashed border-slate-300 bg-slate-50'} shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4`;
-            item.id = `facility-item-${fac.id}`;
-            item.innerHTML = `
-          <div class="flex items-center gap-3">
-            <img src="${fac.image}" alt="${fac.title}" class="w-16 h-12 object-cover rounded-lg shrink-0 ${!isActive ? 'grayscale' : ''}">
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="font-bold text-xs text-brand-navy">${fac.title}</h3>
-                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${fac.category}</span>
-              </div>
-              <p class="text-[11px] text-slate-500 mt-0.5">${fac.description}</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-            <button type="button" onclick="toggleStatus('facilities', ${fac.id})" class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
-              ${fac.status}
-            </button>
-            <button type="button" onclick="openEditModal('facilities', ${fac.id})" class="p-1.5 text-brand-navy hover:bg-surface-hover rounded-lg">
-              <span class="material-symbols-outlined text-[18px]">edit</span>
-            </button>
-            <button type="button" onclick="confirmDelete('facilities', ${fac.id}, '${fac.title}')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg">
-              <span class="material-symbols-outlined text-[18px]">delete</span>
-            </button>
-          </div>
-        `;
-            container.appendChild(item);
-        });
-        document.getElementById('badge-fac-count').textContent = state.facilities.length;
-        document.getElementById('kpi-fac-count').textContent = state.facilities.length;
-    }
 
-    // Render Tourism
-    function renderTourism() {
-        const container = document.getElementById('tourism-cards-container');
-        container.innerHTML = '';
-        state.tourism.forEach((tour) => {
-            const isActive = tour.status === 'Aktif';
-            const card = document.createElement('div');
-            card.className =
-                `p-4 rounded-xl border ${isActive ? 'border-surface-border bg-white' : 'border-dashed border-slate-300 bg-slate-50'} shadow-sm flex flex-col justify-between`;
-            card.id = `tour-item-${tour.id}`;
-            card.innerHTML = `
-          <div>
-            <div class="relative h-32 w-full rounded-lg overflow-hidden mb-3">
-              <img src="${tour.image}" alt="${tour.title}" class="w-full h-full object-cover ${!isActive ? 'grayscale' : ''}">
-              <span class="absolute top-2 right-2 text-[10px] font-bold bg-white/90 backdrop-blur-sm px-2 py-0.5 rounded text-brand-navy">
-                ${tour.price}
-              </span>
+    // Facilities list and counters
+// Facilities list and counters
+function renderFacilities() {
+    const container = document.getElementById('facilities-list-container');
+    container.innerHTML = '';
+
+    state.facilities.forEach((fac) => {
+        const item = document.createElement('div');
+
+        item.className =
+            'p-4 rounded-xl border border-surface-border bg-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+
+        item.id = `facility-item-${fac.id}`;
+
+        item.innerHTML = `
+            <div class="flex items-center gap-3">
+                <img src="${fac.image}" alt="${fac.title}"
+                    class="w-16 h-12 object-cover rounded-lg shrink-0">
+
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h3 class="font-bold text-xs text-brand-navy">${fac.title}</h3>
+                        <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded">
+                            ${fac.category || ''}
+                        </span>
+                    </div>
+
+                    <p class="text-[11px] text-slate-500 mt-0.5">
+                        ${fac.description || ''}
+                    </p>
+                </div>
             </div>
-            <span class="text-[10px] font-bold text-brand-orange uppercase">${tour.category}</span>
-            <h3 class="font-bold text-xs text-brand-navy mt-0.5">${tour.title}</h3>
-            <p class="text-[11px] text-slate-500 mt-1">${tour.description}</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-surface-border flex items-center justify-between">
-            <button type="button" onclick="toggleStatus('tourism', ${tour.id})" class="text-xs font-bold ${isActive ? 'text-emerald-700' : 'text-slate-500'}">
-              ● ${tour.status}
-            </button>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="openTourismEditModal(${tour.id})" class="p-1.5 text-brand-navy hover:bg-surface-hover rounded-lg">
-                <span class="material-symbols-outlined text-[18px]">edit</span>
-              </button>
-              <button type="button" onclick="confirmDelete('tourism', ${tour.id}, '${tour.title}')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg">
-                <span class="material-symbols-outlined text-[18px]">delete</span>
-              </button>
+
+            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                <button type="button"
+                    onclick="openFacilityEditModal(${fac.id})"
+                    class="p-1.5 text-brand-navy hover:bg-surface-hover rounded-lg">
+                    <span class="material-symbols-outlined text-[18px]">edit</span>
+                </button>
+
+                <button type="button"
+                    onclick="confirmDelete('facilities', ${fac.id}, '${fac.title}')"
+                    class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg">
+                    <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
             </div>
-          </div>
         `;
-            container.appendChild(card);
-        });
-        document.getElementById('badge-tour-count').textContent = `${state.tourism.length} Destinasi`;
-        document.getElementById('kpi-tour-count').textContent = state.tourism.length;
-    }
+
+        container.appendChild(item);
+    });
+
+    document.getElementById('badge-fac-count').textContent = state.facilities.length;
+    document.getElementById('kpi-fac-count').textContent = state.facilities.length;
+}
+
+
+// Tourism cards and counters
+function renderTourism() {
+    const container = document.getElementById('tourism-cards-container');
+    container.innerHTML = '';
+
+    state.tourism.forEach((tour) => {
+        const card = document.createElement('div');
+
+        card.className =
+            'p-4 rounded-xl border border-surface-border bg-white shadow-sm flex flex-col justify-between';
+
+        card.id = `tour-item-${tour.id}`;
+
+        card.innerHTML = `
+            <div>
+                <div class="relative h-32 w-full rounded-lg overflow-hidden mb-3">
+                    <img src="${tour.image}" alt="${tour.title}"
+                        class="w-full h-full object-cover">
+
+                    <span class="absolute top-2 right-2 text-[10px] font-bold bg-white/90 backdrop-blur-sm px-2 py-0.5 rounded text-brand-navy">
+                        ${tour.price || ''}
+                    </span>
+                </div>
+
+                <span class="text-[10px] font-bold text-brand-orange uppercase">
+                    ${tour.category || ''}
+                </span>
+
+                <h3 class="font-bold text-xs text-brand-navy mt-0.5">
+                    ${tour.title}
+                </h3>
+
+                <p class="text-[11px] text-slate-500 mt-1">
+                    ${tour.description || ''}
+                </p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-surface-border flex items-center justify-end">
+                <div class="flex items-center gap-1">
+                    <button type="button"
+                        onclick="openTourismEditModal(${tour.id})"
+                        class="p-1.5 text-brand-navy hover:bg-surface-hover rounded-lg">
+                        <span class="material-symbols-outlined text-[18px]">edit</span>
+                    </button>
+
+                    <button type="button"
+                        onclick="confirmDelete('tourism', ${tour.id}, '${tour.title}')"
+                        class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                    </button>
+                </div>
+            </div>
+        `;
+
+        container.appendChild(card);
+    });
+
+    document.getElementById('badge-tour-count').textContent =
+        `${state.tourism.length} Destinasi`;
+
+    document.getElementById('kpi-tour-count').textContent =
+        state.tourism.length;
+}
+    // Render Tourism
+
+// Pillar cards
 function renderPillars() {
     const container = document.getElementById('pillars-container');
 
@@ -2312,6 +3603,8 @@ function renderPillars() {
     });
 }
 // Render FAQs
+
+// FAQ list
 function renderFaq() {
     const container = document.getElementById('faq-container');
 
@@ -2382,6 +3675,10 @@ function renderFaq() {
     });
 }
 
+
+// ==============================================================
+// PILLAR MODALS
+// ==============================================================
 function openPillarEditModal(id) {
     const pillar = state.pillars.find(item => Number(item.id) === Number(id));
 
@@ -2411,8 +3708,61 @@ function openPillarEditModal(id) {
     document.getElementById('edit-pillar-sort-order').value =
         pillar.sort_order ?? 0;
 
-    document.getElementById('edit-pillar-image-preview').src =
-        pillar.image || 'https://placehold.co/800x450?text=No+Image';
+// Render existing pillar gallery
+const gallery = document.getElementById('edit-pillar-media-gallery');
+gallery.innerHTML = '';
+
+if (pillar.media && pillar.media.length > 0) {
+    pillar.media.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'relative border border-slate-200 rounded-xl overflow-hidden bg-white';
+
+        let preview;
+
+        if (item.type === 'video') {
+            preview = document.createElement('video');
+            preview.src = item.url;
+            preview.className = 'w-full h-28 object-cover bg-black';
+            preview.muted = true;
+            preview.playsInline = true;
+        } else {
+            preview = document.createElement('img');
+            preview.src = item.url;
+            preview.className = 'w-full h-28 object-cover';
+        }
+
+        const info = document.createElement('div');
+        info.className = 'p-2';
+
+        const label = document.createElement('p');
+        label.className = 'text-xs font-semibold mb-2';
+        label.textContent = item.type === 'video' ? 'Video' : 'Image';
+
+        const deleteLabel = document.createElement('label');
+        deleteLabel.className = 'flex items-center gap-2 text-xs text-red-600 cursor-pointer';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.name = 'delete_media[]';
+        checkbox.value = item.id;
+
+        deleteLabel.appendChild(checkbox);
+        deleteLabel.append(' Delete this media');
+
+        info.appendChild(label);
+        info.appendChild(deleteLabel);
+
+        card.appendChild(preview);
+        card.appendChild(info);
+        gallery.appendChild(card);
+    });
+} else {
+    gallery.innerHTML = `
+        <p class="text-xs text-slate-400 col-span-full">
+            No media available.
+        </p>
+    `;
+}
 
     const modal = document.getElementById('modal-edit-pillar');
 
@@ -2449,6 +3799,10 @@ function closePillarModal() {
 }
 
 // FAQ Add Modal
+
+// ==============================================================
+// FAQ MODALS
+// ==============================================================
 function openFaqAddModal() {
     const modal = document.getElementById('modal-faq-add');
     modal.classList.remove('hidden');
@@ -2493,6 +3847,10 @@ function closeFaqEditModal() {
 
 // ================= NEWS CRUD MODALS =================
 
+
+// ==============================================================
+// NEWS MODALS AND LIST
+// ==============================================================
 function openNewsAddModal() {
     const form = document.querySelector('#modal-news-add form');
 
@@ -2504,6 +3862,8 @@ function openNewsAddModal() {
 }
 
 
+
+// Fills the news edit form with an existing article
 function openNewsEditModal(id) {
     const article = state.news.find(item => Number(item.id) === Number(id));
 
@@ -2524,10 +3884,46 @@ function openNewsEditModal(id) {
     document.getElementById('news-edit-author').value = article.author || '';
     document.getElementById('news-edit-status').value = article.status || 'draft';
 
-    document.getElementById('news-edit-preview').src =
-        article.image || 'https://placehold.co/400x250?text=News';
+// Render existing news media gallery
+const gallery = document.getElementById('edit-news-media-gallery');
+gallery.innerHTML = '';
 
-    document.getElementById('news-edit-image').value = '';
+const mediaItems = article.media || [];
+
+if (mediaItems.length === 0) {
+    gallery.innerHTML = `
+        <p class="text-xs text-slate-400 col-span-full">
+            Belum ada media.
+        </p>
+    `;
+} else {
+    mediaItems.forEach(item => {
+        const isVideo = item.type === 'video';
+
+        const preview = isVideo
+            ? `<video src="${item.url}" class="w-full h-24 object-cover rounded-lg" muted></video>`
+            : `<img src="${item.url}" class="w-full h-24 object-cover rounded-lg">`;
+
+        gallery.innerHTML += `
+            <div class="border rounded-lg p-2 space-y-2">
+                ${preview}
+
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] text-slate-500">
+                        ${isVideo ? 'Video' : 'Foto'}
+                    </span>
+
+                    <label class="flex items-center gap-1 text-[10px] text-rose-600 cursor-pointer">
+                        <input type="checkbox"
+                            name="delete_media[]"
+                            value="${item.id}">
+                        Hapus
+                    </label>
+                </div>
+            </div>
+        `;
+    });
+}
 
     const publishedInput = document.getElementById('news-edit-published');
 
@@ -2549,24 +3945,9 @@ function openNewsEditModal(id) {
     modal.classList.add('flex');
 }
 
-
-// Preview new image before uploading
-document.getElementById('news-edit-image').addEventListener('change', function(event) {
-    const file = event.target.files[0];
-
-    if (file) {
-        const reader = new FileReader();
-
-        reader.onload = function(e) {
-            document.getElementById('news-edit-preview').src = e.target.result;
-        };
-
-        reader.readAsDataURL(file);
-    }
-});
-
-
 // Render News Articles
+
+// News list and counter
 function renderNews() {
     const container = document.getElementById('news-container');
 
@@ -2644,6 +4025,8 @@ function renderNews() {
     document.getElementById('badge-news-count').textContent = state.news.length;
 }
 // Update FAQ Counters
+
+// FAQ totals on the dashboard and sidebar
 function updateFaqCounters() {
     const faqCount = state.faqs.length;
 
@@ -2651,57 +4034,121 @@ function updateFaqCounters() {
     document.getElementById('badge-faq-count').textContent = `${faqCount} FAQ`;
 }
     // Toggle Status (Enable / Disable)
-    function toggleStatus(module, id) {
-        const item = state[module].find(x => x.id === id);
-        if (item) {
-            item.status = item.status === 'Aktif' ? 'Nonaktif' : 'Aktif';
-            showToast(`'${item.title}' kini berstatus: ${item.status}!`);
-            if (module === 'heroSlides') renderHeroSlides();
-            if (module === 'facilities') renderFacilities();
-            if (module === 'tourism') renderTourism();
+
+    // ==============================================================
+    // STATUS, EDIT AND DELETE
+    // ==============================================================
+async function toggleStatus(module, id) {
+
+    // Only Hero Slides use activation toggles
+    if (module !== 'heroSlides') return;
+
+    const item = state.heroSlides.find(x => Number(x.id) === Number(id));
+
+    if (!item) return;
+
+    const newActiveStatus = item.status !== 'Aktif';
+
+    try {
+
+        const response = await fetch(
+            `/admin/hero-slides/${id}/toggle-status`,
+            {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': @json(csrf_token()),
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: JSON.stringify({
+                    is_active: newActiveStatus
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Failed to update status.');
         }
+
+        // Update the dashboard only after Laravel confirms success
+        item.status = data.status;
+        item.is_active = data.is_active;
+
+        renderHeroSlides();
+
+        showToast(
+            `${item.title} is now ${data.status}!`
+        );
+
+    } catch (error) {
+
+        console.error('Hero slide status error:', error);
+
+        showToast(
+            error.message || 'Could not update hero slide status.'
+        );
     }
+}
 
     // Open Edit Modal
-    function openEditModal(module, id) {
-        const item = state[module].find(x => x.id === id);
-        if (!item) return;
 
-        document.getElementById('edit-item-id').value = item.id;
-        document.getElementById('edit-item-module').value = module;
-        // Set update URL and field names based on module
-        const form = document.getElementById('form-edit-item');
+    // Fills the shared edit form (slides and facilities)
+function openEditModal(module, id) {
+    const item = state[module].find(x => x.id === id);
+    if (!item) return;
 
-        if (module === 'facilities') {
-            form.action = "{{ route('admin.facilities.update', ':id') }}"
-                .replace(':id', id);
+    document.getElementById('edit-item-id').value = item.id;
+    document.getElementById('edit-item-module').value = module;
 
-            document.getElementById('edit-title').name = 'name';
-            document.getElementById('edit-desc').name = 'description';
+    const form = document.getElementById('form-edit-item');
 
-        } else if (module === 'heroSlides') {
-            form.action = "{{ route('admin.hero-slides.update', ':id') }}"
-                .replace(':id', id);
+    const videoFields = document.getElementById('edit-facility-video-fields');
 
-            document.getElementById('edit-title').name = 'title';
-            document.getElementById('edit-desc').name = 'description';
-        }
-        document.getElementById('edit-title').value = item.title;
-        document.getElementById('edit-category').value = item.category || '';
-        document.getElementById('edit-desc').value = item.description || '';
-        document.getElementById('edit-status').value =
-            item.status === 'Aktif' ? '1' : '0';
-        document.getElementById('edit-img-preview').src = item.image;
-        document.getElementById('edit-img-url').value = item.image;
-        document.getElementById('edit-badge-type').textContent = module === 'heroSlides' ? 'Hero Slide' : module ===
-            'facilities' ? 'Fasilitas' : 'Wisata';
+    if (module === 'facilities') {
+        form.action = "{{ route('admin.facilities.update', ':id') }}"
+            .replace(':id', id);
 
-        const modal = document.getElementById('modal-edit-item');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+        document.getElementById('edit-title').name = 'name';
+        document.getElementById('edit-desc').name = 'description';
+
+        videoFields.classList.remove('hidden');
+        document.getElementById('edit-video-url').value = item.video_url || '';
+
+    } else if (module === 'heroSlides') {
+        form.action = "{{ route('admin.hero-slides.update', ':id') }}"
+            .replace(':id', id);
+
+        document.getElementById('edit-title').name = 'title';
+        document.getElementById('edit-desc').name = 'description';
+
+        videoFields.classList.add('hidden');
+        document.getElementById('edit-video-url').value = '';
     }
 
+    document.getElementById('edit-title').value = item.title;
+    document.getElementById('edit-category').value = item.category || '';
+    document.getElementById('edit-desc').value = item.description || '';
+
+    document.getElementById('edit-status').value =
+        item.status === 'Aktif' ? '1' : '0';
+
+    document.getElementById('edit-img-preview').src = item.image;
+    document.getElementById('edit-img-url').value = item.image;
+
+    document.getElementById('edit-badge-type').textContent =
+        module === 'heroSlides' ? 'Hero Slide' : 'Fasilitas';
+
+    const modal = document.getElementById('modal-edit-item');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+}
+
     // Handle Edit Submit
+
+    // Submits the shared edit form
     function handleEditFormSubmit(e) {
         e.preventDefault();
 
@@ -2735,6 +4182,8 @@ function updateFaqCounters() {
 
 
     // Delete Confirmation & Execution
+
+    // Remembers the item and opens the confirmation dialog
     function confirmDelete(module, id, title) {
         itemToDelete = {
             module,
@@ -2747,6 +4196,8 @@ function updateFaqCounters() {
         modal.classList.add('flex');
     }
 
+
+    // Builds and submits a DELETE form with the CSRF token
     document.getElementById('btn-do-delete').addEventListener('click', function() {
         if (!itemToDelete) return;
 
@@ -2807,6 +4258,10 @@ function updateFaqCounters() {
     });
 
     // Modular View Switching
+
+    // ==============================================================
+    // NAVIGATION
+    // ==============================================================
     function switchView(viewId) {
         document.querySelectorAll('.module-view').forEach(view => {
             view.classList.add('hidden');
@@ -2842,8 +4297,150 @@ function updateFaqCounters() {
         };
         document.getElementById('breadcrumb-title').textContent = names[viewId] || 'Admin';
     }
+// ==============================================================
+// ABOUT MEDIA GALLERY
+// ==============================================================
 
+document.addEventListener('DOMContentLoaded', function () {
+
+    const input = document.getElementById('about-media-input');
+    const preview = document.getElementById('about-new-media-preview');
+    const removedContainer = document.getElementById('about-removed-media');
+    const existingContainer = document.getElementById('about-existing-media');
+
+    if (!input || !preview || !removedContainer || !existingContainer) {
+        return;
+    }
+
+    let selectedFiles = new DataTransfer();
+
+    // Render selected files
+    function renderAboutMedia() {
+
+        preview.innerHTML = '';
+
+        Array.from(selectedFiles.files).forEach((file, index) => {
+
+            const card = document.createElement('div');
+
+            card.className = 'relative border border-slate-200 rounded-xl overflow-hidden bg-slate-50';
+
+            const fileUrl = URL.createObjectURL(file);
+
+            let mediaElement = '';
+
+            if (file.type.startsWith('image/')) {
+
+                mediaElement = `
+                    <img src="${fileUrl}"
+                         class="w-full h-32 object-cover"
+                         alt="New image preview">
+                `;
+
+            } else if (file.type.startsWith('video/')) {
+
+                mediaElement = `
+                    <video controls class="w-full h-32 object-cover">
+                        <source src="${fileUrl}">
+                    </video>
+                `;
+
+            }
+
+            card.innerHTML = `
+                ${mediaElement}
+
+                <div class="p-2 flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-slate-600 truncate">
+                        ${file.type.startsWith('image/') ? 'Image' : 'Video'}
+                    </span>
+
+                    <button type="button"
+                            class="about-remove-new text-xs font-bold text-red-500 hover:text-red-700"
+                            data-index="${index}">
+                        Remove
+                    </button>
+                </div>
+            `;
+
+            preview.appendChild(card);
+
+        });
+
+    }
+
+    // Add files without replacing previous selections
+    input.addEventListener('change', function () {
+
+        Array.from(input.files).forEach(file => {
+            selectedFiles.items.add(file);
+        });
+
+        input.files = selectedFiles.files;
+
+        renderAboutMedia();
+
+    });
+
+    // Remove newly selected files
+    preview.addEventListener('click', function (event) {
+
+        const button = event.target.closest('.about-remove-new');
+
+        if (!button) return;
+
+        const index = Number(button.dataset.index);
+
+        const updatedFiles = new DataTransfer();
+
+        Array.from(selectedFiles.files).forEach((file, i) => {
+
+            if (i !== index) {
+                updatedFiles.items.add(file);
+            }
+
+        });
+
+        selectedFiles = updatedFiles;
+        input.files = selectedFiles.files;
+
+        renderAboutMedia();
+
+    });
+
+    // Remove existing media
+    existingContainer.addEventListener('click', function (event) {
+
+        const button = event.target.closest('.about-remove-existing');
+
+        if (!button) return;
+
+        const mediaId = button.dataset.mediaId;
+
+        if (!mediaId) return;
+
+        const hiddenInput = document.createElement('input');
+
+        hiddenInput.type = 'hidden';
+        hiddenInput.name = 'delete_media_ids[]';
+        hiddenInput.value = mediaId;
+
+        removedContainer.appendChild(hiddenInput);
+
+        const card = button.closest('.about-media-card');
+
+        if (card) {
+            card.remove();
+        }
+
+    });
+
+});
 // Initial render on load
+
+// ==============================================================
+// PAGE LOAD
+// ==============================================================
 window.addEventListener('DOMContentLoaded', () => {
     renderHeroSlides();
     renderFacilities();
@@ -2854,6 +4451,8 @@ window.addEventListener('DOMContentLoaded', () => {
     updateFaqCounters();
 });
 
+
+// Logo preview on the settings page
 function previewLogo(event, previewId) {
     const file = event.target.files[0];
 
@@ -2863,6 +4462,8 @@ function previewLogo(event, previewId) {
 }
 
 
+
+    // Auto-hide success and error alerts after 4 seconds
     document.addEventListener('DOMContentLoaded', function () {
 
         const alerts = [

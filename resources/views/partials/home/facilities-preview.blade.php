@@ -55,58 +55,124 @@
 
             @forelse($facilities as $facility)
 
-                @php
-                    // Resolve facility image URL
-                    $imageUrl = $facility->image_path
-                        ? (
-                            \Illuminate\Support\Str::startsWith(
-                                $facility->image_path,
-                                ['http://', 'https://']
-                            )
-                                ? $facility->image_path
-                                : asset('storage/' . $facility->image_path)
+            @php
+                $mediaItems = $facility->media->map(function ($media) {
+                    return [
+                        'type' => $media->type,
+                        'url' => $media->file_path
+                            ? asset('storage/' . $media->file_path)
+                            : $media->video_url,
+                    ];
+                });
+
+                // Backward compatibility if no gallery media exists.
+                if ($mediaItems->isEmpty() && $facility->image_path) {
+                    $mediaItems->push([
+                        'type' => 'image',
+                        'url' => \Illuminate\Support\Str::startsWith(
+                            $facility->image_path,
+                            ['http://', 'https://']
                         )
-                        : 'https://placehold.co/600x400?text=Facility';
-                @endphp
+                            ? $facility->image_path
+                            : asset('storage/' . $facility->image_path),
+                    ]);
+                }
+
+                if ($mediaItems->isEmpty()) {
+                    $mediaItems->push([
+                        'type' => 'image',
+                        'url' => 'https://placehold.co/600x400?text=Facility',
+                    ]);
+                }
+            @endphp
 
 
                 <!-- FACILITY CARD -->
                 <div class="w-full min-w-0 bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col group">
 
-                    <!-- CARD IMAGE -->
-                    <div class="h-44 w-full relative overflow-hidden shrink-0">
+<!-- CARD MEDIA CAROUSEL -->
+<div class="h-44 w-full relative overflow-hidden shrink-0 facility-media-carousel"
+     data-current="0">
 
-                        <img
-                            src="{{ $imageUrl }}"
-                            alt="{{ $facility->name }}"
-                            loading="lazy"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        >
+    <div class="facility-media-track w-full h-full relative">
 
-                        <!-- CATEGORY BADGE -->
-                        <div class="absolute top-3 left-3">
+        @foreach($mediaItems as $index => $media)
 
-                            <span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary font-label-sm font-semibold">
-                                {{ $facility->category ?? 'Facility' }}
-                            </span>
+            <div class="facility-media-slide absolute inset-0 {{ $index === 0 ? '' : 'hidden' }}"
+                 data-index="{{ $index }}">
 
-                        </div>
+                @if($media['type'] === 'image')
 
+                    <img
+                        src="{{ $media['url'] }}"
+                        alt="{{ $facility->name }}"
+                        loading="lazy"
+                        class="w-full h-full object-cover"
+                    >
 
-                        <!-- STATUS BADGE -->
-                        <div class="absolute top-3 right-3">
+                @else
 
-                            <span class="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-surface-container-lowest/90 text-primary font-label-sm">
+                    <video
+                        src="{{ $media['url'] }}"
+                        class="w-full h-full object-cover"
+                        muted
+                        playsinline
+                        preload="metadata">
+                    </video>
 
-                                <span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+                @endif
 
-                                Aktif
+            </div>
 
-                            </span>
+        @endforeach
 
-                        </div>
+    </div>
 
-                    </div>
+    <!-- CATEGORY BADGE -->
+    <div class="absolute top-3 left-3 z-10">
+
+        <span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary font-label-sm font-semibold">
+            {{ $facility->category ?? 'Facility' }}
+        </span>
+
+    </div>
+
+    @if($mediaItems->count() > 1)
+
+        <!-- PREVIOUS BUTTON -->
+        <button
+            type="button"
+            onclick="changeFacilityMedia(this, -1)"
+            class="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/66 hover:bg-black/75 text-white flex items-center justify-center transition"
+            aria-label="Previous media">
+
+            <span class="material-symbols-outlined">chevron_left</span>
+
+        </button>
+
+        <!-- NEXT BUTTON -->
+        <button
+            type="button"
+            onclick="changeFacilityMedia(this, 1)"
+            class="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/66 hover:bg-black/75 text-white flex items-center justify-center transition"
+            aria-label="Next media">
+
+            <span class="material-symbols-outlined">chevron_right</span>
+
+        </button>
+
+        <!-- MEDIA COUNTER -->
+        <span class="absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-full bg-black/66 text-white text-xs">
+            <span class="facility-media-current">1</span>
+            /
+            {{ $mediaItems->count() }}
+        </span>
+
+    @endif
+
+</div>
+<!-- END CARD MEDIA CAROUSEL -->
+
 
 
                     <!-- CARD CONTENT -->
@@ -188,3 +254,53 @@
 </section>
 
 <!-- END FEATURED SARANA KAMPUNG -->
+
+<script>
+function playActiveFacilityVideo(carousel) {
+    const slides = carousel.querySelectorAll('.facility-media-slide');
+    const current = Number(carousel.dataset.current || 0);
+    const video = slides[current]?.querySelector('video');
+
+    if (video) {
+        video.muted = true;
+        video.play().catch(error => {
+            console.log('Facility video autoplay prevented:', error);
+        });
+    }
+}
+
+function changeFacilityMedia(button, direction) {
+    const carousel = button.closest('.facility-media-carousel');
+    if (!carousel) return;
+
+    const slides = carousel.querySelectorAll('.facility-media-slide');
+    if (slides.length <= 1) return;
+
+    let current = Number(carousel.dataset.current || 0);
+
+    const currentVideo = slides[current].querySelector('video');
+
+    if (currentVideo) {
+        currentVideo.pause();
+        currentVideo.currentTime = 0;
+    }
+
+    slides[current].classList.add('hidden');
+
+    current = (current + direction + slides.length) % slides.length;
+
+    slides[current].classList.remove('hidden');
+    carousel.dataset.current = current;
+
+    const counter = carousel.querySelector('.facility-media-current');
+    if (counter) counter.textContent = current + 1;
+
+    playActiveFacilityVideo(carousel);
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.facility-media-carousel').forEach(carousel => {
+        playActiveFacilityVideo(carousel);
+    });
+});
+</script>

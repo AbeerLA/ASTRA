@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Pillar extends Model
 {
@@ -17,6 +18,8 @@ class Pillar extends Model
         'achievements',
         'sort_order',
         'is_active',
+        'video_path',
+        'video_url',
     ];
 
     protected function casts(): array
@@ -26,4 +29,11 @@ class Pillar extends Model
             'is_active' => 'boolean',
         ];
     }
+
+    public function media(): HasMany
+{
+    return $this->hasMany(PillarMedia::class)
+        ->orderBy('sort_order')
+        ->orderBy('id');
+}
 }

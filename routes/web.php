@@ -34,22 +34,23 @@ Route::get('/', function () {
         ->get();
 
         
-// Homepage: Show only 4 active facilities.
-$facilities = Facility::where('is_active', true)
-    ->orderBy('sort_order')
-    ->take(4)
+// Homepage: Show only 4 active facilities with media gallery.
+$facilities = Facility::with('media')
+    ->orderByDesc('created_at')
+    ->orderByDesc('id')
     ->get();
 
-    $destinations = TourismDestination::where('is_active', true)
-        ->orderBy('sort_order')
-        ->take(3)
-        ->get();
+$destinations = TourismDestination::with('media')
+    ->orderBy('sort_order')
+    ->get();
 
-    $pillars = Pillar::where('is_active', true)
-        ->orderBy('sort_order')
-        ->get();
+$pillars = Pillar::with('media')
+    ->where('is_active', true)
+    ->orderBy('sort_order')
+    ->get();
 
-    $newsItems = News::where('status', 'published')
+    $newsItems = News::with('media')
+    ->where('status', 'published')
         ->where(function ($query) {
             $query->whereNull('published_at')
                 ->orWhere('published_at', '<=', now());
@@ -85,9 +86,10 @@ Route::redirect('/home', '/')
 
 
 // Wisata Page
+// Wisata Page: Show ALL tourism destinations.
 Route::get('/wisata', function () {
 
-    $destinations = TourismDestination::where('is_active', true)
+    $destinations = TourismDestination::with('media')
         ->orderBy('sort_order')
         ->get();
 
@@ -112,7 +114,8 @@ Route::redirect('/wisata-kampung', '/wisata')
 
 // Berita
 Route::get('/berita', function () {
-    $newsItems = \App\Models\News::where('status', 'published')
+    $newsItems = \App\Models\News::with('media')
+    ->where('status', 'published')
         ->where(function ($query) {
             $query->whereNull('published_at')
                 ->orWhere('published_at', '<=', now());
@@ -128,11 +131,10 @@ Route::get('/berita', function () {
 Route::redirect('/kontak', '/#footer')
     ->name('contact');
 
-// Facilities Page: Show ALL active facilities.
-// Newest facility appears first.
+// Facilities Page: Show ALL facilities with media gallery.
 Route::get('/fasilitas', function () {
 
-    $facilities = Facility::where('is_active', true)
+    $facilities = Facility::with('media')
         ->orderByDesc('created_at')
         ->orderByDesc('id')
         ->get();
@@ -176,6 +178,9 @@ Route::prefix('admin')
 
         Route::get('/', [HeroSlideController::class, 'index'])
             ->name('dashboard');
+            
+        Route::patch('hero-slides/{heroSlide}/toggle-status', [HeroSlideController::class, 'toggleStatus'])
+            ->name('hero-slides.toggle-status');
 
         Route::resource('hero-slides', HeroSlideController::class)
             ->except(['create', 'show', 'edit']);

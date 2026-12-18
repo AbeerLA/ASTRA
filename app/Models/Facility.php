@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Models;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 use Illuminate\Database\Eloquent\Model;
 
@@ -17,6 +18,8 @@ class Facility extends Model
         'contact',
         'sort_order',
         'is_active',
+        'video_path',
+        'video_url',
     ];
 
     protected function casts(): array
@@ -26,4 +29,10 @@ class Facility extends Model
             'is_active' => 'boolean',
         ];
     }
+    public function media(): HasMany
+{
+    return $this->hasMany(FacilityMedia::class)
+        ->orderBy('sort_order')
+        ->orderBy('id');
+}
 }
