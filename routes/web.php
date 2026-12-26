@@ -131,7 +131,7 @@ Route::get('/berita', function () {
 Route::redirect('/kontak', '/#footer')
     ->name('contact');
 
-// Facilities Page: Show ALL facilities with media gallery.
+// Facilities Page: Show ALL facilities.
 Route::get('/fasilitas', function () {
 
     $facilities = Facility::with('media')
@@ -142,8 +142,28 @@ Route::get('/fasilitas', function () {
     return view('pages.fasilitas', compact('facilities'));
 
 })->name('facilities');
-    
 
+
+// Individual Facility Detail Page.
+Route::get('/fasilitas/{facility}', function (Facility $facility) {
+
+    // Load media for the selected facility.
+    $facility->load('media');
+
+    // Get all other facilities for the sidebar.
+    $otherFacilities = Facility::with('media')
+        ->where('id', '!=', $facility->id)
+        ->orderByDesc('created_at')
+        ->orderByDesc('id')
+        ->get();
+
+    return view('pages.fasilitas-detail', compact(
+        'facility',
+        'otherFacilities'
+    ));
+
+})->name('facilities.show');
+    
     /*
 |--------------------------------------------------------------------------
 | ADMIN AUTHENTICATION

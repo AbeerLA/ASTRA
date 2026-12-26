@@ -88,7 +88,13 @@
 
 
                 <!-- FACILITY CARD -->
-                <div class="w-full min-w-0 bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col group">
+                <div class="relative w-full min-w-0 bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col group">
+
+    <!-- Clickable Card Link -->
+    <a href="{{ route('facilities.show', $facility) }}"
+       class="absolute inset-0 z-[5]"
+       aria-label="Lihat {{ $facility->name }}">
+    </a>
 
 <!-- CARD MEDIA CAROUSEL -->
 <div class="h-44 w-full relative overflow-hidden shrink-0 facility-media-carousel"
@@ -206,7 +212,7 @@
 
                             <!-- DESCRIPTION -->
                             <p class="font-body-md text-on-surface-variant mb-4 break-words">
-                                {{ $facility->description }}
+                                {{ $facility->short_description }}
                             </p>
 
                         </div>

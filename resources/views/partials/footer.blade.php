@@ -4,10 +4,10 @@
     <div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
 
         <!-- ================= FOOTER MAIN CONTENT ================= -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter pb-space-xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1.2fr] gap-10 lg:gap-16 pb-space-xl">
 
             <!-- ================= BRAND INFORMATION ================= -->
-            <div class="lg:col-span-2 flex flex-col gap-space-md">
+            <div class="md:col-span-2 lg:col-span-1 flex flex-col gap-space-md">
 
                 <!-- Main Footer Logo (DATABASE CONNECTED - UNCHANGED) -->
                 <div class="flex items-center gap-space-md font-title-md text-title-md text-primary font-bold">
@@ -17,6 +17,32 @@
                             : asset('images/LOGO-SERA-DARK.png') }}">
 
                     <span>Desa Sejahtera Astra</span>
+
+                    
+<!-- ================= VILLAGE INSTAGRAM ICON ================= -->
+<a href="https://www.instagram.com/dsa_kepongpongan/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Instagram Desa Sejahtera Astra Kepongpongan"
+    title="Instagram Desa Kepongpongan"
+    class="footer-village-instagram">
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+
+    </svg>
+
+</a>
+<!-- END VILLAGE INSTAGRAM ICON -->
 
                 </div>
 
@@ -28,31 +54,7 @@
                     kemandirian ekonomi masyarakat.
                 </p>
 
-<!-- ================= SERA & VILLAGE SOCIAL MEDIA ================= -->
-<div class="flex flex-wrap items-center gap-3 pt-space-xs">
-
-    <!-- DESA KEPONGPONGAN INSTAGRAM - SPECIAL -->
-    <a href="https://www.instagram.com/dsa_kepongpongan/"
-        target="_blank" rel="noopener noreferrer"
-        aria-label="Instagram Desa Sejahtera Astra Kepongpongan"
-        title="Instagram Desa Kepongpongan"
-        class="footer-village-social">
-
-        <span class="material-symbols-outlined text-[21px]">
-            home_work
-        </span>
-
-        <span class="text-xs font-bold tracking-wide">
-            Instagram Desa
-        </span>
-
-        <span class="material-symbols-outlined text-[15px]">
-            arrow_outward
-        </span>
-    </a>
-
-</div>
-<!-- END SERA SOCIAL MEDIA -->
+<!-- END VILLAGE INSTAGRAM ICON -->
 
 
 <!-- ================= SPONSORS & PARTNERS LOGOS ================= -->
@@ -157,11 +159,13 @@
 
             <div class="footer-sponsor-overlay">
 
-                <!-- LinkedIn -->
-                <a href="info@smaart.id" target="_blank" rel="noopener noreferrer" title="LinkedIn">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.34 18H5.67V9.4h2.67ZM7 8.23a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1ZM18.34 18h-2.67v-4.18c0-1-.02-2.29-1.4-2.29-1.4 0-1.61 1.09-1.61 2.22V18H10V9.4h2.56v1.17h.04a2.8 2.8 0 0 1 2.52-1.39c2.7 0 3.22 1.78 3.22 4.1Z"/>
-                    </svg>
+                <!-- Email -->
+                <a href="mailto:info@smaart.id"
+                title="Email Smaart"
+                aria-label="Email Smaart">
+
+                    <span class="material-symbols-outlined">mail</span>
+
                 </a>
 
                 <!-- Website -->
@@ -191,138 +195,96 @@
             <!-- END BRAND INFORMATION -->
 
 
-            <!-- ================= QUICK NAVIGATION ================= -->
-            <div class="flex flex-col gap-space-sm">
+<!-- ================= QUICK NAVIGATION ================= -->
+<div class="flex flex-col gap-space-sm">
 
-                <h4 class="font-title-md text-title-md text-primary font-bold mb-space-xs">
-                    Navigasi Cepat
-                </h4>
+    <h4 class="font-title-md text-title-md text-primary font-bold mb-space-xs">
+        Navigasi Cepat
+    </h4>
 
-                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
-                    data-path="beranda" href="#">
-                    Beranda Utama
-                </a>
+    <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+        data-path="beranda" href="{{ route('home') }}">
+        Beranda Utama
+    </a>
 
-                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
-                    data-path="profil-desa" href="#">
-                    Profil &amp; Geografis
-                </a>
+    <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+        data-path="profil-desa" href="{{ url('/profil-desa') }}">
+        Profil Desa
+    </a>
 
-                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
-                    data-path="sarana-kampung" href="#">
-                    Fasilitas &amp; Sarana
-                </a>
+    <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+        data-path="sarana-kampung" href="{{ route('facilities') }}">
+        Fasilitas &amp; Sarana
+    </a>
 
-                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
-                    data-path="wisata-kampung" href="#">
-                    Destinasi Wisata
-                </a>
+    <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+        data-path="wisata-kampung" href="{{ route('wisata.index') }}">
+        Destinasi &amp; Wisata
+    </a>
 
-                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
-                    data-path="program-desa" href="#">
-                    Program Kerja &amp; CSR
-                </a>
+    <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+        data-path="program-desa" href="{{ route('news.index') }}">
+        Kabar &amp; Agenda Kepongpongan
+    </a>
 
-            </div>
-            <!-- END QUICK NAVIGATION -->
-
-
-            <!-- ================= CITIZEN SERVICES ================= -->
-            <div class="flex flex-col gap-space-sm">
-
-                <h4 class="font-title-md text-title-md text-primary font-bold mb-space-xs">
-                    Layanan Warga
-                </h4>
-
-                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
-                    data-path="portal-masuk" href="#">
-                    Sistem Informasi Desa
-                </a>
-
-                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
-                    data-path="berita" href="#">
-                    Kabar &amp; Agenda Warga
-                </a>
-
-                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
-                    data-path="kontak" href="#">
-                    Pengaduan &amp; Aspirasi
-                </a>
-
-                <span class="font-body-md text-body-md text-on-surface-variant">
-                    Permohonan Surat Keterangan
-                </span>
-
-                <span class="font-body-md text-body-md text-on-surface-variant">
-                    Transparansi Anggaran Desa Sejahtera Astra
-                </span>
-
-            </div>
-            <!-- END CITIZEN SERVICES -->
+</div>
+<!-- END QUICK NAVIGATION -->
 
 
-            <!-- ================= VILLAGE OFFICE CONTACT ================= -->
-            <div class="flex flex-col gap-space-sm">
+<!-- ================= VILLAGE OFFICE CONTACT ================= -->
+<div class="flex flex-col gap-space-sm">
 
-                <h4 class="font-title-md text-title-md text-primary font-bold mb-space-xs">
-                    Kantor Kuwu Desa
-                </h4>
+    <h4 class="font-title-md text-title-md text-primary font-bold mb-space-xs">
+        Kantor Desa Kepongpongan
+    </h4>
 
-                <!-- Address -->
-                <div class="flex items-start gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+    <!-- Address -->
+    <a href="https://www.google.com/maps/search/?api=1&query=6GW8%2BPF4%2C+Kepongpongan%2C+Talun%2C+Cirebon%2C+West+Java+45171"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="flex items-start gap-space-xs text-on-surface-variant font-body-sm text-body-sm hover:text-secondary transition-colors">
 
-                    <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">
-                        location_on
-                    </span>
+        <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">
+            location_on
+        </span>
 
-                    <span>
-                        Jl. Nyi Ageng Serang No. 12, Kepongpongan, Talun, Cirebon, Jawa Barat 45171
-                    </span>
+        <span>
+            Kepongpongan, Kecamatan Talun, Kabupaten Cirebon,
+            Jawa Barat 45171
+            <span class="block text-xs text-secondary mt-1">
+                Lihat lokasi di Google Maps ↗
+            </span>
+        </span>
 
-                </div>
+    </a>
 
-                <!-- Phone -->
-                <div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+    <!-- Google Maps Plus Code -->
+    <div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
 
-                    <span class="material-symbols-outlined text-[18px] text-secondary">
-                        call
-                    </span>
+        <span class="material-symbols-outlined text-[18px] text-secondary">
+            pin_drop
+        </span>
 
-                    <span>
-                        +62 (231) 833-2190
-                    </span>
+        <span>6GW8+PF4, Kepongpongan</span>
 
-                </div>
+    </div>
 
-                <!-- Email -->
-                <div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+    <!-- Village Badge -->
+    <div class="mt-space-xs p-3 rounded-lg bg-surface-container-low border border-outline-variant/60 flex items-center gap-space-xs">
 
-                    <span class="material-symbols-outlined text-[18px] text-secondary">
-                        mail
-                    </span>
+        <span class="material-symbols-outlined text-secondary text-[20px]">
+            verified
+        </span>
 
-                    <span>
-                        pemdes@kepongpongan.Desa Sejahtera Astra.id
-                    </span>
+        <span class="font-label-sm text-label-sm text-primary font-bold">
+            Desa Sejahtera Astra Cirebon
+        </span>
 
-                </div>
+    </div>
 
-                <!-- Village Badge -->
-                <div
-                    class="mt-space-xs p-3 rounded-lg bg-surface-container-low border border-outline-variant/60 flex items-center gap-space-xs">
+</div>
+<!-- END VILLAGE OFFICE CONTACT -->
 
-                    <span class="material-symbols-outlined text-secondary text-[20px]">
-                        verified
-                    </span>
-
-                    <span class="font-label-sm text-label-sm text-primary font-bold">
-                        Desa Sejahtera Astra Cirebon
-                    </span>
-
-                </div>
-
-            </div>
-            <!-- END VILLAGE OFFICE CONTACT -->
 
         </div>
         <!-- END FOOTER MAIN CONTENT -->
@@ -362,7 +324,7 @@
 <style>
 /* ================= FOOTER SOCIAL ICONS ================= */
 
-/* ================= SPONSOR LOGO HOVER ================= */
+/* ================= SPONSOR TOOLTIP POPUP ================= */
 
 .footer-sponsor {
     position: relative;
@@ -373,84 +335,139 @@
     min-height: 48px;
     border-radius: 10px;
     transition: all 0.3s ease;
+    z-index: 1;
 }
 
-/* Social Icons Overlay */
+/* Bring hovered sponsor above neighboring logos */
+
+.footer-sponsor:hover,
+.footer-sponsor:focus-within {
+    z-index: 20;
+}
+
+/* Floating Tooltip */
 
 .footer-sponsor-overlay {
     position: absolute;
-    inset: 0;
+
+    bottom: calc(100% + 12px);
+    left: 50%;
+
+    transform: translate(-50%, 8px);
+
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 10px;
 
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 10px;
+    width: max-content;
+    padding: 10px 14px;
+
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
 
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s ease;
+
+    transition: opacity 0.25s ease,
+                transform 0.25s ease,
+                visibility 0.25s ease;
 }
 
-/* Show Icons on Hover or Keyboard Focus */
+/* Small Arrow */
+
+.footer-sponsor-overlay::after {
+    content: "";
+
+    position: absolute;
+    top: 100%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-width: 7px;
+    border-style: solid;
+    border-color: #FFFFFF transparent transparent transparent;
+}
+
+/* Show Tooltip */
 
 .footer-sponsor:hover .footer-sponsor-overlay,
 .footer-sponsor:focus-within .footer-sponsor-overlay {
     opacity: 1;
     visibility: visible;
+    transform: translate(-50%, 0);
 }
 
-/* Individual Social Icons */
+/* Social Icons */
 
 .footer-sponsor-overlay a {
-    width: 29px;
-    height: 29px;
+    width: 34px;
+    height: 34px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    background: #F16421;
-    color: #FFFFFF;
+    background: #FFF0E8;
+    color: #F16421;
 
-    border-radius: 50%;
-    font-size: 14px;
+    border-radius: 8px;
 
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
 }
 
 /* Icon Hover */
 
 .footer-sponsor-overlay a:hover {
-    background: #2D3091;
-    transform: translateY(-3px);
-}
-
-.footer-sponsor-overlay a .material-symbols-outlined {
-    font-size: 17px;
-}
-
-
-/* ================= VILLAGE INSTAGRAM ================= */
-
-.footer-village-social {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 14px;
-    border-radius: 9999px;
-    background: #FFF0E8;
-    color: #F16421;
-    border: 1px solid #F16421;
-    transition: all 0.3s ease;
-}
-
-.footer-village-social:hover {
     background: #F16421;
     color: #FFFFFF;
     transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(241, 100, 33, 0.2);
 }
+
+/* Icon Sizes */
+
+.footer-sponsor-overlay svg {
+    width: 18px;
+    height: 18px;
+}
+
+.footer-sponsor-overlay .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.footer-village-instagram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-left: 4px;
+    color: #F16421 !important;
+    background-color: transparent;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: all 0.25s ease;
+}
+
+.footer-village-instagram svg {
+    width: 21px;
+    height: 21px;
+    stroke: #F16421 !important;
+}
+
+.footer-village-instagram:hover {
+    color: #D94F0E !important;
+    background-color: #FFF0E8;
+    transform: translateY(-2px);
+}
+
+.footer-village-instagram:hover svg {
+    stroke: #D94F0E !important;
+}
+
 </style>
 </footer>

@@ -36,23 +36,23 @@
 
     <div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
 
-        <!-- Section Heading -->
-        <div class="text-center max-w-2xl mx-auto mb-12">
+<!-- Section Heading -->
+<div class="text-center max-w-3xl mx-auto mb-12">
 
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-sm mb-3">
-                <span class="material-symbols-outlined text-[14px]">handshake</span>
-                <span>Semangat Astra Terpadu Untuk (SATU) Indonesia</span>
-            </div>
+    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-sm mb-3">
+        <span class="material-symbols-outlined text-[14px]">handshake</span>
+        <span>Semangat Astra Terpadu Untuk (SATU) Indonesia</span>
+    </div>
 
-            <h2 class="font-headline-lg text-primary">
-                Pilar Keberlanjutan Astra Desa Digital
-            </h2>
+    <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary leading-tight tracking-tight">
+        Pilar Keberlanjutan Desa Sejahtera Astra
+    </h2>
 
-            <p class="text-on-surface-variant mt-3">
-                Program intervensi komprehensif dari hulu ke hilir untuk menciptakan kemandirian warga yang berdaya tahan dan adaptif era digital.
-            </p>
+    <p class="text-on-surface-variant text-base md:text-lg mt-4 leading-relaxed">
+        Program intervensi komprehensif dari hulu ke hilir untuk menciptakan kemandirian warga yang berdaya tahan dan adaptif era digital.
+    </p>
 
-        </div>
+</div>
 
 
         <!-- MAIN CONTENT: PILLARS + INSTAGRAM -->

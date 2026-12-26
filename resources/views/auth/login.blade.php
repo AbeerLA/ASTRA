@@ -79,7 +79,7 @@
                     <div class="flex items-center gap-2">
 
                         <span class="font-headline font-bold text-primary tracking-tight">
-                            Astra Desa Digital
+                            Astra Sejahtera  Desa 
                         </span>
 
                         <span class="px-2 py-0.5 rounded-full bg-orange/10 text-orange text-[10px] font-bold uppercase">

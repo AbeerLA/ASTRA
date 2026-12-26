@@ -129,48 +129,53 @@
 
                 </div>
 
-                <!-- Content -->
-                <div class="p-6 flex-1 flex flex-col justify-between">
+<!-- Content -->
+<div class="p-6 flex-1 flex flex-col justify-between">
 
-                    <div>
+    <div>
 
-                        @if ($destination->category)
-                            <div class="flex items-center gap-2 mb-2">
-                                <span class="px-2 py-0.5 rounded bg-primary-fixed text-primary font-label-sm text-label-sm font-semibold">
-                                    {{ $destination->category }}
-                                </span>
-                            </div>
-                        @endif
+        <a href="{{ route('wisata.index') }}"
+           class="block group/info">
 
-                        <h3 class="font-headline-sm text-headline-sm text-primary mb-2">
-                            {{ $destination->name }}
-                        </h3>
-
-                        <p class="font-body-md text-body-md text-on-surface-variant mb-4">
-                            {{ $destination->short_description }}
-                        </p>
-
-                    </div>
-
-                    <!-- Footer -->
-                    <div class="flex items-center justify-between pt-4 border-t border-surface-variant/40">
-
-                        <span class="font-body-sm text-body-sm text-on-surface-variant">
-                            {{ $destination->opening_hours ?: 'Jam operasional belum tersedia' }}
-                        </span>
-
-                        @if ($destination->booking_contact)
-                            <a href="{{ $destination->booking_contact }}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="font-label-md text-label-md font-bold px-4 py-2 rounded-lg bg-white text-[#F16421] border border-[#F16421] hover:bg-[#F16421] hover:text-white transition-all duration-300">
-                                Reservasi
-                            </a>
-                        @endif
-
-                    </div>
-
+            @if ($destination->category)
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="px-2 py-0.5 rounded bg-primary-fixed text-primary font-label-sm text-label-sm font-semibold">
+                        {{ $destination->category }}
+                    </span>
                 </div>
+            @endif
+
+            <h3 class="font-headline-sm text-headline-sm text-primary mb-2 group-hover/info:text-[#F16421] transition-colors">
+                {{ $destination->name }}
+            </h3>
+
+            <p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                {{ $destination->short_description }}
+            </p>
+
+        </a>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="flex items-center justify-between pt-4 border-t border-surface-variant/40">
+
+        <span class="font-body-sm text-body-sm text-on-surface-variant">
+            {{ $destination->opening_hours ?: 'Jam operasional belum tersedia' }}
+        </span>
+
+        @if ($destination->booking_contact)
+            <a href="{{ $destination->booking_contact }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-label-md text-label-md font-bold px-4 py-2 rounded-lg bg-white text-[#F16421] border border-[#F16421] hover:bg-[#F16421] hover:text-white transition-all duration-300">
+                Reservasi
+            </a>
+        @endif
+
+    </div>
+
+</div>
 
             </div>
 

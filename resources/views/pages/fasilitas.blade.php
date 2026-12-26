@@ -309,7 +309,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
-
+    {{--
         <!-- Interactive Quick Reporting Banner (Layanan Pengaduan Sarana) -->
         <section class="w-full pb-20">
             <div class="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
@@ -372,7 +372,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     </div>
                 </div>
             </div>
-        </section>
+        </section> 
+        --}}
     </div>
     <!-- Embedded Interactive Scripts for Filter, Search & View Controls -->
     <script>
