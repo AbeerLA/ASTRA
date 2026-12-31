@@ -68,7 +68,7 @@
                 </div>
 
                 <p class="text-sm text-[#6e6e80] mt-2 md:mt-0">
-                    {{ $newsItems->count() }} berita tersedia
+                    {{ $newsItems->total() }} berita tersedia
                 </p>
 
             </div>
@@ -243,7 +243,83 @@ data-content="{{ $news->content ?? $news->description ?? $news->excerpt ?? 'Info
                 @endforelse
 
             </div>
+                        <!-- News Pagination -->
+            @if ($newsItems->hasPages())
 
+                <div class="flex items-center justify-center gap-3 mt-12">
+
+                    {{-- Previous Page --}}
+                    @if ($newsItems->onFirstPage())
+
+                        <span
+                            class="w-10 h-10 flex items-center justify-center rounded-xl
+                            bg-[#f0eef8] text-[#b8b6c9] cursor-not-allowed">
+
+                            <span class="material-symbols-outlined text-xl">
+                                chevron_left
+                            </span>
+
+                        </span>
+
+                    @else
+
+                        <a href="{{ $newsItems->previousPageUrl() }}"
+                            class="w-10 h-10 flex items-center justify-center rounded-xl
+                            bg-white border border-[#e2e1f0] text-[#14147c]
+                            hover:bg-[#e1e0ff] transition-colors"
+                            aria-label="Halaman sebelumnya">
+
+                            <span class="material-symbols-outlined text-xl">
+                                chevron_left
+                            </span>
+
+                        </a>
+
+                    @endif
+
+
+                    {{-- Page Counter --}}
+                    <span class="text-sm font-bold text-[#14147c] min-w-[55px] text-center">
+
+                        {{ $newsItems->currentPage() }}
+                        /
+                        {{ $newsItems->lastPage() }}
+
+                    </span>
+
+
+                    {{-- Next Page --}}
+                    @if ($newsItems->hasMorePages())
+
+                        <a href="{{ $newsItems->nextPageUrl() }}"
+                            class="w-10 h-10 flex items-center justify-center rounded-xl
+                            bg-white border border-[#e2e1f0] text-[#14147c]
+                            hover:bg-[#e1e0ff] transition-colors"
+                            aria-label="Halaman berikutnya">
+
+                            <span class="material-symbols-outlined text-xl">
+                                chevron_right
+                            </span>
+
+                        </a>
+
+                    @else
+
+                        <span
+                            class="w-10 h-10 flex items-center justify-center rounded-xl
+                            bg-[#f0eef8] text-[#b8b6c9] cursor-not-allowed">
+
+                            <span class="material-symbols-outlined text-xl">
+                                chevron_right
+                            </span>
+
+                        </span>
+
+                    @endif
+
+                </div>
+
+            @endif
         </div>
 
     </section>

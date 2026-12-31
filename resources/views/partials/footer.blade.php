@@ -277,7 +277,7 @@
         </span>
 
         <span class="font-label-sm text-label-sm text-primary font-bold">
-            Desa Sejahtera Astra Cirebon
+            Desa Sejahtera Astra
         </span>
 
     </div>
@@ -296,8 +296,8 @@
 
             <!-- Copyright -->
             <p class="font-body-sm text-body-sm text-on-surface-variant">
-                © 2025 Astra Desa Sejahtera Astra  &amp; Pemerintah
-                Desa Kepongpongan. Didukung penuh oleh Semangat Astra Terpadu Untuk (SATU) Indonesia Awards.
+                © 2025 Desa Sejahtera Astra  &amp; Pemerintah
+                Desa Kepongpongan. Didukung penuh oleh Semangat Astra Terpadu Untuk (SATU) Indonesia.
             </p>
 
             <!-- Legal Links -->

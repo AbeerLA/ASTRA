@@ -114,18 +114,25 @@ Route::redirect('/wisata-kampung', '/wisata')
 
 // Berita
 Route::get('/berita', function () {
-    $newsItems = \App\Models\News::with('media')
-    ->where('status', 'published')
+
+    $newsItems = News::with('media')
+        ->where('status', 'published')
         ->where(function ($query) {
             $query->whereNull('published_at')
                 ->orWhere('published_at', '<=', now());
         })
+        // Put articles with publication dates first.
+        ->orderByRaw('published_at IS NULL ASC')
+        // Newest articles first.
         ->orderByDesc('published_at')
-        ->get();
+        // Use ID to keep the ordering consistent.
+        ->orderByDesc('id')
+        // Display 6 articles per page.
+        ->paginate(6);
 
     return view('pages.berita', compact('newsItems'));
-})->name('news.index');
 
+})->name('news.index');
 
 // Kontak
 Route::redirect('/kontak', '/#footer')
@@ -144,8 +151,20 @@ Route::get('/fasilitas', function () {
 })->name('facilities');
 
 
-// Individual Facility Detail Page.
-Route::get('/fasilitas/{facility}', function (Facility $facility) {
+// Individual Facility Detail Page (SEO-friendly URLs).
+Route::get('/fasilitas/{identifier}', function (string $identifier) {
+
+    // Redirect old numeric URLs to the new slug URL.
+    if (ctype_digit($identifier)) {
+        $facility = Facility::findOrFail($identifier);
+
+        return redirect()->route('facilities.show', [
+            'identifier' => $facility->slug,
+        ], 301);
+    }
+
+    // Find facility using its slug.
+    $facility = Facility::where('slug', $identifier)->firstOrFail();
 
     // Load media for the selected facility.
     $facility->load('media');

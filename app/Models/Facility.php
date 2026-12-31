@@ -20,6 +20,7 @@ class Facility extends Model
         'is_active',
         'video_path',
         'video_url',
+        'slug',
     ];
 
     protected function casts(): array
@@ -34,5 +35,10 @@ class Facility extends Model
     return $this->hasMany(FacilityMedia::class)
         ->orderBy('sort_order')
         ->orderBy('id');
+}
+
+public function getRouteKeyName(): string
+{
+    return 'slug';
 }
 }

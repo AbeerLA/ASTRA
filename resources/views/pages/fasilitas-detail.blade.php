@@ -147,19 +147,6 @@
                 </div>
 
 
-                <!-- FULL DESCRIPTION -->
-                <div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 mt-6 shadow-sm">
-
-                    <h3 class="text-xl font-bold text-primary mb-4">
-                        Tentang Fasilitas
-                    </h3>
-
-                    <div class="text-on-surface-variant leading-relaxed whitespace-pre-line">
-                        {{ $facility->description ?: $facility->short_description ?: 'Informasi fasilitas belum tersedia.' }}
-                    </div>
-
-                </div>
-
 
                 <!-- ADDITIONAL INFORMATION -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
@@ -299,7 +286,7 @@
                                     : 'https://placehold.co/300x200?text=Facility');
                         @endphp
 
-                        <a href="{{ route('facilities.show', $other->id) }}"
+                        <a href="{{ route('facilities.show', $other) }}"
                            class="flex bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group min-h-[145px]">
 
                             <div class="w-1/3 shrink-0 overflow-hidden">
@@ -344,21 +331,6 @@
         </div>
 
 
-        <!-- BACK BUTTON -->
-        <div class="mt-10">
-
-            <a href="{{ route('facilities') }}"
-               class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary-container transition">
-
-                <span class="material-symbols-outlined">
-                    arrow_back
-                </span>
-
-                Kembali ke Semua Fasilitas
-
-            </a>
-
-        </div>
 
     </div>
 

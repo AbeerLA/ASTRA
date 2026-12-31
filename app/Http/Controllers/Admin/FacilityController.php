@@ -7,6 +7,7 @@ use App\Models\Facility;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class FacilityController extends Controller
 {
@@ -18,6 +19,8 @@ class FacilityController extends Controller
     public function store(Request $request)
     {
         $validated = $this->validateFacility($request);
+
+        $validated['slug'] = $this->uniqueSlug($validated['name']);
 
         $facility = DB::transaction(function () use ($request, $validated) {
             $facility = Facility::create($validated);
@@ -37,6 +40,13 @@ class FacilityController extends Controller
     public function update(Request $request, Facility $facility)
     {
         $validated = $this->validateFacility($request);
+
+        if ($facility->name !== $validated['name']) {
+            $validated['slug'] = $this->uniqueSlug(
+                $validated['name'],
+                $facility->id
+            );
+        }
 
         $filesToDelete = [];
 
@@ -233,5 +243,26 @@ private function validateFacility(Request $request): array
     $validated['is_active'] = true;
 
     return $validated;
+}
+private function uniqueSlug(string $name, ?int $ignoreId = null): string
+{
+    $baseSlug = Str::slug($name) ?: 'facility';
+
+    $slug = $baseSlug;
+    $counter = 2;
+
+    while (
+        Facility::where('slug', $slug)
+            ->when(
+                $ignoreId !== null,
+                fn ($query) => $query->where('id', '!=', $ignoreId)
+            )
+            ->exists()
+    ) {
+        $slug = $baseSlug . '-' . $counter;
+        $counter++;
+    }
+
+    return $slug;
 }
 }
